@@ -36,7 +36,11 @@ def main():
     args = sys.argv[1:]; saida = args[0]; i = args.index("--")
     lojas = {}   # loja -> (sigla, vendas)
     for spec in args[1:i]:
-        loja, sigla, arq = spec.split("=", 2); lojas[loja] = (sigla, ler_export(arq))
+        loja, sigla, arq = spec.split("=", 2)
+        v = {}
+        for a in arq.split(","):            # vários exports da mesma loja (períodos diferentes) se juntam
+            v.update(ler_export(a.strip()))
+        lojas[loja] = (sigla, v)
     # índice (nven, data calendário) -> {(loja, caixa)}
     idx = defaultdict(set)
     for loja, (_, v) in lojas.items():
