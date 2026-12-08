@@ -80,13 +80,22 @@ def main():
         for (lj, cx), parts in lanc.items():
             if lj != loja: continue
             d = pd.concat(parts, ignore_index=True)
+            antes = len(d); d = d.drop_duplicates(subset=["Nr. Movto.", "Tipo de Movimento", "Nr. Venda", "Valor"])   # o mesmo caixa/turno exportado duas vezes
+            if len(d) < antes: print(f"   {loja} caixa {cx}: {antes - len(d)} lançamentos repetidos entre arquivos descartados")
             d["mov"] = d["h"].map(mov); dias_lanc |= set(d["mov"])
             d["sinal"] = d["Tipo de Movimento"].map({"Entrada": 1, "Saída": -1}); d["v"] = pd.to_numeric(d["Valor"], errors="coerce").fillna(0) * d["sinal"]
+            # caixa de cada venda: o do export cuja venda (Nr. Venda, data, valor) bate; senão o caixa majoritário do arquivo
+            liq_venda = d.groupby(["n", "mov"])["v"].sum().round(2)
             for (n, mv, f_), g in d.groupby(["n", "mov", "Tipo Recebimento"]):
                 val = round(g["v"].sum(), 2)
                 if abs(val) < 0.005: continue
-                h0 = g["h"].min(); x = vendas.get((cx, int(n)), {}); cupons_lanc.add(cx * 1_000_000 + int(n))
-                rows.append({"Filial": loja, "Caixa": f"{cx:03d} - {sigla} - TEKNISA {cx:03d}", "Data": mv.strftime("%d/%m/%Y"), "Cupom": cx * 1_000_000 + int(n), "Hora": h0.strftime("%H:%M:%S"),
+                h0 = g["h"].min(); liq = liq_venda[(n, mv)]
+                cxv = cx
+                for dd in (0, 1, -1):
+                    cands = [c for (lj, c, tot) in idx.get((int(n), (h0 + pd.Timedelta(days=dd)).date()), set()) if lj == loja and (tot is None or abs(tot - liq) <= 0.05)]
+                    if cands: cxv = cx if cx in cands else cands[0]; break
+                x = vendas.get((cxv, int(n)), {}); cupons_lanc.add(cxv * 1_000_000 + int(n))
+                rows.append({"Filial": loja, "Caixa": f"{cxv:03d} - {sigla} - TEKNISA {cxv:03d}", "Data": mv.strftime("%d/%m/%Y"), "Cupom": cxv * 1_000_000 + int(n), "Hora": h0.strftime("%H:%M:%S"),
                              "Itens": x.get("itens", 0), "Chave": x.get("cup", ""), "CPF/CNPJ": "", "Nome do cliente": x.get("cli", ""), "Desc. pagam.": forma(str(f_)), "Nr. parc": 1,
                              "Vl. pagamento": val, "Modalidade": x.get("mod", ""), "Forma Teknisa": str(f_).strip(), "Fonte": "lancamentos"})
         sem_pg = Counter(); usados_exp = 0
