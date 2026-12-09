@@ -69,7 +69,7 @@ def main():
                         break
             best = sc.most_common(2)
             nv = d["n"].nunique()
-            if not best or best[0][1] < 0.6 * nv or (len(best) > 1 and best[1][1] > 0.5 * best[0][1] and best[1][0][0] != best[0][0][0]):
+            if not best or best[0][1] < 0.6 * nv or (best[0][1] < 0.8 * nv and len(best) > 1 and best[1][1] > 0.5 * best[0][1] and best[1][0][0] != best[0][0][0]):
                 amb.append((f.rsplit("/", 1)[-1], len(d), best[:2])); continue
             lanc[best[0][0]].append(d)
     print(f"arquivos de lançamentos atribuídos: {sum(len(v) for v in lanc.values())} · ambíguos/sem par: {len(amb)}")
