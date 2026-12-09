@@ -436,8 +436,16 @@ def main() -> None:
                 ant = {b: c for (dd, b), c in recebimentos["antec"].get(filial, {}).items() if dd == d} if prod == "credito" and filial in recebimentos["antec"] else None
                 lq = {b: c for (dd, p, b), c in recebimentos["liq"].get(filial, {}).items() if dd == d and p == prod} or None
                 do_dia.append(com_compensacao(filial, d, prod, vv, xx, extrato_ate, comp, ant, lq) if comp else lote(filial, d, prod, vv, xx, extrato_ate, antec_exata=ant, liq_exato=lq))
-            if not any(a <= d <= b for a, b in recebimentos["cobre"].get(filial, [])):   # dia coberto pelo relatório de recebimentos: o aluguel já veio abatido lote a lote
+            coberto = any(a <= d <= b for a, b in recebimentos["cobre"].get(filial, []))
+            if not coberto:   # dia coberto pelo relatório de recebimentos: o aluguel já veio abatido lote a lote
                 aplica_aluguel(do_dia, aluguel.get((filial, d), 0))
+                # lote pago DEPOIS do fim do período sem relatório de recebimentos: o crédito do extrato nesse dia inclui
+                # vendas de depois do período, que o recorte não tem. Não dá para dizer que a Sicredi pagou "a mais".
+                if d > ate:
+                    for l_ in do_dia:
+                        if l_.get("Status") in ("DIVERGENTE", "CONCILIADO", "SEM CRÉDITO"):
+                            l_.update({"Status": "LOTE FORA DO PERÍODO", "Recebido (R$)": None, "Δ recebido − esperado (R$)": 0.0,
+                                       "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito desse dia junta vendas do período seguinte; confere no mês seguinte ou com o relatório de recebimentos"})
             lotes.extend(do_dia)
         # por dia de venda: para onde foi o líquido de cada dia e se chegou
         st = {(l["Pagamento"], l["Produto"]): l["Status"] for l in lotes if l["Filial"] == filial}
