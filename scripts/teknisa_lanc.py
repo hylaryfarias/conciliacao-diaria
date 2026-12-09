@@ -92,7 +92,9 @@ def main():
                 h0 = g["h"].min(); liq = liq_venda[(n, mv)]
                 cxv = cx
                 for dd in (0, 1, -1):
-                    cands = [c for (lj, c, tot) in idx.get((int(n), (h0 + pd.Timedelta(days=dd)).date()), set()) if lj == loja and (tot is None or abs(tot - liq) <= 0.05)]
+                    ent = [(c, tot) for (lj, c, tot) in idx.get((int(n), (h0 + pd.Timedelta(days=dd)).date()), set()) if lj == loja]
+                    exato = [c for c, tot in ent if tot is not None and abs(tot - liq) <= 0.05]   # valor da venda bate: vale antes de qualquer outro
+                    cands = exato or [c for c, tot in ent if tot is None]
                     if cands: cxv = cx if cx in cands else cands[0]; break
                 x = vendas.get((cxv, int(n)), {}); cupons_lanc.add(cxv * 1_000_000 + int(n))
                 rows.append({"Filial": loja, "Caixa": f"{cxv:03d} - {sigla} - TEKNISA {cxv:03d}", "Data": mv.strftime("%d/%m/%Y"), "Cupom": cxv * 1_000_000 + int(n), "Hora": h0.strftime("%H:%M:%S"),
