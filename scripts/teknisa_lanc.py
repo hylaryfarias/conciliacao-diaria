@@ -42,9 +42,11 @@ def main():
             v.update(ler_export(a.strip()))
         lojas[loja] = (sigla, v)
     # índice (nven, data calendário) -> {(loja, caixa)}
-    idx = defaultdict(set)
+    idx = defaultdict(set); idx_pag = defaultdict(set)   # (nven, data, forma, centavos) -> {(loja, caixa)}: a chave mais precisa
     for loja, (_, v) in lojas.items():
-        for (cx, n), x in v.items(): idx[(n, x["dt"].date())].add((loja, cx, x["tot"]))
+        for (cx, n), x in v.items():
+            idx[(n, x["dt"].date())].add((loja, cx, x["tot"]))
+            for f_, val in x["pags"]: idx_pag[(n, x["dt"].date(), f_.upper().strip(), round(val * 100))].add((loja, cx))
     # lançamentos: atribui cada arquivo
     lanc = defaultdict(list)   # (loja, caixa) -> rows
     amb = []
@@ -57,7 +59,9 @@ def main():
             if not len(d): continue
             d["n"] = pd.to_numeric(d["Nr. Venda"], errors="coerce"); d["h"] = pd.to_datetime(d["Horário de inclusão"], dayfirst=True, errors="coerce")
             d = d[d["n"].notna() & d["h"].notna()]
-            sc = Counter()
+            # loja do arquivo: pelo Nr. Venda + data (com o valor da venda quando o export o traz); caixa: pela forma+valor
+            # quando o export já tem a forma; senão pelo caixa mais frequente entre as vendas com Nr. Venda + data
+            sc_loja = Counter(); sc_cx = Counter(); sc_cx2 = Counter()
             d["sg"] = d["Tipo de Movimento"].map({"Entrada": 1, "Saída": -1}); d["vv"] = pd.to_numeric(d["Valor"], errors="coerce").fillna(0) * d["sg"]
             for n, g in d.groupby("n"):
                 h = g["h"].min(); liq = round(g["vv"].sum(), 2)
@@ -65,13 +69,21 @@ def main():
                     k = (int(n), (h + pd.Timedelta(days=dd)).date())
                     if k in idx:
                         for (lj, cx, tot) in idx[k]:
-                            if tot is None or abs(tot - liq) <= 0.05: sc[(lj, cx)] += 1   # Nr. Venda, data E valor da venda batem
+                            if tot is None or abs(tot - liq) <= 0.05: sc_loja[lj] += 1; sc_cx2[(lj, cx)] += 1
                         break
-            best = sc.most_common(2)
-            nv = d["n"].nunique()
-            if not best or best[0][1] < 0.6 * nv or (best[0][1] < 0.8 * nv and len(best) > 1 and best[1][1] > 0.5 * best[0][1] and best[1][0][0] != best[0][0][0]):
+                for (f_, gg) in g.groupby("Tipo Recebimento"):
+                    val = round(gg["vv"].sum() * 100)
+                    for dd in (0, -1, 1):
+                        k = (int(n), (h + pd.Timedelta(days=dd)).date(), str(f_).upper().strip(), val)
+                        if k in idx_pag:
+                            for lc in idx_pag[k]: sc_cx[lc] += 1
+                            break
+            best = sc_loja.most_common(2); nv = d["n"].nunique()
+            if not best or best[0][1] < 0.6 * nv or (best[0][1] < 0.8 * nv and len(best) > 1 and best[1][1] > 0.5 * best[0][1]):
                 amb.append((f.rsplit("/", 1)[-1], len(d), best[:2])); continue
-            lanc[best[0][0]].append(d)
+            loja_f = best[0][0]
+            cxs = [(c, k) for (lj, c), k in sc_cx.most_common() if lj == loja_f] or [(c, k) for (lj, c), k in sc_cx2.most_common() if lj == loja_f]
+            lanc[(loja_f, cxs[0][0] if cxs else 1)].append(d)
     print(f"arquivos de lançamentos atribuídos: {sum(len(v) for v in lanc.values())} · ambíguos/sem par: {len(amb)}")
     for a in amb[:40]: print("   ??", a)
     # monta por loja
@@ -92,9 +104,11 @@ def main():
                 h0 = g["h"].min(); liq = liq_venda[(n, mv)]
                 cxv = cx
                 for dd in (0, 1, -1):
-                    ent = [(c, tot) for (lj, c, tot) in idx.get((int(n), (h0 + pd.Timedelta(days=dd)).date()), set()) if lj == loja]
-                    exato = [c for c, tot in ent if tot is not None and abs(tot - liq) <= 0.05]   # valor da venda bate: vale antes de qualquer outro
-                    cands = exato or [c for c, tot in ent if tot is None]
+                    dt_ = (h0 + pd.Timedelta(days=dd)).date()
+                    cands = [c for (lj, c) in idx_pag.get((int(n), dt_, str(f_).upper().strip(), round(val * 100)), set()) if lj == loja]
+                    if not cands:   # export sem a forma: Nr. Venda + data, se só um caixa da loja tem essa venda
+                        ent = [c for (lj, c, tot) in idx.get((int(n), dt_), set()) if lj == loja and (tot is None or abs(tot - liq) <= 0.05)]
+                        if len(set(ent)) == 1: cands = ent
                     if cands: cxv = cx if cx in cands else cands[0]; break
                 x = vendas.get((cxv, int(n)), {}); cupons_lanc.add(cxv * 1_000_000 + int(n))
                 rows.append({"Filial": loja, "Caixa": f"{cxv:03d} - {sigla} - TEKNISA {cxv:03d}", "Data": mv.strftime("%d/%m/%Y"), "Cupom": cxv * 1_000_000 + int(n), "Hora": h0.strftime("%H:%M:%S"),
