@@ -24,6 +24,7 @@ Status por lote (loja × data de pagamento × produto):
   VENDA ANTES DO PERÍODO  crédito no extrato de vendas anteriores ao Histórico lido (ex.: 01/10 paga 30/09).
 """
 import glob
+from datetime import date
 import json
 import re
 import sys
@@ -149,11 +150,18 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
         if len(per) >= 2:
             de_r, ate_r = pd.to_datetime(per[0], dayfirst=True).date(), pd.to_datetime(per[1], dayfirst=True).date()
             for filial in set(t["filial"].dropna()):
+                # o relatório só traz o que a Sicredi já registrou como pago na hora do export: exportado na manhã do
+                # dia, o pagamento desse dia vem pela metade (medido: 06–10/12, 09/12 com uma venda de R$ 23,33 e
+                # débito nenhum). O período coberto termina no último dia de pagamento com débito, que cai todo dia útil
+                ult = t[(t["filial"] == filial) & (t["Produto"].map(PROD) == "debito")]["_d"].max()
+                ate_f = min(ate_r, ult) if isinstance(ult, date) else ate_r
                 # exports sobrepostos (ex.: 01–18 e 16–25): cada dia de pagamento entra uma vez, pelo primeiro export
-                ja = [r for r in cobre_out.get(filial, []) if r[0] <= ate_r and r[1] >= de_r]
+                ja = [r for r in cobre_out.get(filial, []) if r[0] <= ate_f and r[1] >= de_r]
                 if ja:
                     t = t[~((t["filial"] == filial) & t["_d"].map(lambda d: any(a <= d <= b for a, b in ja)))]
-                cobre_out.setdefault(filial, []).append((de_r, ate_r))
+                if ate_f < ate_r:
+                    t = t[~((t["filial"] == filial) & (t["_d"] > ate_f))]   # o resto é parcial: não vale como data real nem como líquido exato
+                cobre_out.setdefault(filial, []).append((de_r, ate_f))
         partes.append(t)
     if not partes:
         return {"comp": comp_out, "antec": antec_out, "cobranca": cobr_out, "vendas": vendas_out, "cobre": cobre_out, "liq": liq_out}
@@ -403,7 +411,6 @@ def main() -> None:
         # o ciclo de pagamento segue a data CALENDÁRIO da venda (a madrugada de 01/10 paga em 02/10 junto com o dia 01),
         # por isso o recorte aqui é por calendário; o dia de movimento (Data) fica só para ligar ao painel
         v["cal"] = pd.to_datetime(v["dt"]).dt.date
-        v = v[(v["cal"] >= de) & (v["cal"] <= ate)]
         # relatório de recebimentos: a data real de pagamento de cada venda (por autorização) vale mais que a regra
         # D+1 útil usada quando o Histórico foi exportado antes de a Sicredi registrar o pagamento
         rv = recebimentos["vendas"].get(filial)
@@ -415,6 +422,8 @@ def main() -> None:
             achou = chave.map(real)
             troca = v["pago_em"].isna() & achou.notna()
             v.loc[troca, "pagto"] = achou[troca]; v.loc[troca, "pago_em"] = achou[troca]
+        v_all = v   # todas as vendas do Histórico lido (inclusive as de depois do período): servem para conferir o lote pago depois do fim
+        v = v[(v["cal"] >= de) & (v["cal"] <= ate)]
         xl = ex[ex["Loja"] == filial]
         datas = sorted(set(v["pagto"].dropna()) | set(xl["Data"]))
         for d in datas:
@@ -442,10 +451,43 @@ def main() -> None:
                 # lote pago DEPOIS do fim do período sem relatório de recebimentos: o crédito do extrato nesse dia inclui
                 # vendas de depois do período, que o recorte não tem. Não dá para dizer que a Sicredi pagou "a mais".
                 if d > ate:
+                    # Quando o Histórico lido também traz as vendas de depois do período (ela exporta até o dia do extrato),
+                    # o lote inteiro (período + depois) é conferido contra o extrato: se bate, a parte do período caiu.
+                    cheio = {}
+                    for prod in ("debito", "credito"):
+                        va = v_all[(v_all["pagto"] == d) & (v_all["prod"] == prod)]
+                        xx = xl[(xl["Data"] == d) & (xl["prod"] == prod)]
+                        if len(va) and len(xx):
+                            comp = recebimentos["comp"].get(filial, {}).get((d, prod))
+                            ant = {b: c for (dd, b), c in recebimentos["antec"].get(filial, {}).items() if dd == d} if prod == "credito" and filial in recebimentos["antec"] else None
+                            lq = {b: c for (dd, p, b), c in recebimentos["liq"].get(filial, {}).items() if dd == d and p == prod} or None
+                            cheio[prod] = com_compensacao(filial, d, prod, va, xx, extrato_ate, comp, ant, lq) if comp else lote(filial, d, prod, va, xx, extrato_ate, antec_exata=ant, liq_exato=lq)
+                    aplica_aluguel(list(cheio.values()), aluguel.get((filial, d), 0))
+                    # o Histórico lido cobre as vendas que caem nesse pagamento? (a venda de d−1 é a última que a Sicredi paga em d)
+                    alem = bool(len(v_all)) and v_all["cal"].max() >= d - pd.Timedelta(days=1)
+                    sem_aluguel = not any(f == filial and dd.month == d.month and dd.year == d.year for f, dd in aluguel)
                     for l_ in do_dia:
-                        if l_.get("Status") in ("DIVERGENTE", "CONCILIADO", "SEM CRÉDITO"):
+                        if l_.get("Status") == "VENDA ANTES DO PERÍODO":
+                            l_["Detalhe"] = f"crédito de {d:%d/%m} só com vendas de depois do período (nenhuma venda do período cai nesse dia)"
+                        if l_.get("Status") not in ("DIVERGENTE", "CONCILIADO", "SEM CRÉDITO"):
+                            continue
+                        prod = "debito" if l_["Produto"] == "Débito" else "credito"
+                        c = cheio.get(prod)
+                        fora = len(v_all[(v_all["pagto"] == d) & (v_all["prod"] == prod) & (v_all["cal"] > ate)])
+                        if alem and not fora:
+                            continue   # o Histórico cobre o dia de pagamento inteiro e não há venda de depois nesse lote: a conferência normal vale
+                        if c is not None and c["Status"] == "CONCILIADO" and fora:
+                            esp = l_["Esperado na conta (R$)"]
+                            l_.update({"Status": "CONCILIADO", "Recebido (R$)": esp, "Δ recebido − esperado (R$)": 0.0,
+                                       "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito de R$ {c['Recebido (R$)']:,.2f} confere com as vendas do período + {fora} vendas de depois; a parte do período (R$ {esp:,.2f}) caiu".replace(",", "X").replace(".", ",").replace("X", ".")})
+                        elif c is not None and fora:
+                            dc = c["Δ recebido − esperado (R$)"]
+                            pista = "; a diferença tem cara do aluguel das máquinas, que a Sicredi desconta no início do mês (falta o histórico de aluguel desse mês)" if dc < 0 and sem_aluguel else ""
                             l_.update({"Status": "LOTE FORA DO PERÍODO", "Recebido (R$)": None, "Δ recebido − esperado (R$)": 0.0,
-                                       "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito desse dia junta vendas do período seguinte; confere no mês seguinte ou com o relatório de recebimentos"})
+                                       "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito junta vendas de depois; conferindo o lote inteiro, {c['Status'].lower()} (Δ R$ {dc:+.2f}){pista}; confere no mês seguinte ou com o relatório de recebimentos"})
+                        else:
+                            l_.update({"Status": "LOTE FORA DO PERÍODO", "Recebido (R$)": None, "Δ recebido − esperado (R$)": 0.0,
+                                       "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito desse dia junta vendas do período seguinte, que o Histórico lido não traz; confere no mês seguinte ou com o relatório de recebimentos"})
             lotes.extend(do_dia)
         # por dia de venda: para onde foi o líquido de cada dia e se chegou
         st = {(l["Pagamento"], l["Produto"]): l["Status"] for l in lotes if l["Filial"] == filial}
