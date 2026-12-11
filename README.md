@@ -204,3 +204,9 @@ com a prova par a par (terminal exclusivo do caixa, minutos até o fechamento, c
 alguém abre um dia. `painel/dados/meses.json` lista os meses; o seletor ao lado do "de / até" troca de mês
 sem sair da página, e o "de / até" anda dentro do mês. `gera_painel.py --de --ate` grava o mês de `--de`.
 `painel/claude.html` é a cópia com tudo embutido, para o artefato no Claude.
+
+## Lojas na Teknisa (regra anotada em 11/12/2026)
+Conforme as lojas migram do Cloudfy para a Teknisa Retail, elas deixam de ter relatório da TEF (o PIX e os cartões
+passam só pela maquininha e pelo banco). A lista de lojas e a data da migração está em `entrada/lojas_teknisa.csv`.
+Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa cruzado com os "Lançamentos de Caixa"
+(`scripts/teknisa_lanc.py`); a forma de pagamento só aparece no export depois que o dia é consolidado na Teknisa.
