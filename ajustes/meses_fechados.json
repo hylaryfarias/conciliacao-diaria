@@ -9,6 +9,6 @@
   "fechado_em": "2026-12-11",
   "por": "Financeiro",
   "nota": "Novembro fechado em 11/12/2026: 1.530 pontas fechadas, banco conferido lote a lote (R$ 0 a cair; +R$ 6,60 em um lote). Valores travados: nenhuma transferência, fechamento, reabertura ou regeração do painel deste mês sem autorização expressa. A versão de ajustes/importar.json selada com a trava (importar_hash) ainda importa; versões posteriores não mexem neste mês.",
-  "importar_hash": "4e12c018e0d76955"
+  "importar_hash": "331f04c08521ed6e"
  }
 }
