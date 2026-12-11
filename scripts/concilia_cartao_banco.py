@@ -85,6 +85,9 @@ def extrato_cartao(caminho: str, filiais) -> pd.DataFrame:
     m = ex["Descrição"].str.extract(r"SICREDI (DEBITO|ANTECIPACAO|ANTEC|CREDITO) (\w+)")
     ex["tipo"] = m[0].replace({"ANTECIPACAO": "ANTEC"})
     ex["band"] = m[1]
+    # "SICREDI ANTEC OUTRAS |CABAL|0001-48": a bandeira vem entre barras quando o banco não a tem no nome
+    outras = ex["Descrição"].str.extract(r"OUTRAS\s*\|([A-Z]+)\|")[0]
+    ex.loc[(ex["band"] == "OUTRAS") & outras.notna(), "band"] = outras
     ex = ex[ex["tipo"].notna() & (ex["band"] != "VOUCHER")]
     ex["prod"] = ex["tipo"].map(lambda t: "debito" if t == "DEBITO" else "credito")
     ex["Valor"] = pd.to_numeric(ex["Valor"], errors="coerce").fillna(0)

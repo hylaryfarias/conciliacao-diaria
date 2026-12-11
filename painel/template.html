@@ -346,7 +346,7 @@ const recebLotes = m => (m.receb || []).map(x => {
 function recebTotais(lotes){
   // Pro-rata (share) só no que é proporcional às vendas: líquido, antecipação, MDR e bruto. Aluguel é cobrado uma vez
   // no mês, inteiro, e a diferença contra o banco é inteira: os dois entram sem rateio, para bater com o extrato.
-  const t = {n:0, bruto:0, mdr:0, liq:0, antec:0, aluguel:0, esperado:0, recebido:0, delta:0, aReceber:0, fora:0, ok:0, div:0, agExt:0, agPort:0, antes:0, alugEm:[], taxas:[], pagos:[]};
+  const t = {n:0, bruto:0, mdr:0, liq:0, antec:0, aluguel:0, esperado:0, recebido:0, delta:0, aReceber:0, aConferir:0, caiuConf:0, fora:0, ok:0, div:0, agExt:0, agPort:0, antes:0, alugEm:[], taxas:[], pagos:[]};
   const R = x => Math.round(x*100)/100;
   for(const x of lotes){
     if(x.status === "VENDA ANTES DO PERÍODO"){ t.antes = R(t.antes + (x.recebido || 0)); continue; }
@@ -359,7 +359,8 @@ function recebTotais(lotes){
     const esperado = R((x.liq - (x.antec || 0))*sh - (x.aluguel || 0));
     const decidido = x.status === "CONCILIADO" || x.status === "DIVERGENTE" || x.status === "SEM CRÉDITO";
     if(decidido){ t.esperado = R(t.esperado + esperado); t.delta = R(t.delta + (x.delta || 0)); t.recebido = R(t.recebido + esperado + (x.delta || 0)); t.pagos.push(x.data); }
-    else t.aReceber = R(t.aReceber + esperado);   // aguarda extrato ou portal: ainda não é diferença, é a receber
+    else if(x.status === "AGUARDA PORTAL"){ t.aConferir = R(t.aConferir + esperado); t.caiuConf = R(t.caiuConf + (x.recebido || 0)); }   // caiu na conta; falta o Histórico da Sicredi para bater venda a venda
+    else t.aReceber = R(t.aReceber + esperado);   // aguarda extrato: ainda não é diferença, é a receber
   }
   t.taxa = t.taxas.length ? t.taxas.reduce((a,b) => a + b, 0) / t.taxas.length : null;
   return t;
@@ -371,12 +372,15 @@ const sinalS = x => Math.abs(x) <= 0.004 ? "—" : (x > 0 ? "+" : "−") + brl(M
 function bancoLoja(l){
   // pend: líquido do período que o banco ainda não confirmou. div: o que o banco pagou a mais ou a menos do esperado
   // (PIX que não caiu, com sinal negativo; cartão: Δ dos lotes pagos, recebido − esperado)
-  const r = {pend:0, div:0, dias:new Set()};
+  const r = {pend:0, conf:0, div:0, dias:new Set()};
+  const lotesDia = (l, m, dia) => recebLotes(l.mod[m]).filter(x => x.por_dia && x.por_dia[dia] !== undefined);
   for(const m of Object.keys(TABS)) for(const d of l.mod[m].dias){
     if(d.data < DE || d.data > ATE) continue;
     if(m === "pix"){ if((d.nao_caiu || 0) > TOL){ r.div = r2(r.div - d.nao_caiu); r.dias.add(d.data); } else if((d.aguarda || 0) > TOL){ r.pend = r2(r.pend + d.aguarda); r.dias.add(d.data); } }
-    else if(d.liquido !== undefined && d.liquido > TOL && !d.sem_pdv){ if(d.receb_st === "DIVERGENTE") r.dias.add(d.data); else if(d.receb_st !== "CONCILIADO"){ r.pend = r2(r.pend + d.liquido); r.dias.add(d.data); } }
+    else if(d.liquido !== undefined && d.liquido > TOL && !d.sem_pdv){ if(d.receb_st === "DIVERGENTE") r.dias.add(d.data); else if(d.receb_st !== "CONCILIADO"){ r.dias.add(d.data); if(!(d.receb_st === "AGUARDA PORTAL" || lotesDia(l, m, d.data).length)) r.pend = r2(r.pend + d.liquido); } }
   }
+  // cartão por lote: a parte do dia que está num lote que caiu mas ainda não bate com o Histórico da Sicredi é "a conferir"; a que está num lote ainda sem crédito é "a cair"
+  for(const m of ["credito","debito"]) for(const x of recebLotes(l.mod[m])) for(const [dia, v] of Object.entries(x.por_dia || {})){ if(dia < DE || dia > ATE) continue; if(x.status === "AGUARDA PORTAL") r.conf = r2(r.conf + v); else if(x.status === "AGUARDA EXTRATO") r.pend = r2(r.pend + v); }
   for(const m of ["credito","debito"]) for(const x of recebLotes(l.mod[m])) if(x.status === "DIVERGENTE" || x.status === "SEM CRÉDITO") r.div = r2(r.div + (x.delta || 0));   // só o Δ dos lotes que divergem; os centavos dos lotes que batem ficam de fora
   return r;
 }
@@ -446,10 +450,10 @@ function kpis(){
   } else {
     const mdr = sum(conc, l => sum(M(l).dias, d => d.mdr));
     const rt = recebTotais(todas.flatMap(l => recebLotes(M(l))));
-    const liqBanco = Math.round((rt.esperado + rt.aReceber)*100)/100;   // o que a Sicredi deve pagar pelas vendas do período: bruto − MDR − antecipação − aluguel
+    const liqBanco = Math.round((rt.esperado + rt.aReceber + rt.aConferir)*100)/100;   // o que a Sicredi deve pagar pelas vendas do período: bruto − MDR − antecipação − aluguel
     k.push(["Em aberto", brl(semPar), `PDV × máquina, líquido do dia${servicoTot>0.004 ? ` · inclui ${brl(servicoTot)} de serviço não baixado` : ""}${parcialTot>0.004 ? ` · ${brl(parcialTot)} de comanda parcial compensada` : ""}${nFech ? ` · ${nFech} dia${nFech===1?"":"s"} fechado${nFech===1?"":"s"} no caixa` : ""}`, semPar>TOL?"erro":"ok"]);
     k.push(["Banco · esperado", brl(liqBanco), `já descontados MDR ${brl(mdr)}${rt.antec ? ` · antecipação ${brl(rt.antec)}` : ""}${rt.aluguel ? ` · aluguel ${brl(rt.aluguel)}` : ""}`, ""]);
-    k.push(["Banco · caiu", rt.recebido ? brl(rt.recebido) : "—", rt.n ? `${rt.ok} de ${rt.ok + rt.div} lote${rt.ok + rt.div===1?"":"s"} pagos batem${rt.aReceber > 0.004 ? ` · ${brl(rt.aReceber)} ainda a cair${rt.agPort ? " (reexportar o portal)" : ""}` : ""}` : "sem extrato lido", rt.div ? "erro" : rt.recebido ? "ok" : ""]);
+    k.push(["Banco · caiu", rt.recebido ? brl(rt.recebido) : "—", rt.n ? `${rt.ok} de ${rt.ok + rt.div} lote${rt.ok + rt.div===1?"":"s"} pagos batem${rt.aReceber > 0.004 ? ` · ${brl(rt.aReceber)} ainda a cair` : ""}${rt.aConferir > 0.004 ? ` · ${brl(rt.caiuConf)} caíram e esperam o Histórico da Sicredi pra bater (reexportar)` : ""}` : "sem extrato lido", rt.div ? "erro" : rt.recebido ? "ok" : ""]);
     k.push(["Banco · diferença", sinalS(rt.delta), rt.div ? `${rt.div} lote${rt.div===1?"":"s"} diverge${rt.div===1?"":"m"} · recebido − esperado` : "tudo que foi pago bate", Math.abs(rt.delta) > TOL ? "erro" : rt.n ? "ok" : ""]);
     document.getElementById("kpis").innerHTML = k.map(([l,v,s,t]) => `<div class="kpi" data-tone="${t}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join("");
     return;
@@ -580,13 +584,13 @@ function fluxoDinheiro(lojas){
   const pixBanco = r2(lojas.reduce((a,l) => a + sum(dias(l,"pix"), d => d.banco), 0)), pixMaq = r2(lojas.reduce((a,l) => a + sum(dias(l,"pix"), d => d.maq), 0)), pixAg = r2(lojas.reduce((a,l) => a + sum(dias(l,"pix"), d => d.aguarda), 0));
   const rc = recebTotais(lojas.flatMap(l => recebLotes(l.mod.credito || {}))), rd = recebTotais(lojas.flatMap(l => recebLotes(l.mod.debito || {})));
   const mdr = r2(lojas.reduce((a,l) => a + sum(dias(l,"credito"), d => d.mdr) + sum(dias(l,"debito"), d => d.mdr), 0));
-  const esperado = r2(pixMaq + rc.esperado + rc.aReceber + rd.esperado + rd.aReceber);
-  const caiu = r2(pixBanco + rc.recebido + rd.recebido), aCair = r2(pixAg + rc.aReceber + rd.aReceber), dif = r2((pixBanco - pixMaq + pixAg) + rc.delta + rd.delta);
+  const esperado = r2(pixMaq + rc.esperado + rc.aReceber + rc.aConferir + rd.esperado + rd.aReceber + rd.aConferir);
+  const caiu = r2(pixBanco + rc.recebido + rd.recebido + rc.caiuConf + rd.caiuConf), aCair = r2(pixAg + rc.aReceber + rd.aReceber), aConf = r2(rc.aConferir + rd.aConferir), dif = r2((pixBanco - pixMaq + pixAg) + rc.delta + rd.delta);
   const pixNaoCaiu = lojas.reduce((a,l) => a + (l.mod.pix?.pendencias || []).filter(p => p.status === "NÃO CAIU NO BANCO" && p.data >= DE && p.data <= ATE).length, 0);
   // centavos dentro da tolerância em lotes que fecharam: arredondamento da antecipação (calculada por lote) e de MDR
   const arrL = lojas.flatMap(l => [...recebLotes(l.mod.credito || {}), ...recebLotes(l.mod.debito || {})]).filter(x => x.status === "CONCILIADO" && Math.abs(x.delta || 0) > 0.004);
   const arr = r2(arrL.reduce((a,x) => a + (x.delta || 0), 0));
-  return {pdv, maq, esperado, caiu, aCair, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr, nArr: arrL.length};
+  return {pdv, maq, esperado, caiu, aCair, aConf, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr, nArr: arrL.length};
 }
 function explicaDif(fl){
   // separa o que é lote de cartão pago diferente do previsto do que é PIX da maquininha que não chegou à conta
@@ -621,7 +625,7 @@ function textoDiretoria(){
   L.push(`• Registrado nas maquininhas: ${brl(fl.maq)}${explica}`);
   L.push(`• Taxas descontadas: MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel das máquinas ${brl(fl.aluguel)}` : ""}`);
   L.push(`• Esperado na conta: ${brl(fl.esperado)}`);
-  L.push(`• Caiu na conta: ${brl(fl.caiu)}${Math.abs(fl.dif) > 0.004 ? ` (${sinalS(fl.dif)} contra o esperado: ${explicaDif(fl)})` : " (bate com o esperado)"}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}`);
+  L.push(`• Caiu na conta: ${brl(fl.caiu)}${Math.abs(fl.dif) > 0.004 ? ` (${sinalS(fl.dif)} contra o esperado: ${explicaDif(fl)})` : " (bate com o esperado)"}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}${fl.aConf > 0.004 ? ` · ${brl(fl.aConf)} caíram e esperam o Histórico da Sicredi pra bater` : ""}`);
   L.push("");
   L.push("Fechamento do caixa");
   L.push(`• ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechamentos concluídos (${pct(c.fechados, c.total)}%) · ${nLojas} lojas × ${nDias} dias × 3 formas`);
@@ -645,7 +649,7 @@ function fechKpis(){
   <div class="bloco">
     <div class="ger-top"><div><h4>Fechamento do caixa · ${dBR(DE)} a ${dBR(ATE)}</h4>
       <div class="ger-big">${c.fechados.toLocaleString("pt-BR")} <small>de ${c.total.toLocaleString("pt-BR")} fechados · ${pct(c.fechados, c.total)}%</small></div></div>
-      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${D.taxas && D.taxas.vendas ? ` <span class="chip" data-s="erro" title="${esc(Object.entries(D.taxas.lojas).map(([n, t]) => `${n}: ${t.vendas} vendas, ${brl(t.a_mais)} a mais (${t.maquinas.map(m => m.terminal).join(", ")})`).join(" · "))}">${D.taxas.vendas} vendas com taxa fora do contrato (${brl(D.taxas.a_mais)} a mais)</span>` : ""}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
+      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), conf = r2(sum(b, x => x.conf)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : "") + (conf > TOL ? ` <span class="chip" data-s="aguarda" title="o banco creditou; o Histórico da Sicredi ainda não traz a data de pagamento e a antecipação dessas vendas. Reexportar o Histórico desses dias.">${brl(conf)} caiu, falta o Histórico da Sicredi pra bater</span>` : "") + (pend <= TOL && conf <= TOL && Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${D.taxas && D.taxas.vendas ? ` <span class="chip" data-s="erro" title="${esc(Object.entries(D.taxas.lojas).map(([n, t]) => `${n}: ${t.vendas} vendas, ${brl(t.a_mais)} a mais (${t.maquinas.map(m => m.terminal).join(", ")})`).join(" · "))}">${D.taxas.vendas} vendas com taxa fora do contrato (${brl(D.taxas.a_mais)} a mais)</span>` : ""}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
     ${barra(c)}
     <div class="ger-formas">${Object.entries(TABS).map(([m,v]) => { const pf = c.porForma[m]; return `<div><b>${v}</b> ${pf.fechado} de ${pf.total}${pf.olhar ? ` · <span class="olhar-n">${pf.olhar} p/ olhar</span>` : ""}</div>`; }).join("")}</div>
   </div>
@@ -655,7 +659,7 @@ function fechKpis(){
       <div class="passo"><div class="lbl">Vendas no PDV</div><div class="val">${brl(fl.pdv)}</div><div class="sub">conciliado, já com as transferências de forma</div></div>
       <div class="passo" data-tone="${tone(r2(fl.maq - fl.pdv))}"><div class="lbl">Na maquininha</div><div class="val">${brl(fl.maq)}</div><div class="sub">${Math.abs(fl.maq - fl.pdv) <= 0.004 ? "igual ao PDV" : `${sinal(r2(fl.maq - fl.pdv))} contra o PDV`}</div></div>
       <div class="passo"><div class="lbl">Esperado na conta</div><div class="val">${brl(fl.esperado)}</div><div class="sub">já descontados MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}</div></div>
-      <div class="passo" data-tone="${Math.abs(fl.dif) > TOL ? "erro" : "ok"}"><div class="lbl">Caiu no banco</div><div class="val">${brl(fl.caiu)}</div><div class="sub">${Math.abs(fl.dif) <= 0.004 ? "bate com o esperado" : `${sinalS(fl.dif)} contra o esperado · ${explicaDif(fl)}`}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}</div></div>
+      <div class="passo" data-tone="${Math.abs(fl.dif) > TOL ? "erro" : "ok"}"><div class="lbl">Caiu no banco</div><div class="val">${brl(fl.caiu)}</div><div class="sub">${Math.abs(fl.dif) <= 0.004 ? "bate com o esperado" : `${sinalS(fl.dif)} contra o esperado · ${explicaDif(fl)}`}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}${fl.aConf > 0.004 ? ` · ${brl(fl.aConf)} esperam o Histórico da Sicredi` : ""}</div></div>
     </div>
   </div>
   <div class="bloco">
@@ -676,9 +680,9 @@ function fechLojas(){
   const info = D.lojas.map(l => ({l, c: contaEstados([l]), t: fechTotais(lista.filter(f => f.loja === l.nome))}));
   info.sort((a,b) => (b.c.olhar - a.c.olhar) || (b.c.limpo - a.c.limpo) || a.l.nome.localeCompare(b.l.nome));
   ul.innerHTML = info.map(({l, c, t}) => {
-    const bk = bancoLoja(l), bDiv = Math.abs(bk.div) > TOL, bancoOk = !bDiv && bk.pend <= TOL;
+    const bk = bancoLoja(l), bDiv = Math.abs(bk.div) > TOL, bancoOk = !bDiv && bk.pend <= TOL && bk.conf <= TOL;
     const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
-    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
+    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : bk.conf > TOL ? `caiu · bater com o Histórico` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
     return `<li><button class="loja" data-nome="${esc(l.nome)}" aria-pressed="${l.nome===sel}" style="--m:var(--${({ok:"ok",erro:"erro",aviso:"aviso",pendente:"pendente"})[s] || "ink-muted"})">
     <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}${D.taxas && D.taxas.lojas[l.nome] ? ` · taxa fora do contrato: ${D.taxas.lojas[l.nome].vendas} vendas (+${brl(D.taxas.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
   }).join("");
@@ -797,7 +801,7 @@ function detalhe(){
       ? `<div class="ponta" data-tone="${!m.tem_banco?"pendente":aberto>0.004?"erro":ag>0.004?"pendente":"ok"}"><div class="lbl">Banco</div><div class="val">${m.tem_banco?brl(banco):"—"}</div><div class="sub">${m.tem_banco?(ag>0.004?`${brl(ag)} aguarda extrato`:"tudo creditado"):"sem extrato"}</div></div>`
       : (() => { const rt = recebTotais(recebLotes(m)); const tone = !rt.n ? "pendente" : rt.div ? "erro" : (rt.agExt || rt.agPort) ? "pendente" : "ok";
           const sub = !rt.n ? `a receber ${brl(sum(m.dias,d=>d.liquido))} · sem extrato`
-            : `esperado ${brl(rt.esperado)}<br>${Math.abs(rt.delta) > 0.004 ? `Δ ${sinalS(rt.delta)} contra o esperado` : "bateu com o esperado"}${rt.aReceber > 0.004 ? `<br>${brl(rt.aReceber)} ainda a cair${rt.agPort ? " · reexportar o portal" : ""}` : ""}${rt.fora > 0.004 ? `<br>o lote de ${dBR(rt.foraEm)} tem ${brl(rt.fora)} de vendas fora do recorte, fora da conta` : ""}`;
+            : `esperado ${brl(rt.esperado)}<br>${Math.abs(rt.delta) > 0.004 ? `Δ ${sinalS(rt.delta)} contra o esperado` : "bateu com o esperado"}${rt.aReceber > 0.004 ? `<br>${brl(rt.aReceber)} ainda a cair` : ""}${rt.aConferir > 0.004 ? `<br>${brl(rt.caiuConf)} caíram; o Histórico da Sicredi ainda não traz data e antecipação dessas vendas · reexportar` : ""}${rt.fora > 0.004 ? `<br>o lote de ${dBR(rt.foraEm)} tem ${brl(rt.fora)} de vendas fora do recorte, fora da conta` : ""}`;
           return `<div class="ponta" data-tone="${tone}"><div class="lbl">Banco · caiu</div><div class="val">${rt.recebido ? brl(rt.recebido) : "—"}</div><div class="sub">${sub}</div></div>`; })();
     const taxasPonta = tab === "pix" ? "" : (() => {
       const rt = recebTotais(recebLotes(m)); const mdr = sum(m.dias, d => d.mdr), bruto = sum(m.dias, d => d.maq);
