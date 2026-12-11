@@ -213,3 +213,10 @@ Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa 
 
 ## Como responder (anotado em 11/12/2026)
 Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe só quando ela pedir.
+
+## Regras aprovadas em 11/12/2026 (sobra/falta)
+- **Vale de mesmo valor no dia**: cupom lançado como PIX/cartão no PDV e passada de vale (Alelo, Ticket, Pluxee…) de
+  mesmo valor na máquina no mesmo dia, mesmo fora do mesmo minuto, é transferência de forma (sem outro par em aberto).
+- **Comanda agrupada**: uma passada na máquina igual à soma de 2 ou 3 cupons em aberto em até 30 minutos (operador
+  cobrou duas comandas juntas) casa os cupons com a passada; se os cupons são de outra forma, viram transferência.
+- **NÃO vale** casar por mesmo valor em outro dia (até 3 dias): prova fraca, ela recusou.
