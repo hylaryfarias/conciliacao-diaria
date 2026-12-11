@@ -51,7 +51,7 @@ def tol(cent: int) -> int:
     return max(TOL_CENT, int(abs(cent) * 0.0002))
 
 
-FERIADOS = {pd.Timestamp("2026-10-12").date(), pd.Timestamp("2026-11-02").date(), pd.Timestamp("2026-11-15").date(), pd.Timestamp("2026-11-20").date()}
+FERIADOS = {pd.Timestamp("2026-10-12").date(), pd.Timestamp("2026-11-02").date(), pd.Timestamp("2026-11-15").date(), pd.Timestamp("2026-11-20").date(), pd.Timestamp("2026-12-25").date(), pd.Timestamp("2027-01-01").date()}
 
 
 def proximo_util(d):
@@ -186,6 +186,16 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
     todas = t[~t["comp"] & t["filial"].notna() & t["prodc"].notna()]
     for (filial, d, prod, band), g in todas.groupby(["filial", "d", "prodc", "band"]):
         liq_out.setdefault(filial, {})[(d, prod, band)] = liq_out.get(filial, {}).get((d, prod, band), 0) + int(g["Valor líquido"].sum())
+    # conferência de taxas: toda venda paga (inclusive voucher), com bruto, MDR e antecipação como a Sicredi cobrou
+    tx = t[~t["comp"] & t["filial"].notna() & ~canc & ~t["Produto"].astype(str).str.startswith("Cobrança")].copy()
+    if len(tx):
+        tx["dt"] = pd.to_datetime(tx["Data da venda"].astype(str) + " " + tx["Hora da venda"].astype(str).str.strip(), dayfirst=True, errors="coerce")
+        tx["bruto_cent"] = (pd.to_numeric(tx["Valor bruto"], errors="coerce").fillna(0) * 100).round().astype(int)
+        tx["mdr_cent"] = (pd.to_numeric(tx["Desconto MDR"], errors="coerce").fillna(0) * 100).round().astype(int)
+        tx["antec_cent"] = tx["Desconto antecipação"].astype(int)   # já em centavos (acima)
+        taxas_out = tx[tx["bruto_cent"] > 0][["filial", "d", "dt", "Produto", "band", "Código de autorização", "Número do terminal", "bruto_cent", "mdr_cent", "antec_cent"]].reset_index(drop=True)
+    else:
+        taxas_out = pd.DataFrame()
     canceladas = set(todas[canc.reindex(todas.index, fill_value=False)]["Código de autorização"].astype(str).str.strip())
     vend = todas[~canc.reindex(todas.index, fill_value=False) & ~todas["Código de autorização"].astype(str).str.strip().isin(canceladas)].copy()
     if len(vend):
@@ -216,7 +226,63 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
         tipo = "ANTEC" if str(vendas.iloc[0]["Tipo de pagamento"]).startswith("Antecipa") else ("DEBITO" if prod == "debito" else "CREDITO")
         chave = comp_out.setdefault(filial, {}).setdefault((vendas.iloc[0]["d"], prod), {})
         chave[(tipo, band)] = chave.get((tipo, band), 0) + int(-comp["Valor líquido"].sum())
-    return {"comp": comp_out, "antec": antec_out, "cobranca": cobr_out, "vendas": vendas_out, "cobre": cobre_out, "liq": liq_out}
+    return {"comp": comp_out, "antec": antec_out, "cobranca": cobr_out, "vendas": vendas_out, "cobre": cobre_out, "liq": liq_out, "taxas": taxas_out}
+
+
+def ler_taxas() -> dict:
+    """entrada/taxas_sicredi.csv: taxa contratada por produto e bandeira (produto;bandeira;taxa_pct), '*' vale para todas."""
+    out = {}
+    arq = RAIZ / "entrada" / "taxas_sicredi.csv"
+    if not arq.exists():
+        return out
+    for linha in arq.read_text(encoding="utf-8").splitlines()[1:]:
+        if not linha.strip() or linha.startswith("#"):
+            continue
+        prod, band, pct = [x.strip() for x in linha.split(";")[:3]]
+        out[(prod, band.upper())] = float(pct.replace(",", "."))
+    return out
+
+
+def confere_taxas(recebimentos: dict, de, ate) -> pd.DataFrame:
+    """Cada venda paga pela Sicredi × taxa do contrato: MDR = bruto × taxa (até R$ 0,01 de arredondamento) e
+    antecipação = bruto × 1,46% a.m. × dias/30, com dias = do pagamento ao vencimento (venda + 30, movido para o dia
+    útil seguinte; medido em 11/2026: 22.214 de 22.558 vendas com até R$ 0,05). Só vendas do período (dia de movimento)."""
+    taxas = ler_taxas(); tx = recebimentos.get("taxas")
+    if not taxas or tx is None or not len(tx):
+        return pd.DataFrame()
+    from portal_sicredi import dia_movimento
+    tx = tx.copy(); tx["Data"] = dia_movimento(tx["dt"])
+    tx = tx[(tx["Data"] >= de) & (tx["Data"] <= ate)]
+    am = taxas.get(("antecipacao", "*"), 0.0)
+    linhas = []
+    for r in tx.itertuples(index=False):
+        prod = "voucher" if "oucher" in str(r.Produto) else PROD.get(str(r.Produto))
+        if prod is None:
+            continue
+        taxa = taxas.get((prod, str(r.band).upper()), taxas.get((prod, "*")))
+        if taxa is None:
+            continue
+        mdr_esp = int(round(r.bruto_cent * taxa / 100)); d_mdr = r.mdr_cent - mdr_esp
+        antec_esp = 0; d_ant = 0; dias = None
+        if prod == "credito" and r.antec_cent > 0 and am and pd.notna(r.dt):
+            venc = (r.dt + pd.Timedelta(days=30)).date()
+            while venc.weekday() >= 5 or venc in FERIADOS:
+                venc += timedelta(days=1)
+            dias = (venc - r.d).days
+            antec_esp = int(round(r.bruto_cent * am / 100 * dias / 30)); d_ant = r.antec_cent - antec_esp
+        # só o que foi cobrado A MAIS que o contrato (cobrar a menos não é problema nosso); antecipação com folga de
+        # R$ 0,05 ou 2%, o que for maior (a Sicredi arredonda por dia e sobra 6–11 centavos em vendas grandes)
+        motivo = []
+        if d_mdr > 1:
+            motivo.append(f"MDR {r.mdr_cent / r.bruto_cent * 100:.2f}% em vez de {taxa:.2f}%")
+        if d_ant > max(5, antec_esp * 0.02):
+            motivo.append(f"antecipação R$ {r.antec_cent/100:.2f} em vez de R$ {antec_esp/100:.2f} ({dias} dias a {am:.2f}% a.m.)")
+        if not motivo:
+            continue
+        linhas.append({"Filial": r.filial, "Pagamento": r.d, "Venda": r.dt, "Dia de movimento": r.Data, "Produto": r.Produto, "Bandeira": r.band, "Autorização": r._5, "Terminal": r._6,
+                       "Bruto (R$)": r.bruto_cent / 100, "MDR cobrado (R$)": r.mdr_cent / 100, "Taxa contrato (%)": taxa, "MDR contrato (R$)": mdr_esp / 100, "Δ MDR (R$)": d_mdr / 100,
+                       "Antecipação cobrada (R$)": r.antec_cent / 100, "Antecipação contrato (R$)": antec_esp / 100, "Δ antecipação (R$)": d_ant / 100, "A mais (R$)": (d_mdr + d_ant) / 100, "Motivo": "; ".join(motivo)})
+    return pd.DataFrame(linhas).sort_values(["Filial", "Pagamento", "Venda"]) if linhas else pd.DataFrame()
 
 
 def com_compensacao(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_ate, comp: dict, antec_exata=None, liq_exato=None) -> dict:
@@ -505,14 +571,22 @@ def main() -> None:
                    "Lotes": ("Status", "size"), "Conciliados": ("Status", lambda s: int((s == "CONCILIADO").sum())),
                    "Divergentes": ("Status", lambda s: int(s.isin(["DIVERGENTE", "SEM CRÉDITO"]).sum())), "Aguardam extrato": ("Status", lambda s: int((s == "AGUARDA EXTRATO").sum())), "Aguardam portal": ("Status", lambda s: int((s == "AGUARDA PORTAL").sum()))})
            .round(2).reset_index())
+    T = confere_taxas(recebimentos, de, ate)
     out = RAIZ / "saida" / f"concilia_cartao_banco_{de}_a_{ate}.xlsx"
     with pd.ExcelWriter(out) as w:
         res.to_excel(w, sheet_name="Resumo loja", index=False)
         L.to_excel(w, sheet_name="Recebimentos", index=False)
         V.to_excel(w, sheet_name="Por dia de venda", index=False)
         ex.sort_values(["Loja", "Data"]).to_excel(w, sheet_name="Extrato cartão", index=False)
+        (T if len(T) else pd.DataFrame(columns=["Filial", "Pagamento", "Venda", "Produto", "Bandeira", "A mais (R$)", "Motivo"])).to_excel(w, sheet_name="Taxas fora do contrato", index=False)
+    if len(T):
+        # lista à parte para mandar à Sicredi (o roda_tudo apaga só os concilia_cartao_banco_*)
+        out_t = RAIZ / "saida" / f"taxas_fora_do_contrato_{de}_a_{ate}.xlsx"
+        with pd.ExcelWriter(out_t) as w:
+            T.groupby(["Filial", "Terminal", "Produto"]).agg(**{"Vendas": ("Bruto (R$)", "size"), "Bruto (R$)": ("Bruto (R$)", "sum"), "A mais (R$)": ("A mais (R$)", "sum")}).round(2).reset_index().to_excel(w, sheet_name="Por máquina", index=False)
+            T.to_excel(w, sheet_name="Vendas", index=False)
     n = L["Status"].value_counts().to_dict()
-    print(f"{len(L)} lotes · {n} · extrato lido até {extrato_ate} · gravado em {out}")
+    print(f"{len(L)} lotes · {n} · extrato lido até {extrato_ate} · taxas fora do contrato: {len(T)} vendas, R$ {T['A mais (R$)'].sum() if len(T) else 0:.2f} a mais · gravado em {out}")
 
 
 if __name__ == "__main__":

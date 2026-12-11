@@ -1,0 +1,12 @@
+produto;bandeira;taxa_pct
+credito;MASTER;0.91
+credito;VISA;0.91
+credito;ELO;1.35
+credito;AMEX;1.35
+credito;CABAL;1.40
+debito;MASTER;0.75
+debito;VISA;0.75
+debito;ELO;1.05
+debito;CABAL;1.10
+voucher;*;3.60
+antecipacao;*;1.46

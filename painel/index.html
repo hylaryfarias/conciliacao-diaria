@@ -302,7 +302,7 @@ footer{font-size:12.5px;color:var(--ink-muted);padding-block:0 8px;display:flex;
       <div class="regra"><b>O que o operador baixou vale</b>Dois cupons baixados e um só pagamento na máquina é falta de caixa, mesmo que os cupons sejam idênticos. O painel mantém a baixa sem par e só avisa que o vizinho é igual, para a loja explicar se a comanda foi fechada duas vezes ou se um pagamento não entrou.</div>
       <div class="regra"><b>Cupom R$ 0,00 é brinde</b>Cupom baixado com valor zero é brinde (aniversariante, refeição de colaborador), em qualquer forma de pagamento. Não entra na conciliação nem serve de pista para venda sem cupom.</div>
       <div class="regra"><b>Até R$ 1,00 é conciliado</b>Diferença de até R$ 1,00 para mais ou para menos entre o PDV e a máquina fecha, no lançamento e no dia. Acima disso é divergência.</div>
-      <div class="regra"><b>Aguardar não é divergir</b>Venda depois da última data do extrato fica como "aguarda extrato", fora do Δ e fora da contagem de casos.</div>
+      <div class="regra"><b>Aguardar não é divergir</b>Venda depois da última data do extrato fica como "aguarda extrato"; venda que o Histórico da Sicredi ainda mostra sem data de pagamento fica como "aguarda portal" (reexportar o Histórico daquele dia). As duas ficam fora do Δ e fora da contagem de casos.</div>
     </div>
   </section>
 
@@ -385,7 +385,7 @@ function statusLoja(l){
   if(!m.tem_maq) return {s:"aguarda", t:"aguarda relatório"};
   const diverg = m.dias.some(d => abertoEf(d) > TOL) || m.pendencias.some(p => !p.ajuste && !p.fechado && !p.comanda && !p.banco && p.valor > TOL && /FORMA|NÃO CAIU|SERVIÇO/.test(p.status));
   if(diverg) return {s:"erro", t:"divergência"};
-  if(tab !== "pix"){ const rt = recebTotais(recebLotes(m)); if(rt.n && (rt.agExt || rt.agPort)) return {s:"pendente", t:"aguarda extrato"}; if(rt.n && rt.aReceber > TOL) return {s:"pendente", t:"aguarda banco"}; if(rt.n && rt.div) return {s:"erro", t:"banco diverge"}; return {s:"ok", t: rt.n ? "fechou" : "PDV = máquina"}; }
+  if(tab !== "pix"){ const rt = recebTotais(recebLotes(m)); if(rt.n && rt.agExt) return {s:"pendente", t:"aguarda extrato"}; if(rt.n && rt.agPort) return {s:"pendente", t:"aguarda portal"}; if(rt.n && rt.aReceber > TOL) return {s:"pendente", t:"aguarda banco"}; if(rt.n && rt.div) return {s:"erro", t:"banco diverge"}; return {s:"ok", t: rt.n ? "fechou" : "PDV = máquina"}; }
   if(!m.tem_banco) return {s:"pendente", t:"sem extrato"};
   if(m.dias.some(d => (d.aguarda ?? 0) > 0.004)) return {s:"pendente", t:"aguarda extrato"};
   return {s:"ok", t:"fechou"};
@@ -645,7 +645,7 @@ function fechKpis(){
   <div class="bloco">
     <div class="ger-top"><div><h4>Fechamento do caixa · ${dBR(DE)} a ${dBR(ATE)}</h4>
       <div class="ger-big">${c.fechados.toLocaleString("pt-BR")} <small>de ${c.total.toLocaleString("pt-BR")} fechados · ${pct(c.fechados, c.total)}%</small></div></div>
-      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
+      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${D.taxas && D.taxas.vendas ? ` <span class="chip" data-s="erro" title="${esc(Object.entries(D.taxas.lojas).map(([n, t]) => `${n}: ${t.vendas} vendas, ${brl(t.a_mais)} a mais (${t.maquinas.map(m => m.terminal).join(", ")})`).join(" · "))}">${D.taxas.vendas} vendas com taxa fora do contrato (${brl(D.taxas.a_mais)} a mais)</span>` : ""}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
     ${barra(c)}
     <div class="ger-formas">${Object.entries(TABS).map(([m,v]) => { const pf = c.porForma[m]; return `<div><b>${v}</b> ${pf.fechado} de ${pf.total}${pf.olhar ? ` · <span class="olhar-n">${pf.olhar} p/ olhar</span>` : ""}</div>`; }).join("")}</div>
   </div>
@@ -680,7 +680,7 @@ function fechLojas(){
     const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
     const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
     return `<li><button class="loja" data-nome="${esc(l.nome)}" aria-pressed="${l.nome===sel}" style="--m:var(--${({ok:"ok",erro:"erro",aviso:"aviso",pendente:"pendente"})[s] || "ink-muted"})">
-    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
+    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}${D.taxas && D.taxas.lojas[l.nome] ? ` · taxa fora do contrato: ${D.taxas.lojas[l.nome].vendas} vendas (+${brl(D.taxas.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
   }).join("");
   ul.querySelectorAll(".loja").forEach(b => b.addEventListener("click", () => { sel = b.dataset.nome; try{localStorage.setItem("loja",sel)}catch(e){} fechLojas(); fechDetalhe(); vaiAoDetalhe(); }));
 }

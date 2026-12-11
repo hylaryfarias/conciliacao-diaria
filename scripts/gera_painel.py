@@ -118,6 +118,15 @@ def main() -> None:
     # etapa 2 do cartão: o que a Sicredi devia pagar × o que caiu na conta (concilia_cartao_banco.py)
     rec_l = le("concilia_cartao_banco_*.xlsx", "Recebimentos", col_data="Pagamento")
     rec_v = le("concilia_cartao_banco_*.xlsx", "Por dia de venda", col_data="Venda")
+    # taxas cobradas acima do contrato (entrada/taxas_sicredi.csv), só vendas do período
+    tx = le("concilia_cartao_banco_*.xlsx", "Taxas fora do contrato", col_data="Dia de movimento")
+    if len(tx):
+        tx = tx[(tx["Dia de movimento"] >= de) & (tx["Dia de movimento"] <= ate)]
+    taxas = {"vendas": int(len(tx)), "a_mais": r2(tx["A mais (R$)"].sum()) if len(tx) else 0.0, "lojas": {}}
+    if len(tx):
+        for f, g in tx.groupby("Filial"):
+            taxas["lojas"][f] = {"vendas": int(len(g)), "a_mais": r2(g["A mais (R$)"].sum()),
+                                 "maquinas": [{"terminal": str(t), "vendas": int(len(h)), "a_mais": r2(h["A mais (R$)"].sum())} for t, h in g.groupby("Terminal")]}
     # pendências só do período do painel
     no_per = lambda df: df[(df["Data"] >= de) & (df["Data"] <= ate)] if len(df) else df
     # crédito no banco depois do fim do período que paga um cupom DO período (madrugada do último dia cai no banco no
@@ -507,7 +516,7 @@ def main() -> None:
         lojas.append({"nome": filial, "marca": marca(filial), "ec": ec_de.get(filial), "aluguel": sorted(aluguel_de.get(filial, []), key=lambda a: a["data"]), "aluguel_outros": aluguel_outros.get(filial, []), "mod": mods, "caixa": caixa})
 
     dados = {"gerado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y %H:%M"), "de": de.isoformat(), "ate": ate.isoformat(),
-             "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "lojas": lojas}
+             "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas}
     # Vercel: uma página leve (index.html) + um arquivo de dados por mês (dados/<AAAA-MM>.json) + os cupons e
     # lançamentos de cada loja à parte (dados/<AAAA-MM>/<loja>.json), carregados quando alguém abre um dia.
     # Cópia do Claude (claude.html): tudo embutido numa página só, como antes.

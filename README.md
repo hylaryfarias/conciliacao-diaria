@@ -229,3 +229,16 @@ Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe s
   cupom a cupom nem no banco, só o total do dia na aba Caixa.
 - Aluguel das máquinas: 154 máquinas, R$ 8.166,00/mês no contrato. Cobrado: out R$ 8.166, nov R$ 1.401, dez R$ 2.284.
 - Novembro: 384 vendas de cartão nacional cobradas acima do contrato (crédito ~2,5%, débito ~1,5%), R$ 257,21 a mais.
+
+## Taxas no motor (gravado em 11/12/2026)
+
+- `entrada/taxas_sicredi.csv` guarda a taxa contratada por produto e bandeira (MDR), a antecipação (1,46% a.m.) e o
+  voucher (3,60%). `concilia_cartao_banco.py` confere cada venda paga pela Sicredi contra essa tabela: MDR = bruto ×
+  taxa (folga de R$ 0,01) e antecipação = bruto × 1,46% × dias/30, com vencimento = venda + 30 dias movido para o dia
+  útil seguinte (folga de R$ 0,05 ou 2%). Só o que foi cobrado **a mais** entra na lista.
+- Saída: aba "Taxas fora do contrato" no `concilia_cartao_banco_*.xlsx` e o arquivo `saida/taxas_fora_do_contrato_<de>_a_<ate>.xlsx`
+  (aba "Por máquina" + "Vendas"), pronto para mandar à Sicredi. No painel, aba Fechamento: chip "N vendas com taxa
+  fora do contrato (R$ X a mais)" e, em cada loja, "taxa fora do contrato: N vendas (+R$ X)".
+- Novembro/2026 (medido com o motor): 383 vendas, R$ 353,71 a mais, 380 delas na BIGGS 06 e 363 numa única máquina
+  (terminal TFI5EE70: crédito a 2,45% em vez de 0,91%, débito a 1,45% em vez de 0,75%). É a máquina que está cadastrada
+  fora do contrato, não a loja.
