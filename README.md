@@ -210,3 +210,6 @@ Conforme as lojas migram do Cloudfy para a Teknisa Retail, elas deixam de ter re
 passam só pela maquininha e pelo banco). A lista de lojas e a data da migração está em `entrada/lojas_teknisa.csv`.
 Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa cruzado com os "Lançamentos de Caixa"
 (`scripts/teknisa_lanc.py`); a forma de pagamento só aparece no export depois que o dia é consolidado na Teknisa.
+
+## Como responder (anotado em 11/12/2026)
+Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe só quando ela pedir.

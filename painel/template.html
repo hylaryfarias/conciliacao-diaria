@@ -377,7 +377,7 @@ function bancoLoja(l){
     if(m === "pix"){ if((d.nao_caiu || 0) > TOL){ r.div = r2(r.div - d.nao_caiu); r.dias.add(d.data); } else if((d.aguarda || 0) > TOL){ r.pend = r2(r.pend + d.aguarda); r.dias.add(d.data); } }
     else if(d.liquido !== undefined && d.liquido > TOL && !d.sem_pdv){ if(d.receb_st === "DIVERGENTE") r.dias.add(d.data); else if(d.receb_st !== "CONCILIADO"){ r.pend = r2(r.pend + d.liquido); r.dias.add(d.data); } }
   }
-  for(const m of ["credito","debito"]){ const rt = recebTotais(recebLotes(l.mod[m])); if(rt.div) r.div = r2(r.div + rt.delta); }
+  for(const m of ["credito","debito"]) for(const x of recebLotes(l.mod[m])) if(x.status === "DIVERGENTE" || x.status === "SEM CRÉDITO") r.div = r2(r.div + (x.delta || 0));   // só o Δ dos lotes que divergem; os centavos dos lotes que batem ficam de fora
   return r;
 }
 function statusLoja(l){
