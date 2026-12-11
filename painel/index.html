@@ -369,12 +369,15 @@ const sinalS = x => Math.abs(x) <= 0.004 ? "—" : (x > 0 ? "+" : "−") + brl(M
 // o banco da loja no recorte: quanto do líquido (PIX, crédito e débito) ainda não foi confirmado na conta e quanto diverge.
 // Um dia só está OK de verdade quando as três pontas batem: PDV = máquina E o banco creditou o esperado.
 function bancoLoja(l){
+  // pend: líquido do período que o banco ainda não confirmou. div: o que o banco pagou a mais ou a menos do esperado
+  // (PIX que não caiu, com sinal negativo; cartão: Δ dos lotes pagos, recebido − esperado)
   const r = {pend:0, div:0, dias:new Set()};
   for(const m of Object.keys(TABS)) for(const d of l.mod[m].dias){
     if(d.data < DE || d.data > ATE) continue;
-    if(m === "pix"){ if((d.nao_caiu || 0) > TOL){ r.div = r2(r.div + d.nao_caiu); r.dias.add(d.data); } else if((d.aguarda || 0) > TOL){ r.pend = r2(r.pend + d.aguarda); r.dias.add(d.data); } }
-    else if(d.liquido !== undefined && d.liquido > TOL && !d.sem_pdv){ if(d.receb_st === "DIVERGENTE"){ r.div = r2(r.div + d.liquido); r.dias.add(d.data); } else if(d.receb_st !== "CONCILIADO"){ r.pend = r2(r.pend + d.liquido); r.dias.add(d.data); } }
+    if(m === "pix"){ if((d.nao_caiu || 0) > TOL){ r.div = r2(r.div - d.nao_caiu); r.dias.add(d.data); } else if((d.aguarda || 0) > TOL){ r.pend = r2(r.pend + d.aguarda); r.dias.add(d.data); } }
+    else if(d.liquido !== undefined && d.liquido > TOL && !d.sem_pdv){ if(d.receb_st === "DIVERGENTE") r.dias.add(d.data); else if(d.receb_st !== "CONCILIADO"){ r.pend = r2(r.pend + d.liquido); r.dias.add(d.data); } }
   }
+  for(const m of ["credito","debito"]){ const rt = recebTotais(recebLotes(l.mod[m])); if(rt.div) r.div = r2(r.div + rt.delta); }
   return r;
 }
 function statusLoja(l){
@@ -642,7 +645,7 @@ function fechKpis(){
   <div class="bloco">
     <div class="ger-top"><div><h4>Fechamento do caixa · ${dBR(DE)} a ${dBR(ATE)}</h4>
       <div class="ger-big">${c.fechados.toLocaleString("pt-BR")} <small>de ${c.total.toLocaleString("pt-BR")} fechados · ${pct(c.fechados, c.total)}%</small></div></div>
-      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), div = r2(sum(b, x => x.div)); return (div > TOL ? ` <span class="chip" data-s="erro">banco diverge ${brl(div)}</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : !div ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
+      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
     ${barra(c)}
     <div class="ger-formas">${Object.entries(TABS).map(([m,v]) => { const pf = c.porForma[m]; return `<div><b>${v}</b> ${pf.fechado} de ${pf.total}${pf.olhar ? ` · <span class="olhar-n">${pf.olhar} p/ olhar</span>` : ""}</div>`; }).join("")}</div>
   </div>
@@ -673,9 +676,9 @@ function fechLojas(){
   const info = D.lojas.map(l => ({l, c: contaEstados([l]), t: fechTotais(lista.filter(f => f.loja === l.nome))}));
   info.sort((a,b) => (b.c.olhar - a.c.olhar) || (b.c.limpo - a.c.limpo) || a.l.nome.localeCompare(b.l.nome));
   ul.innerHTML = info.map(({l, c, t}) => {
-    const bk = bancoLoja(l), bancoOk = bk.div <= TOL && bk.pend <= TOL;
-    const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bk.div > TOL ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
-    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bk.div > TOL ? `banco diverge ${brl(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
+    const bk = bancoLoja(l), bDiv = Math.abs(bk.div) > TOL, bancoOk = !bDiv && bk.pend <= TOL;
+    const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
+    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
     return `<li><button class="loja" data-nome="${esc(l.nome)}" aria-pressed="${l.nome===sel}" style="--m:var(--${({ok:"ok",erro:"erro",aviso:"aviso",pendente:"pendente"})[s] || "ink-muted"})">
     <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
   }).join("");
@@ -1340,7 +1343,7 @@ function caixaDetalhe(){
   let html = "";
   if(l){
     const linhas = caixaLinhas(l, data), t = cxTotais(linhas);
-    const dbk = r2(t.caiu - t.esp), bkChip = t.semBanco ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco diverge ${sinalS(dbk)}</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
+    const dbk = r2(t.caiu - t.esp), bkChip = t.semBanco || linhas.some(r => r.btone === "aguarda") ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco ${sinalS(dbk)} contra o esperado</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
     html += `<div class="det-head"><h3>${esc(l.nome)} · ${dBR(data)} ${bkChip}</h3><span class="meta">PDV × adquirente por forma de pagamento · clique na loja de novo para ver todas</span></div>
     <div class="tablewrap"><table class="fech-t"><thead><tr><th>Forma</th><th>Cupons</th><th>Venda (PDV)</th><th>Máquina (Sicredi)</th><th>Diferença</th><th>Esperado na conta</th><th>Caiu na conta</th><th>Banco</th></tr></thead><tbody>
     ${linhas.map(r => `<tr><td>${esc(r.nome)}</td><td>${r.qtd ?? ""}</td>${tdV(r.pdv)}${tdV(r.semAdq ? null : r.maq)}${r.dif === null ? "<td>—</td>" : tdS(r.dif)}${tdV(r.esp ?? null)}${tdV(r.caiu ?? null)}<td>${r.semAdq || r.voucher ? "" : cxBanco(r)}</td></tr>`).join("")}
