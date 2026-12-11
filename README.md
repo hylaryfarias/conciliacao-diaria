@@ -220,3 +220,12 @@ Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe s
 - **Comanda agrupada**: uma passada na máquina igual à soma de 2 ou 3 cupons em aberto em até 30 minutos (operador
   cobrou duas comandas juntas) casa os cupons com a passada; se os cupons são de outra forma, viram transferência.
 - **NÃO vale** casar por mesmo valor em outro dia (até 3 dias): prova fraca, ela recusou.
+
+## Taxas contratadas com a Sicredi (anotadas em 11/12/2026, iguais nas 17 lojas)
+- Crédito à vista: Mastercard/Visa 0,91% · ELO/AMEX 1,35% · Cabal 1,40%. Débito: Mastercard/Visa 0,75% · ELO 1,05% · Cabal 1,10%.
+- Antecipação automática 1,46% ao mês, cobrada sobre o bruto, proporcional aos dias entre o pagamento e o vencimento
+  (venda + 30 dias, movido para o dia útil seguinte). Medido em novembro: 22.214 de 22.558 vendas batem com até R$ 0,05.
+- PIX sem taxa. Voucher (Alelo, Ticket, Pluxee…) 3,60% (medido 3,04% em novembro); voucher ainda não é conciliado
+  cupom a cupom nem no banco, só o total do dia na aba Caixa.
+- Aluguel das máquinas: 154 máquinas, R$ 8.166,00/mês no contrato. Cobrado: out R$ 8.166, nov R$ 1.401, dez R$ 2.284.
+- Novembro: 384 vendas de cartão nacional cobradas acima do contrato (crédito ~2,5%, débito ~1,5%), R$ 257,21 a mais.
