@@ -33,7 +33,11 @@ def ler_export(arq: str):
 def mov(dt): return (dt - pd.Timedelta(hours=VIRADA_H)).date()
 
 def main():
-    args = sys.argv[1:]; saida = args[0]; i = args.index("--")
+    args = sys.argv[1:]
+    ate = None
+    if "--ate" in args:   # só dias de movimento até esta data (o resto vem de outro relatório)
+        j = args.index("--ate"); ate = pd.Timestamp(args[j + 1]).date(); del args[j:j + 2]
+    saida = args[0]; i = args.index("--")
     lojas = {}   # loja -> (sigla, vendas)
     for spec in args[1:i]:
         loja, sigla, arq = spec.split("=", 2)
@@ -124,6 +128,7 @@ def main():
                 rows.append({"Filial": loja, "Caixa": f"{cx:03d} - {sigla} - TEKNISA {cx:03d}", "Data": mv.strftime("%d/%m/%Y"), "Cupom": cx * 1_000_000 + n, "Hora": x["dt"].strftime("%H:%M:%S"),
                              "Itens": x["itens"], "Chave": x["cup"], "CPF/CNPJ": "", "Nome do cliente": x["cli"], "Desc. pagam.": forma(f_), "Nr. parc": 1, "Vl. pagamento": val, "Modalidade": x["mod"], "Forma Teknisa": f_, "Fonte": "vendas"})
         df = pd.DataFrame(rows)
+        if len(df) and ate is not None: df = df[pd.to_datetime(df["Data"], dayfirst=True) <= pd.Timestamp(ate)]
         if not len(df): print(loja, "sem linhas"); continue
         df["_d"] = pd.to_datetime(df["Data"], dayfirst=True); df = df.sort_values(["_d", "Hora"]).drop(columns="_d")
         de, ate = pd.to_datetime(df["Data"], dayfirst=True).min(), pd.to_datetime(df["Data"], dayfirst=True).max()
