@@ -186,9 +186,15 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
     canc = t["Produto"].astype(str).str.startswith("Cancelamento")
     t["prodc"] = t["Produto"].map(PROD)
     t.loc[canc, "prodc"] = t.loc[canc, "Tipo transação"].astype(str).str.upper().map(lambda s: "credito" if s.startswith("CR") else "debito")
+    # cancelamento de crédito antecipado: a linha vem com "Desconto antecipação" negativo (a Sicredi devolve a taxa
+    # de antecipação da venda cancelada), mas o "Valor líquido" dela não inclui essa devolução. No banco o lote cai
+    # com a devolução: a diferença lote a lote era exatamente a antecipação das canceladas (medido 01–14/12: ISAIAS 02
+    # 07/12 +R$ 5,40, ISAIAS 01 07/12 +R$ 4,04, BIGGS 01 04/12 +R$ 2,50, 11 lotes no total, todos positivos)
+    cancelada = canc | t["Status da venda"].astype(str).str.strip().eq("Cancelada")   # dois layouts: linha "Cancelamento" ou a própria venda com status Cancelada e valores negativos
+    t["liq_banco"] = t["Valor líquido"] - t["Desconto antecipação"].where(cancelada, 0)
     todas = t[~t["comp"] & t["filial"].notna() & t["prodc"].notna()]
     for (filial, d, prod, band), g in todas.groupby(["filial", "d", "prodc", "band"]):
-        liq_out.setdefault(filial, {})[(d, prod, band)] = liq_out.get(filial, {}).get((d, prod, band), 0) + int(g["Valor líquido"].sum())
+        liq_out.setdefault(filial, {})[(d, prod, band)] = liq_out.get(filial, {}).get((d, prod, band), 0) + int(g["liq_banco"].sum())
     # conferência de taxas: toda venda paga (inclusive voucher), com bruto, MDR e antecipação como a Sicredi cobrou
     tx = t[~t["comp"] & t["filial"].notna() & ~canc & ~t["Produto"].astype(str).str.startswith("Cobrança")].copy()
     if len(tx):

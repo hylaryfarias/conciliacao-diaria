@@ -267,3 +267,6 @@ blocos curtos: 💳 Vendas (PDV × máquina), 🏦 Caiu na conta (com o motivo d
 o Histórico), 💸 Taxas (MDR, antecipação, aluguel e vendas fora do contrato por loja), 🧾 Caixa (fechados, sobra,
 falta, líquido, dias em conferência com a loja). Sem contagem de fechamentos na sobra/falta e sem "todas as diferenças
 com justificativa registrada". Fecha com "Painel: conciliacao-diaria.vercel.app".
+
+## Venda cancelada devolve a antecipação (14/12)
+No relatório de Recebimentos, a venda de crédito cancelada vem com "Desconto antecipação" negativo (a Sicredi devolve a taxa da venda cancelada), mas o "Valor líquido" da linha não inclui essa devolução. No banco o lote cai com ela. Por isso o painel mostrava todo dia "caiu a mais contra o esperado" (R$ 0,35 a R$ 5,40 por lote, sempre positivo, só crédito): não era arredondamento. O motor agora soma a devolução no líquido esperado do lote (`liq_banco` em `ler_recebimentos`). Medido 01–10/12: Δ total dos lotes conciliados caiu de R$ 22,88 para R$ 0,22, e o "divergente" ISAIAS 03 02/12 (+R$ 2,59) fechou. Arredondamento de verdade é ±R$ 0,01–0,02 por lote.
