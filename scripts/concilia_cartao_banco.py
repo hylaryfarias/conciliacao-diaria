@@ -233,7 +233,8 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
 
 
 def ler_taxas() -> dict:
-    """entrada/taxas_sicredi.csv: taxa contratada por produto e bandeira (produto;bandeira;taxa_pct), '*' vale para todas."""
+    """entrada/taxas_sicredi.csv: taxa contratada por produto e bandeira (produto;bandeira;taxa_pct;vigencia_de), '*' vale
+    para todas; vigencia_de vazia = desde sempre. Devolve {(produto, bandeira): [(vigencia_de | None, pct), ...]}."""
     out = {}
     arq = RAIZ / "entrada" / "taxas_sicredi.csv"
     if not arq.exists():
@@ -241,9 +242,19 @@ def ler_taxas() -> dict:
     for linha in arq.read_text(encoding="utf-8").splitlines()[1:]:
         if not linha.strip() or linha.startswith("#"):
             continue
-        prod, band, pct = [x.strip() for x in linha.split(";")[:3]]
-        out[(prod, band.upper())] = float(pct.replace(",", "."))
+        partes = [x.strip() for x in linha.split(";")] + ["", ""]
+        prod, band, pct, vig = partes[:4]
+        out.setdefault((prod, band.upper()), []).append((pd.Timestamp(vig).date() if vig else None, float(pct.replace(",", "."))))
     return out
+
+
+def taxa_em(taxas: dict, prod: str, band: str, dia) -> float | None:
+    """Taxa em vigor para a venda do dia: a de vigência mais recente ≤ dia (bandeira específica antes de '*')."""
+    for chave in ((prod, str(band).upper()), (prod, "*")):
+        cands = [(v, p) for v, p in taxas.get(chave, []) if v is None or v <= dia]
+        if cands:
+            return max(cands, key=lambda vp: vp[0] or date.min)[1]
+    return None
 
 
 def confere_taxas(recebimentos: dict, de, ate) -> pd.DataFrame:
@@ -252,17 +263,33 @@ def confere_taxas(recebimentos: dict, de, ate) -> pd.DataFrame:
     útil seguinte; medido em 11/2026: 22.214 de 22.558 vendas com até R$ 0,05). Só vendas do período (dia de movimento)."""
     taxas = ler_taxas(); tx = recebimentos.get("taxas")
     if not taxas or tx is None or not len(tx):
-        return pd.DataFrame()
+        return pd.DataFrame(), pd.DataFrame()
     from portal_sicredi import dia_movimento
     tx = tx.copy(); tx["Data"] = dia_movimento(tx["dt"])
     tx = tx[(tx["Data"] >= de) & (tx["Data"] <= ate)]
-    am = taxas.get(("antecipacao", "*"), 0.0)
-    linhas = []
+    linhas = []; aplicada = {}
     for r in tx.itertuples(index=False):
         prod = "voucher" if "oucher" in str(r.Produto) else PROD.get(str(r.Produto))
         if prod is None:
             continue
-        taxa = taxas.get((prod, str(r.band).upper()), taxas.get((prod, "*")))
+        dia_v = r.dt.date() if pd.notna(r.dt) else r.Data
+        taxa = taxa_em(taxas, prod, r.band, dia_v); am = taxa_em(taxas, "antecipacao", "*", dia_v) or 0.0
+        total = taxa_em(taxas, "credito_total", r.band, dia_v) if prod == "credito" else None
+        if taxa is None and total is None:
+            continue
+        # taxa efetivamente aplicada por loja × produto × bandeira × contrato em vigor (para confirmar a aplicação em cada unidade)
+        k = (r.filial, r.Produto, str(r.band).upper(), total if total is not None else taxa)
+        a = aplicada.setdefault(k, {"vendas": 0, "bruto": 0, "mdr": 0, "antec": 0, "desde": dia_v, "ate": dia_v})
+        a["vendas"] += 1; a["bruto"] += r.bruto_cent; a["mdr"] += r.mdr_cent; a["antec"] += r.antec_cent; a["desde"] = min(a["desde"], dia_v); a["ate"] = max(a["ate"], dia_v)
+        if total is not None and r.antec_cent > 0:
+            # contrato novo (14/12/2026): custo total do crédito à vista com antecipação automática = MDR + antecipação ≤ 2,33% do bruto
+            tot_esp = int(round(r.bruto_cent * total / 100)); d_tot = r.mdr_cent + r.antec_cent - tot_esp
+            if d_tot > max(2, tot_esp * 0.01):
+                linhas.append({"Filial": r.filial, "Pagamento": r.d, "Venda": r.dt, "Dia de movimento": r.Data, "Produto": r.Produto, "Bandeira": r.band, "Autorização": r._5, "Terminal": r._6,
+                               "Bruto (R$)": r.bruto_cent / 100, "MDR cobrado (R$)": r.mdr_cent / 100, "Taxa contrato (%)": total, "MDR contrato (R$)": None, "Δ MDR (R$)": None,
+                               "Antecipação cobrada (R$)": r.antec_cent / 100, "Antecipação contrato (R$)": None, "Δ antecipação (R$)": None, "A mais (R$)": d_tot / 100,
+                               "Motivo": f"custo total (MDR + antecipação) {(r.mdr_cent + r.antec_cent) / r.bruto_cent * 100:.2f}% em vez de {total:.2f}%"})
+            continue
         if taxa is None:
             continue
         mdr_esp = int(round(r.bruto_cent * taxa / 100)); d_mdr = r.mdr_cent - mdr_esp
@@ -285,7 +312,12 @@ def confere_taxas(recebimentos: dict, de, ate) -> pd.DataFrame:
         linhas.append({"Filial": r.filial, "Pagamento": r.d, "Venda": r.dt, "Dia de movimento": r.Data, "Produto": r.Produto, "Bandeira": r.band, "Autorização": r._5, "Terminal": r._6,
                        "Bruto (R$)": r.bruto_cent / 100, "MDR cobrado (R$)": r.mdr_cent / 100, "Taxa contrato (%)": taxa, "MDR contrato (R$)": mdr_esp / 100, "Δ MDR (R$)": d_mdr / 100,
                        "Antecipação cobrada (R$)": r.antec_cent / 100, "Antecipação contrato (R$)": antec_esp / 100, "Δ antecipação (R$)": d_ant / 100, "A mais (R$)": (d_mdr + d_ant) / 100, "Motivo": "; ".join(motivo)})
-    return pd.DataFrame(linhas).sort_values(["Filial", "Pagamento", "Venda"]) if linhas else pd.DataFrame()
+    T = pd.DataFrame(linhas).sort_values(["Filial", "Pagamento", "Venda"]) if linhas else pd.DataFrame()
+    A = pd.DataFrame([{"Filial": f, "Produto": p, "Bandeira": b, "Taxa contrato (%)": c, "Vendas": a["vendas"], "Vendas de": a["desde"], "até": a["ate"], "Bruto (R$)": a["bruto"] / 100,
+                       "MDR cobrado (R$)": a["mdr"] / 100, "MDR efetivo (%)": round(a["mdr"] / a["bruto"] * 100, 3) if a["bruto"] else None,
+                       "Antecipação cobrada (R$)": a["antec"] / 100, "Custo total (%)": round((a["mdr"] + a["antec"]) / a["bruto"] * 100, 3) if a["bruto"] else None}
+                      for (f, p, b, c), a in aplicada.items()]).sort_values(["Filial", "Produto", "Bandeira", "Vendas de"]) if aplicada else pd.DataFrame()
+    return T, A
 
 
 def com_compensacao(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_ate, comp: dict, antec_exata=None, liq_exato=None) -> dict:
@@ -577,7 +609,7 @@ def main() -> None:
                    "Lotes": ("Status", "size"), "Conciliados": ("Status", lambda s: int((s == "CONCILIADO").sum())),
                    "Divergentes": ("Status", lambda s: int(s.isin(["DIVERGENTE", "SEM CRÉDITO"]).sum())), "Aguardam extrato": ("Status", lambda s: int((s == "AGUARDA EXTRATO").sum())), "Aguardam portal": ("Status", lambda s: int((s == "AGUARDA PORTAL").sum()))})
            .round(2).reset_index())
-    T = confere_taxas(recebimentos, de, ate)
+    T, TA = confere_taxas(recebimentos, de, ate)
     out = RAIZ / "saida" / f"concilia_cartao_banco_{de}_a_{ate}.xlsx"
     with pd.ExcelWriter(out) as w:
         res.to_excel(w, sheet_name="Resumo loja", index=False)
@@ -585,12 +617,16 @@ def main() -> None:
         V.to_excel(w, sheet_name="Por dia de venda", index=False)
         ex.sort_values(["Loja", "Data"]).to_excel(w, sheet_name="Extrato cartão", index=False)
         (T if len(T) else pd.DataFrame(columns=["Filial", "Pagamento", "Venda", "Produto", "Bandeira", "A mais (R$)", "Motivo"])).to_excel(w, sheet_name="Taxas fora do contrato", index=False)
-    if len(T):
+        if len(TA):
+            TA.to_excel(w, sheet_name="Taxa aplicada por loja", index=False)
+    if len(T) or len(TA):
         # lista à parte para mandar à Sicredi (o roda_tudo apaga só os concilia_cartao_banco_*)
         out_t = RAIZ / "saida" / f"taxas_fora_do_contrato_{de}_a_{ate}.xlsx"
         with pd.ExcelWriter(out_t) as w:
-            T.groupby(["Filial", "Terminal", "Produto"]).agg(**{"Vendas": ("Bruto (R$)", "size"), "Bruto (R$)": ("Bruto (R$)", "sum"), "A mais (R$)": ("A mais (R$)", "sum")}).round(2).reset_index().to_excel(w, sheet_name="Por máquina", index=False)
+            (T if len(T) else pd.DataFrame(columns=["Filial", "Terminal", "Produto", "Bruto (R$)", "A mais (R$)"])).groupby(["Filial", "Terminal", "Produto"]).agg(**{"Vendas": ("Bruto (R$)", "size"), "Bruto (R$)": ("Bruto (R$)", "sum"), "A mais (R$)": ("A mais (R$)", "sum")}).round(2).reset_index().to_excel(w, sheet_name="Por máquina", index=False)
             T.to_excel(w, sheet_name="Vendas", index=False)
+            if len(TA):
+                TA.to_excel(w, sheet_name="Taxa aplicada por loja", index=False)
     n = L["Status"].value_counts().to_dict()
     print(f"{len(L)} lotes · {n} · extrato lido até {extrato_ate} · taxas fora do contrato: {len(T)} vendas, R$ {T['A mais (R$)'].sum() if len(T) else 0:.2f} a mais · gravado em {out}")
 

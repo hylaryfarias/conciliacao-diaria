@@ -242,3 +242,18 @@ Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe s
 - Novembro/2026 (medido com o motor): 383 vendas, R$ 353,71 a mais, 380 delas na BIGGS 06 e 363 numa única máquina
   (terminal TFI5EE70: crédito a 2,45% em vez de 0,91%, débito a 1,45% em vez de 0,75%). É a máquina que está cadastrada
   fora do contrato, não a loja.
+
+## Taxas novas a partir de 14/12/2026 (negociação, vigência 12 meses)
+
+- Débito Master/Visa 0,75% → 0,60%. Crédito à vista 2,40% → 2,33% no custo total (MDR + antecipação automática).
+  ELO, AMEX, Cabal e voucher: sem mudança informada; seguem as taxas antigas até confirmação.
+- `entrada/taxas_sicredi.csv` ganhou a coluna `vigencia_de`: o motor usa a taxa em vigor na data da venda. Para o
+  crédito Master/Visa de 14/12 em diante a conferência é pelo custo total (`credito_total`), porque a Sicredi não
+  informou a divisão entre MDR e antecipação.
+- Medido em 01–10/12 (contrato antigo): crédito Master/Visa já custava 2,33–2,35% no total (0,91% + antecipação);
+  a economia real da negociação está no débito (0,15 ponto). Confirmar com os Recebimentos de 15/12 em diante.
+- Aba "Taxa aplicada por loja" (no `concilia_cartao_banco_*.xlsx` e no `taxas_fora_do_contrato_*.xlsx`): taxa
+  efetiva por loja × produto × bandeira × contrato em vigor, para dar a devolutiva de que a taxa nova entrou em
+  todas as unidades. Vendas fora do contrato continuam na aba própria e no chip do painel.
+- Para validar: Histórico de vendas de 14/12 em diante e Recebimentos exportados a partir de 15/12 à tarde
+  (pagamentos de 15/12 = vendas de 14/12 no débito e no crédito antecipado).
