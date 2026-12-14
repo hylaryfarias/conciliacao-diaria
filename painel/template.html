@@ -981,9 +981,9 @@ function taxasRecorte(){   // vendas com taxa fora do contrato só nos dias do r
   const it = ((D && D.taxas && D.taxas.itens) || []).filter(x => x.dia >= DE && x.dia <= ATE);
   if(!it.length && D && D.taxas && !D.taxas.itens) return D.taxas;   // dados antigos, sem itens: total do período
   const lojas = {};
-  for(const x of it){ const l = lojas[x.loja] ||= {vendas:0, a_mais:0, _m:{}}; l.vendas++; l.a_mais = r(l.a_mais + x.a_mais); const m = l._m[x.terminal] ||= {terminal:x.terminal, vendas:0, a_mais:0}; m.vendas++; m.a_mais = r(m.a_mais + x.a_mais); }
+  for(const x of it){ const l = lojas[x.loja] ||= {vendas:0, a_mais:0, _m:{}}; l.vendas++; l.a_mais = r2(l.a_mais + x.a_mais); const m = l._m[x.terminal] ||= {terminal:x.terminal, vendas:0, a_mais:0}; m.vendas++; m.a_mais = r2(m.a_mais + x.a_mais); }
   for(const l of Object.values(lojas)){ l.maquinas = Object.values(l._m); delete l._m; }
-  return {vendas: it.length, a_mais: r(it.reduce((a,x) => a + x.a_mais, 0)), lojas};
+  return {vendas: it.length, a_mais: r2(it.reduce((a,x) => a + x.a_mais, 0)), lojas};
 }
 let DE = D0 ? D0.de : "", ATE = D0 ? D0.ate : "";   // "de … até" escolhidos no topo: cartões, lista de lojas, dias e pendências só nesse recorte
 function recorteDoMes(){
