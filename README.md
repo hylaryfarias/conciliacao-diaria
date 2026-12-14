@@ -222,6 +222,9 @@ Pedir arquivo só quando ele já pode existir na data de hoje (horário de Bras�
 - **Comanda agrupada**: uma passada na máquina igual à soma de 2 ou 3 cupons em aberto em até 30 minutos (operador
   cobrou duas comandas juntas) casa os cupons com a passada; se os cupons são de outra forma, viram transferência.
 - **NÃO vale** casar por mesmo valor em outro dia (até 3 dias): prova fraca, ela recusou.
+- **NUNCA casar venda de uma loja com outra** (14/12/2026): passada na máquina de uma loja nunca explica cupom de outra loja,
+  mesmo com valor igual e horário próximo (ex.: ROBS débito R$ 77,15 23:56 × BIGGS 02 cupom R$ 77,15 00:20 em 01/12 é coincidência).
+  Cada loja fecha só com o próprio PDV, a própria máquina e o próprio extrato. Nem sugerir.
 
 ## Taxas contratadas com a Sicredi (anotadas em 11/12/2026, iguais nas 17 lojas)
 - Crédito à vista: Mastercard/Visa 0,91% · ELO/AMEX 1,35% · Cabal 1,40%. Débito: Mastercard/Visa 0,75% · ELO 1,05% · Cabal 1,10%.
