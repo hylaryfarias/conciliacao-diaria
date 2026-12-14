@@ -257,3 +257,11 @@ Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe s
   todas as unidades. Vendas fora do contrato continuam na aba própria e no chip do painel.
 - Para validar: Histórico de vendas de 14/12 em diante e Recebimentos exportados a partir de 15/12 à tarde
   (pagamentos de 15/12 = vendas de 14/12 no débito e no crédito antecipado).
+
+## Texto do fechamento (aprovado em 14/12/2026, manter assim)
+
+Botão de copiar da aba Fechamento, formato WhatsApp: cabeçalho em negrito com período, uma linha de contexto, e quatro
+blocos curtos: 💳 Vendas (PDV × máquina), 🏦 Caiu na conta (com o motivo da diferença, o que falta cair e o que espera
+o Histórico), 💸 Taxas (MDR, antecipação, aluguel e vendas fora do contrato por loja), 🧾 Caixa (fechados, sobra,
+falta, líquido, dias em conferência com a loja). Sem contagem de fechamentos na sobra/falta e sem "todas as diferenças
+com justificativa registrada". Fecha com "Painel: conciliacao-diaria.vercel.app".
