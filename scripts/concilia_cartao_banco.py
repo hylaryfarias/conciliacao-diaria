@@ -135,7 +135,7 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
              "cobre": {filial: [(de, ate)]}}                            períodos cobertos"""
     from python_calamine import CalamineWorkbook
     comp_out, antec_out, cobr_out, vendas_out, cobre_out, liq_out = {}, {}, {}, {}, {}, {}
-    partes = []
+    partes = []; fut = []
     for arq in caminhos:
         wb = CalamineWorkbook.from_path(arq)
         rows = wb.get_sheet_by_name(wb.sheet_names[0]).to_python()
@@ -163,7 +163,11 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
                 if ja:
                     t = t[~((t["filial"] == filial) & t["_d"].map(lambda d: any(a <= d <= b for a, b in ja)))]
                 if ate_f < ate_r:
-                    t = t[~((t["filial"] == filial) & (t["_d"] > ate_f))]   # o resto é parcial: não vale como data real nem como líquido exato
+                    # o resto é parcial: não vale como líquido exato do lote, mas a data de pagamento de cada venda
+                    # é a programada pela Sicredi e vale para dizer quando a venda cai (medido: BIGGS 02, AMEX de
+                    # 11/12, "Liquidação de Venda" em 15/12; sem isso o motor chutava 14/12 e cobrava o banco)
+                    fut.append(t[(t["filial"] == filial) & (t["_d"] > ate_f)])
+                    t = t[~((t["filial"] == filial) & (t["_d"] > ate_f))]
                 cobre_out.setdefault(filial, []).append((de_r, ate_f))
         partes.append(t)
     if not partes:
@@ -205,8 +209,16 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
         taxas_out = tx[tx["bruto_cent"] > 0][["filial", "d", "dt", "Produto", "band", "Código de autorização", "Número do terminal", "bruto_cent", "mdr_cent", "antec_cent"]].reset_index(drop=True)
     else:
         taxas_out = pd.DataFrame()
+    todas_v = todas
+    if fut:
+        f = pd.concat(fut, ignore_index=True)
+        f["d"] = pd.to_datetime(f["Data de pagamento"], dayfirst=True).dt.date
+        f["band"] = f["Bandeira"].map(lambda b: BAND.get(str(b), str(b).upper().split()[0] if str(b).strip() else ""))
+        f = f[~f["Produto"].astype(str).str.contains("Aluguel|Cobrança|Cancelamento") & f["filial"].notna() & f["Produto"].map(PROD).notna()
+              & ~f["Status da venda"].astype(str).str.strip().eq("Cancelada")]
+        todas_v = pd.concat([todas, f], ignore_index=True)
     canceladas = set(todas[canc.reindex(todas.index, fill_value=False)]["Código de autorização"].astype(str).str.strip())
-    vend = todas[~canc.reindex(todas.index, fill_value=False) & ~todas["Código de autorização"].astype(str).str.strip().isin(canceladas)].copy()
+    vend = todas_v[~canc.reindex(todas_v.index, fill_value=False) & ~todas_v["Código de autorização"].astype(str).str.strip().isin(canceladas)].copy()
     if len(vend):
         from portal_sicredi import dia_movimento
         vend["prod"] = vend["Produto"].map(PROD)
@@ -218,6 +230,7 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
         vend["liq_cent"] = vend["bruto_cent"] - vend["mdr_cent"]   # líquido antes da antecipação, como no Histórico
         vend["Cód. de autorização"] = vend["Código de autorização"].astype(str).str.strip()
         cols = ["d", "prod", "band", "dt", "Data", "pago_em", "pagto", "bruto_cent", "mdr_cent", "liq_cent", "Cód. de autorização"]
+        vend = vend.drop_duplicates(["filial", "Cód. de autorização", "dt", "bruto_cent"])
         for filial, g in vend.groupby("filial"):
             vendas_out[filial] = g[cols].reset_index(drop=True)
     vendas_cred = todas[todas["prodc"] == "credito"]
@@ -366,7 +379,7 @@ def lote(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_at
     if not len(x):
         out.update({"Status": "SEM CRÉDITO", "Δ recebido − esperado (R$)": -liq / 100, "Detalhe": "o portal diz que pagou e não há crédito Sicredi nesse dia no extrato"})
         return out
-    por_band = []; falta_band = 0
+    por_band = []; falta_band = 0; delta_band = {}
     exato = liq_exato or {}
     if prod == "debito":
         esperado = 0
@@ -374,6 +387,7 @@ def lote(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_at
             e_b = int(x[x["band"] == b]["cent"].sum()); l_b = exato.get(b, int(g["liq_cent"].sum()))   # relatório de recebimentos: valor exato
             esperado += l_b
             falta_band += max(0, l_b - e_b)
+            delta_band[b] = e_b - l_b
             if abs(e_b - l_b) > tol(l_b):
                 por_band.append(f"{b}: previsto R$ {l_b/100:.2f}, recebido R$ {e_b/100:.2f} (Δ {(e_b-l_b)/100:+.2f})")
         for b in set(x["band"]) - set(v["band"]):
@@ -398,6 +412,7 @@ def lote(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_at
             esp_b = exato[b] if b in exato else (l_b - exata[b]) if b in exata else cr_b + int(round(base * (1 - taxa)))   # relatório de recebimentos: valor exato por bandeira
             esperado += esp_b
             falta_band += max(0, esp_b - (cr_b + an_b))
+            delta_band[b] = (cr_b + an_b) - esp_b
             if abs((cr_b + an_b) - esp_b) > tol(l_b):
                 por_band.append(f"{b}: líquido R$ {l_b/100:.2f}, esperado R$ {esp_b/100:.2f}, recebido R$ {(cr_b+an_b)/100:.2f} (Δ {((cr_b+an_b)-esp_b)/100:+.2f})")
         for b in set(x["band"]) - set(v["band"]):
@@ -407,6 +422,7 @@ def lote(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_at
     out["Esperado na conta (R$)"] = esperado / 100
     out["Δ recebido − esperado (R$)"] = (recebido - esperado) / 100
     out["_falta_band"] = falta_band
+    out["_delta_band"] = delta_band   # Δ por bandeira, para repartir entre a parte do período e a de fora
     fecha = abs(recebido - esperado) <= tol(esperado)
     # crédito antecipado: a Sicredi calcula o desconto de antecipação sobre o lote e o relatório mostra o desconto
     # arredondado venda a venda; sobram centavos a favor da loja (medido: até R$ 0,07 por venda). Não é divergência.
@@ -596,6 +612,16 @@ def main() -> None:
                     l_.update({"Status": "LOTE FORA DO PERÍODO", "Recebido (R$)": None, "Δ recebido − esperado (R$)": 0.0,
                                "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito junta vendas de depois que o Histórico lido ainda não traz; confere no mês seguinte ou com o relatório de recebimentos"})
                 elif l_["Recebido (R$)"] is not None and esp_p is not None:
+                    # o Δ do lote é repartido por bandeira na proporção do líquido do período: a falta de uma venda de
+                    # fora do período (ex.: AMEX de 11/12 num lote pago em 14/12) não vira cobrança do dia 10
+                    db = l_.get("_delta_band") or {}
+                    if db:
+                        liq_b_all = va.groupby("band")["liq_cent"].sum().to_dict(); liq_b_p = vp.groupby("band")["liq_cent"].sum().to_dict()
+                        delta_p = sum(dv * (liq_b_p.get(b, 0) / liq_b_all[b]) for b, dv in db.items() if liq_b_all.get(b)) / 100
+                        delta_p += sum(dv for b, dv in db.items() if not liq_b_all.get(b)) / 100   # bandeira recebida sem venda prevista: fica onde está
+                        l_["Δ recebido − esperado (R$)"] = round(delta_p, 2)
+                        if l_["Status"] in ("CONCILIADO", "DIVERGENTE"):
+                            l_["Status"] = "CONCILIADO" if abs(delta_p) <= tol(int(round(esp_p * 100))) / 100 else "DIVERGENTE"
                     l_["Recebido (R$)"] = round(esp_p + l_["Δ recebido − esperado (R$)"], 2)
             lotes.extend(l_ for l_ in do_dia if not l_.pop("_fora", False))
         # por dia de venda: para onde foi o líquido de cada dia e se chegou
@@ -607,7 +633,7 @@ def main() -> None:
                                   "Pago em": ", ".join(p.strftime("%d/%m") for p in pagos),
                                   "Status": "CONCILIADO" if status and all(s == "CONCILIADO" for s in status) else "DIVERGENTE" if any(s in ("DIVERGENTE", "SEM CRÉDITO") for s in status) else "AGUARDA PORTAL" if any(s == "AGUARDA PORTAL" for s in status) else "AGUARDA EXTRATO"})
 
-    L = pd.DataFrame(lotes).drop(columns=["_falta_band"], errors="ignore").sort_values(["Filial", "Pagamento", "Produto"])
+    L = pd.DataFrame(lotes).drop(columns=["_falta_band", "_delta_band"], errors="ignore").sort_values(["Filial", "Pagamento", "Produto"])
     V = pd.DataFrame(por_dia_venda).sort_values(["Filial", "Venda", "Produto"])
     res = (L[L["Status"] != "VENDA ANTES DO PERÍODO"].groupby(["Filial", "Produto"])
            .agg(**{"Líquido previsto (R$)": ("Líquido previsto (R$)", "sum"), "Antecipação (R$)": ("Antecipação (R$)", "sum"), "Esperado na conta (R$)": ("Esperado na conta (R$)", "sum"),
