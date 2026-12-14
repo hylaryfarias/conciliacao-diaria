@@ -69976,22 +69976,6 @@
    "criado_em": "2026-12-11T16:02:44Z",
    "por": null
   },
-  "ISAIAS-01---MARINGA_pix_2026-12-07": {
-   "loja": "ISAIAS 01 - MARINGA",
-   "mod": "pix",
-   "data": "2026-12-07",
-   "aberto": 329.39,
-   "caixa": 66.49,
-   "pdv": 1912.95,
-   "pdv_rel": 1912.95,
-   "transf": 0,
-   "maq": 1979.44,
-   "delta": 66.49,
-   "motivo": "sobra",
-   "justificativa": "Dia fechado com sobra de R$ 66,49 no PIX: falta de R$ 131,45: cupom 49538 (22:56, R$ 131,45, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 197,94: PIX às 22:56 (R$ 141,35), PIX às 23:20 (R$ 56,59) na máquina sem cupom no PDV.",
-   "criado_em": "2026-12-11T16:02:44Z",
-   "por": null
-  },
   "ISAIAS-01---MARINGA_debito_2026-12-09": {
    "loja": "ISAIAS 01 - MARINGA",
    "mod": "debito",
@@ -72632,22 +72616,6 @@
    "criado_em": "2026-12-14T14:28:48Z",
    "por": null
   },
-  "ISAIAS-03---MADRE_credito_2026-12-10": {
-   "loja": "ISAIAS 03 - MADRE",
-   "mod": "credito",
-   "data": "2026-12-10",
-   "aberto": 0,
-   "caixa": 0,
-   "pdv": 3074.9,
-   "pdv_rel": 3074.9,
-   "transf": 0,
-   "maq": 3219.95,
-   "delta": 145.05,
-   "motivo": "bateu",
-   "justificativa": "Conferido no fechamento de 10/12: no crédito a diferença de +R$ 145,05 é mesa dividida, comanda 20419: fechou com o mesmo total nos dois lados, só com outra divisão de formas de pagamento (comanda 20419 fechou 290.40: PDV Débito 290.40 · máquina Crédito 145.20 (22:13) + Débito 145.20 (22:13)). Compensa nas outras formas, nada em aberto.",
-   "criado_em": "2026-12-14T14:28:48Z",
-   "por": null
-  },
   "ISAIAS-03---MADRE_debito_2026-12-10": {
    "loja": "ISAIAS 03 - MADRE",
    "mod": "debito",
@@ -73046,6 +73014,38 @@
    "motivo": "bateu",
    "justificativa": "Conferido no fechamento de 10/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado.",
    "criado_em": "2026-12-14T14:29:51Z",
+   "por": null
+  },
+  "ISAIAS-03---MADRE_credito_2026-12-10": {
+   "loja": "ISAIAS 03 - MADRE",
+   "mod": "credito",
+   "data": "2026-12-10",
+   "aberto": 0,
+   "caixa": 145.05,
+   "pdv": 3074.9,
+   "pdv_rel": 3074.9,
+   "transf": 0,
+   "maq": 3219.95,
+   "delta": 145.05,
+   "motivo": "sobra",
+   "justificativa": "Conferido no fechamento de 10/12: no crédito a diferença de +R$ 145,05 é mesa dividida, comanda 20419: fechou com o mesmo total nos dois lados, só com outra divisão de formas de pagamento (comanda 20419 fechou 290.40: PDV Débito 290.40 · máquina Crédito 145.20 (22:13) + Débito 145.20 (22:13)). Compensa nas outras formas, nada em aberto.",
+   "criado_em": "2026-12-14T14:31:20Z",
+   "por": null
+  },
+  "ISAIAS-01---MARINGA_pix_2026-12-07": {
+   "loja": "ISAIAS 01 - MARINGA",
+   "mod": "pix",
+   "data": "2026-12-07",
+   "aberto": 384.39,
+   "caixa": 11.49,
+   "pdv": 1912.95,
+   "pdv_rel": 1912.95,
+   "transf": 0,
+   "maq": 1924.44,
+   "delta": 11.49,
+   "motivo": "sobra",
+   "justificativa": "Dia fechado com sobra de R$ 11,49 no PIX: falta de R$ 186,45: cupom 49553 (23:26, R$ 55,00, PIX MAQUININHA), cupom 49538 (22:56, R$ 131,45, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 197,94: PIX às 22:56 (R$ 141,35), PIX às 23:20 (R$ 56,59) na máquina sem cupom no PDV.",
+   "criado_em": "2026-12-14T14:31:27Z",
    "por": null
   }
  },
