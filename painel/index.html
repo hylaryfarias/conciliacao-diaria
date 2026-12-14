@@ -618,7 +618,7 @@ function textoDiretoria(){ const TX = taxasRecorte();
   L.push(`*Conciliação diária · PIX, crédito e débito · ${nLojas} lojas · ${periodo}*`);
   L.push(`Cruzamento do PDV com as maquininhas Sicredi e o extrato bancário`);
   L.push("");
-  L.push(`💳 *Vendas:* PDV ${brl(fl.pdv)} · máquina ${brl(fl.maq)}${Math.abs(difMaq) > 0.004 ? ` (${sinalS(difMaq)})` : " (igual)"}`);
+  L.push(`💳 *Vendas:* `, `PDV ${brl(fl.pdv)} · `, `Máquina ${brl(fl.maq)} `, `Resultado: ${Math.abs(difMaq) > 0.004 ? `(${sinalS(difMaq)})` : "(igual)"}`, ``);
   L.push(`🏦 *Caiu na conta:* ${brl(fl.caiu)}${Math.abs(fl.dif) > 0.004 ? ` (${sinalS(fl.dif)} contra o esperado)` : " (bate com o esperado)"}`);
   if(Math.abs(fl.dif) > 0.004) L.push(`> ${explicaDif(fl)}`);
   if(fl.aCair > 0.004){

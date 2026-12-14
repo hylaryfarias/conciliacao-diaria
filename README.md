@@ -276,3 +276,5 @@ A Sicredi paga num lote só vendas de dias diferentes (10 e 11/12 caíram juntas
 
 ## Regra 4 (aprovada em 14/12/2026): dinheiro com correspondência exata
 Cupom lançado como DINHEIRO no PDV com o mesmo valor de uma passada da máquina sem cupom, no mesmo dia, vira a forma da máquina (transferência dinheiro → PIX/crédito/débito). Se houver mais de um cupom dinheiro com o valor, vai o mais próximo no horário. Caso medido: BIGGS 02, 09/12, o caixa fechou cinco comandas como dinheiro de madrugada e às 17:50 (R$ 253,05) que tinham passado na máquina. Medido em 01–12/12: 33 trocas, R$ 1.443,59, 15 delas no BIGGS 02. Script: scratchpad `mede4.mjs` + `regra4.py <de> <ate> [--grava]`.
+
+Formato ajustado em 14/12 (tarde): sub-linhas começam com ">" na coluna 0 (citação do WhatsApp; com espaço antes não funciona); bloco Vendas em 4 linhas ("💳 *Vendas:* " / "PDV … · " / "Máquina … " / "Resultado: (±R$ …)") e linha em branco depois; "a cair" traz a data do lote ("R$ 33,05 cai 15/12"); sem linha "Nenhuma loja em conferência"; lote sem Recebimentos: "+R$ X em N lotes que o Recebimentos ainda não cobre".
