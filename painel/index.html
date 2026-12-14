@@ -629,9 +629,9 @@ function textoDiretoria(){
   L.push("");
   L.push("Fechamento do caixa");
   L.push(`• ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechamentos concluídos (${pct(c.fechados, c.total)}%) · ${nLojas} lojas × ${nDias} dias × 3 formas`);
-  L.push(`• Sobra na máquina nos dias fechados: ${brl(t.sobra)} (${nSobra} fechamento${nSobra===1?"":"s"})`);
-  L.push(`• Falta no caixa nos dias fechados: ${brl(Math.abs(t.falta))} (${nFalta} fechamento${nFalta===1?"":"s"})`);
-  L.push(`• Líquido: ${brlS(t.liq)} · todas as diferenças com justificativa registrada`);
+  L.push(`• Sobra na máquina nos dias fechados: ${brl(t.sobra)}`);
+  L.push(`• Falta no caixa nos dias fechados: ${brl(Math.abs(t.falta))}`);
+  L.push(`• Líquido: ${brlS(t.liq)}`);
   L.push(`• Em conferência com as lojas: ${c.olhar} dia${c.olhar===1?"":"s"} com diferença real entre PDV e máquina${c.semmaq ? ` · ${c.semmaq} aguardam relatório da maquininha` : ""}`);
   if(sv.length || c.semmaq){ L.push(""); L.push("Pontos de atenção"); }
   if(sv.length) L.push(`• ${sv.length} PIX (${brl(somaV(sv))}) entraram na conta sem ser venda: duplicidades já devolvidas e transferências de outra natureza`);
