@@ -289,7 +289,7 @@ def confere_taxas(recebimentos: dict, de, ate) -> pd.DataFrame:
     linhas = []; aplicada = {}
     for r in tx.itertuples(index=False):
         prod = "voucher" if "oucher" in str(r.Produto) else PROD.get(str(r.Produto))
-        if prod is None:
+        if prod is None or "arcelado" in str(r.Produto):   # parcelado: taxa própria não cadastrada e o relatório traz uma linha por parcela (BIGGS 04, 05/12, 2x R$ 42,90 virava "2 vendas fora do contrato")
             continue
         dia_v = r.dt.date() if pd.notna(r.dt) else r.Data
         taxa = taxa_em(taxas, prod, r.band, dia_v); am = taxa_em(taxas, "antecipacao", "*", dia_v) or 0.0

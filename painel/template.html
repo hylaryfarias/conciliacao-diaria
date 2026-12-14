@@ -600,7 +600,7 @@ function explicaDif(fl){
   if(Math.abs(fl.pixDif) > 0.004) partes.push(`${sinalS(fl.pixDif)} de ${fl.pixNaoCaiu || ""} PIX da maquininha que não ${fl.pixNaoCaiu===1?"caiu":"caíram"} na conta`.replace("de  PIX", "em PIX"));
   return partes.join("; ") || "diferença residual";
 }
-function textoDiretoria(){
+function textoDiretoria(){ const TX = taxasRecorte();
   const lista = fechLista(), t = fechTotais(lista), c = contaEstados(D.lojas), fl = fluxoDinheiro(D.lojas), bl = bancoLista();
   const sv = bl.filter(p => p.grupo === "sem venda");
   const rc = recebTotais(D.lojas.flatMap(l => recebLotes(l.mod.credito || {}))), rd = recebTotais(D.lojas.flatMap(l => recebLotes(l.mod.debito || {})));
@@ -622,7 +622,7 @@ function textoDiretoria(){
   if(fl.aConf > 0.004) L.push(`   ${brl(fl.aConf)} caíram e esperam o Histórico da Sicredi pra bater`);
   if(sv.length) L.push(`   ${sv.length} PIX (${brl(somaV(sv))}) entraram sem ser venda (duplicidades devolvidas e transferências)`);
   L.push(`💸 *Taxas:* MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}`);
-  L.push(`   ${D.taxas && D.taxas.vendas ? `${D.taxas.vendas} venda${D.taxas.vendas===1?"":"s"} fora do contrato (${brl(D.taxas.a_mais)} a mais): ${Object.entries(D.taxas.lojas).map(([n, x]) => `${n.split(" - ")[0]} (${x.vendas})`).join(", ")}` : "todas as vendas na taxa do contrato"}`);
+  L.push(`   ${TX && TX.vendas ? `${TX.vendas} venda${TX.vendas===1?"":"s"} fora do contrato (${brl(TX.a_mais)} a mais): ${Object.entries(TX.lojas).map(([n, x]) => `${n.split(" - ")[0]} (${x.vendas})`).join(", ")}` : "todas as vendas na taxa do contrato"}`);
   L.push(`🧾 *Caixa:* ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechados`);
   L.push(`   Sobra ${brl(t.sobra)} · Falta ${brl(Math.abs(t.falta))} · Líquido ${brlS(t.liq)}`);
   const olhar = [];
@@ -633,7 +633,7 @@ function textoDiretoria(){
   L.push(`Painel: conciliacao-diaria.vercel.app`);
   return L.join("\n");
 }
-function fechKpis(){
+function fechKpis(){ const TX = taxasRecorte();
   const lista = fechLista(), t = fechTotais(lista), c = contaEstados(D.lojas), fl = fluxoDinheiro(D.lojas);
   const nSobra = lista.filter(f => difDe(f) > TOL).length, nFalta = lista.filter(f => difDe(f) < -TOL).length;
   const tone = x => Math.abs(x) <= 0.004 ? "" : x > 0 ? "ok" : "erro";
@@ -643,7 +643,7 @@ function fechKpis(){
   <div class="bloco">
     <div class="ger-top"><div><h4>Fechamento do caixa · ${dBR(DE)} a ${dBR(ATE)}</h4>
       <div class="ger-big">${c.fechados.toLocaleString("pt-BR")} <small>de ${c.total.toLocaleString("pt-BR")} fechados · ${pct(c.fechados, c.total)}%</small></div></div>
-      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), conf = r2(sum(b, x => x.conf)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : "") + (conf > TOL ? ` <span class="chip" data-s="aguarda" title="o banco creditou; o Histórico da Sicredi ainda não traz a data de pagamento e a antecipação dessas vendas. Reexportar o Histórico desses dias.">${brl(conf)} caiu, falta o Histórico da Sicredi pra bater</span>` : "") + (pend <= TOL && conf <= TOL && Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${D.taxas && D.taxas.vendas ? ` <span class="chip" data-s="erro" title="${esc(Object.entries(D.taxas.lojas).map(([n, t]) => `${n}: ${t.vendas} vendas, ${brl(t.a_mais)} a mais (${t.maquinas.map(m => m.terminal).join(", ")})`).join(" · "))}">${D.taxas.vendas} vendas com taxa fora do contrato (${brl(D.taxas.a_mais)} a mais)</span>` : ""}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
+      <div class="ger-chips">${c.olhar ? `<span class="chip" data-s="pendente">${c.olhar} precisam de você</span>` : `<span class="chip" data-s="ok">nada pendente no caixa</span>`}${(() => { const b = D.lojas.map(bancoLoja); const pend = r2(sum(b, x => x.pend)), conf = r2(sum(b, x => x.conf)), div = r2(sum(b, x => x.div)); return (Math.abs(div) > TOL ? ` <span class="chip" data-s="erro">banco ${sinalS(div)} contra o esperado</span>` : "") + (pend > TOL ? ` <span class="chip" data-s="aguarda">${brl(pend)} ainda a cair no banco</span>` : "") + (conf > TOL ? ` <span class="chip" data-s="aguarda" title="o banco creditou; o Histórico da Sicredi ainda não traz a data de pagamento e a antecipação dessas vendas. Reexportar o Histórico desses dias.">${brl(conf)} caiu, falta o Histórico da Sicredi pra bater</span>` : "") + (pend <= TOL && conf <= TOL && Math.abs(div) <= TOL ? ` <span class="chip" data-s="ok">banco creditou tudo</span>` : ""); })()}${TX && TX.vendas ? ` <span class="chip" data-s="erro" title="${esc(Object.entries(TX.lojas).map(([n, t]) => `${n}: ${t.vendas} vendas, ${brl(t.a_mais)} a mais (${t.maquinas.map(m => m.terminal).join(", ")})`).join(" · "))}">${TX.vendas} vendas com taxa fora do contrato (${brl(TX.a_mais)} a mais)</span>` : ""}${c.limpo ? ` <span class="chip" data-s="ok">${c.limpo} batem e podem fechar</span>` : ""}${c.semmaq ? ` <span class="chip" data-s="aguarda">${c.semmaq} aguardam a maquininha</span>` : ""}</div></div>
     ${barra(c)}
     <div class="ger-formas">${Object.entries(TABS).map(([m,v]) => { const pf = c.porForma[m]; return `<div><b>${v}</b> ${pf.fechado} de ${pf.total}${pf.olhar ? ` · <span class="olhar-n">${pf.olhar} p/ olhar</span>` : ""}</div>`; }).join("")}</div>
   </div>
@@ -668,7 +668,7 @@ function fechKpis(){
   const bt = document.getElementById("copia-dir");
   if(bt) bt.addEventListener("click", async ev => { ev.preventDefault(); ev.stopPropagation(); const txt = textoDiretoria(); try{ await navigator.clipboard.writeText(txt); bt.textContent = "Copiado ✓"; }catch(e){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); bt.textContent = "Copiado ✓"; }catch(_){ bt.textContent = "Selecione e copie"; } ta.remove(); } setTimeout(() => bt.textContent = "Copiar texto", 2500); });
 }
-function fechLojas(){
+function fechLojas(){ const TX = taxasRecorte();
   const ul = document.getElementById("lojas"), lista = fechLista();
   document.getElementById("lojas-n").textContent = D.lojas.length;
   const info = D.lojas.map(l => ({l, c: contaEstados([l]), t: fechTotais(lista.filter(f => f.loja === l.nome))}));
@@ -678,7 +678,7 @@ function fechLojas(){
     const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
     const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : bk.conf > TOL ? `caiu · bater com o Histórico` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
     return `<li><button class="loja" data-nome="${esc(l.nome)}" aria-pressed="${l.nome===sel}" style="--m:var(--${({ok:"ok",erro:"erro",aviso:"aviso",pendente:"pendente"})[s] || "ink-muted"})">
-    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}${D.taxas && D.taxas.lojas[l.nome] ? ` · taxa fora do contrato: ${D.taxas.lojas[l.nome].vendas} vendas (+${brl(D.taxas.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
+    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}${TX && TX.lojas[l.nome] ? ` · taxa fora do contrato: ${TX.lojas[l.nome].vendas} vendas (+${brl(TX.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
   }).join("");
   ul.querySelectorAll(".loja").forEach(b => b.addEventListener("click", () => { sel = b.dataset.nome; try{localStorage.setItem("loja",sel)}catch(e){} fechLojas(); fechDetalhe(); vaiAoDetalhe(); }));
 }
@@ -977,6 +977,14 @@ const NOMES = {pix:"PIX", credito:"Crédito", debito:"Débito", voucher:"Voucher
 const slug = x => String(x).replace(/[^A-Za-z0-9_.~:@+-]+/g, "-");
 const idAjuste = a => a.id || `${slug(a.loja)}_${a.data}_${a.cupom}_${a.de}${a.aut ? "_" + slug(a.aut) : ""}`;   // um cupom pode ter duas linhas (dois vales): a autorização entra no id
 
+function taxasRecorte(){   // vendas com taxa fora do contrato só nos dias do recorte (D.taxas.itens tem uma linha por venda)
+  const it = ((D && D.taxas && D.taxas.itens) || []).filter(x => x.dia >= DE && x.dia <= ATE);
+  if(!it.length && D && D.taxas && !D.taxas.itens) return D.taxas;   // dados antigos, sem itens: total do período
+  const lojas = {};
+  for(const x of it){ const l = lojas[x.loja] ||= {vendas:0, a_mais:0, _m:{}}; l.vendas++; l.a_mais = r(l.a_mais + x.a_mais); const m = l._m[x.terminal] ||= {terminal:x.terminal, vendas:0, a_mais:0}; m.vendas++; m.a_mais = r(m.a_mais + x.a_mais); }
+  for(const l of Object.values(lojas)){ l.maquinas = Object.values(l._m); delete l._m; }
+  return {vendas: it.length, a_mais: r(it.reduce((a,x) => a + x.a_mais, 0)), lojas};
+}
 let DE = D0 ? D0.de : "", ATE = D0 ? D0.ate : "";   // "de … até" escolhidos no topo: cartões, lista de lojas, dias e pendências só nesse recorte
 function recorteDoMes(){
   DE = D0.de; ATE = D0.ate;

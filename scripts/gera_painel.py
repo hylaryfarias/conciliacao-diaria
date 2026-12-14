@@ -122,7 +122,8 @@ def main() -> None:
     tx = le("concilia_cartao_banco_*.xlsx", "Taxas fora do contrato", col_data="Dia de movimento")
     if len(tx):
         tx = tx[(tx["Dia de movimento"] >= de) & (tx["Dia de movimento"] <= ate)]
-    taxas = {"vendas": int(len(tx)), "a_mais": r2(tx["A mais (R$)"].sum()) if len(tx) else 0.0, "lojas": {}}
+    taxas = {"vendas": int(len(tx)), "a_mais": r2(tx["A mais (R$)"].sum()) if len(tx) else 0.0, "lojas": {},
+             "itens": [{"dia": str(r["Dia de movimento"]), "loja": r["Filial"], "terminal": str(r["Terminal"]), "a_mais": r2(r["A mais (R$)"])} for _, r in tx.iterrows()] if len(tx) else []}   # o painel soma só o recorte
     if len(tx):
         for f, g in tx.groupby("Filial"):
             taxas["lojas"][f] = {"vendas": int(len(g)), "a_mais": r2(g["A mais (R$)"].sum()),
