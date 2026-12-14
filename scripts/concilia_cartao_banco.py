@@ -529,7 +529,10 @@ def main() -> None:
             for l_ in do_dia:
                 vp = l_.pop("_vp"); n_all = l_.pop("_va"); fora = n_all - len(vp)
                 if not len(vp):
-                    if l_["Status"] not in ("AGUARDA EXTRATO",):
+                    if l_["Status"] == "AGUARDA EXTRATO":
+                        l_["_fora"] = True   # lote só de vendas de fora do período e ainda sem extrato: não é deste período
+                        continue
+                    if True:
                         l_.update({"Status": "VENDA ANTES DO PERÍODO", "Esperado na conta (R$)": None, "Δ recebido − esperado (R$)": 0.0,
                                    "Detalhe": "crédito no extrato sem venda do período (vendas de antes ou de depois do período)" if n_all else "crédito no extrato sem venda no Histórico lido (vendas anteriores ao período)"})
                     l_.update({"Vendas (qtd)": 0, "Vendas de": "", "Por dia": "{}", "Sem data efetiva (R$)": 0.0, "Vendas sem data efetiva (qtd)": 0,
@@ -556,7 +559,7 @@ def main() -> None:
                                "Detalhe": f"pago em {d:%d/%m}, depois do fim do período: o crédito junta vendas de depois que o Histórico lido ainda não traz; confere no mês seguinte ou com o relatório de recebimentos"})
                 elif l_["Recebido (R$)"] is not None and esp_p is not None:
                     l_["Recebido (R$)"] = round(esp_p + l_["Δ recebido − esperado (R$)"], 2)
-            lotes.extend(do_dia)
+            lotes.extend(l_ for l_ in do_dia if not l_.pop("_fora", False))
         # por dia de venda: para onde foi o líquido de cada dia e se chegou
         st = {(l["Pagamento"], l["Produto"]): l["Status"] for l in lotes if l["Filial"] == filial}
         for (d, prod), g in v.groupby(["Data", "prod"]):

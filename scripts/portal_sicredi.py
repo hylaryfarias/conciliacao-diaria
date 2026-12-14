@@ -55,8 +55,14 @@ def ler_portais(arquivos, lojas: dict) -> dict:
         filial = lojas.get(ec)
         if not filial:
             raise SystemExit(f"EC {ec} ({arq}) não está em lojas.csv — adicione a linha EC,Filial")
+        # quando a mesma venda está em dois exports, fica a linha que já tem a data efetiva de pagamento e, entre
+        # iguais, a do export mais novo (o Histórico exportado antes do pagamento vem com "-" na data efetiva)
+        df["_emit"] = pd.to_datetime(meta.get("Emitido em", ""), dayfirst=True, errors="coerce")
+        ef = df["Data efetiva do pagamento da venda"].astype(str).str.strip() if "Data efetiva do pagamento da venda" in df.columns else pd.Series("", index=df.index)
+        df["_efet"] = ef.str.match(r"\d{2}/\d{2}/\d{4}").astype(int)
         por_loja.setdefault((filial, ec), []).append(df)
-    return {k: pd.concat(v, ignore_index=True).drop_duplicates(subset=["Cód. de autorização", "dt", "cent"]).sort_values("dt").reset_index(drop=True)
+    return {k: pd.concat(v, ignore_index=True).sort_values(["_efet", "_emit"], ascending=[False, False], na_position="last")
+                .drop_duplicates(subset=["Cód. de autorização", "dt", "cent"]).drop(columns=["_emit", "_efet"]).sort_values("dt").reset_index(drop=True)
             for k, v in sorted(por_loja.items())}
 
 
