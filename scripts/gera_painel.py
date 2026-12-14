@@ -480,7 +480,8 @@ def main() -> None:
                                   "esperado": (r2(q["Esperado na conta (R$)"]) if pd.notna(q["Esperado na conta (R$)"]) else None),
                                   "recebido": (r2(q["Recebido (R$)"]) if pd.notna(q["Recebido (R$)"]) else None),
                                   "delta": r2(q["Δ recebido − esperado (R$)"]) if pd.notna(q["Δ recebido − esperado (R$)"]) else 0.0,
-                                  "status": str(q["Status"]), "detalhe": "" if pd.isna(q["Detalhe"]) else str(q["Detalhe"])})
+                                  "status": str(q["Status"]), "detalhe": "" if pd.isna(q["Detalhe"]) else str(q["Detalhe"]),
+                                  "exato": bool(q["Exato"]) if "Exato" in q and pd.notna(q["Exato"]) else True})
             if len(rec_v):
                 for _, q in rec_v[(rec_v["Filial"] == filial) & (rec_v["Produto"] == nome_prod)].iterrows():
                     for row in dias:

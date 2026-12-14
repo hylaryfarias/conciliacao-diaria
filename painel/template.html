@@ -590,12 +590,15 @@ function fluxoDinheiro(lojas){
   // centavos dentro da tolerância em lotes que fecharam: arredondamento da antecipação (calculada por lote) e de MDR
   const arrL = lojas.flatMap(l => [...recebLotes(l.mod.credito || {}), ...recebLotes(l.mod.debito || {})]).filter(x => x.status === "CONCILIADO" && Math.abs(x.delta || 0) > 0.004);
   const arr = r2(arrL.reduce((a,x) => a + (x.delta || 0), 0));
-  return {pdv, maq, esperado, caiu, aCair, aConf, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr, nArr: arrL.length};
+  // lote sem o valor exato do Recebimentos: a antecipação é estimada pela taxa e sobra um resíduo maior que centavo (não é arredondamento)
+  const estL = arrL.filter(x => x.exato === false), est = r2(estL.reduce((a,x) => a + (x.delta || 0), 0));
+  return {pdv, maq, esperado, caiu, aCair, aConf, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr: r2(arr - est), nArr: arrL.length - estL.length, est, nEst: estL.length};
 }
 function explicaDif(fl){
   // separa o que é lote de cartão pago diferente do previsto do que é PIX da maquininha que não chegou à conta
   const partes = [];
   if(Math.abs(fl.arr) > 0.004) partes.push(`${sinalS(fl.arr)} de arredondamento da antecipação e do MDR em ${fl.nArr} lote${fl.nArr===1?"":"s"} que fecharam${fl.arr > 0 ? ", a favor das lojas" : ""}`);
+  if(Math.abs(fl.est) > 0.004) partes.push(`${sinalS(fl.est)} estimado em ${fl.nEst} lote${fl.nEst===1?"":"s"} ainda sem o Recebimentos da Sicredi (vira centavo com o próximo export)`);
   if(Math.abs(fl.cardDif) > 0.004) partes.push(`${sinalS(fl.cardDif)} em ${fl.nDiv} lote${fl.nDiv===1?"":"s"} de cartão pago${fl.nDiv===1?"":"s"} pela Sicredi ${fl.cardDif > 0 ? "acima" : "abaixo"} do previsto`);
   if(Math.abs(fl.pixDif) > 0.004) partes.push(`${sinalS(fl.pixDif)} de ${fl.pixNaoCaiu || ""} PIX da maquininha que não ${fl.pixNaoCaiu===1?"caiu":"caíram"} na conta`.replace("de  PIX", "em PIX"));
   return partes.join("; ") || "diferença residual";

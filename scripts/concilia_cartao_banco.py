@@ -421,6 +421,7 @@ def lote(filial: str, d, prod: str, v: pd.DataFrame, x: pd.DataFrame, extrato_at
         out["Taxa antecipação (%)"] = round(taxa * 100, 4)
     out["Esperado na conta (R$)"] = esperado / 100
     out["Δ recebido − esperado (R$)"] = (recebido - esperado) / 100
+    out["Exato"] = bool(exato)   # esperado veio do relatório de Recebimentos (valor exato); senão é estimado pela taxa
     out["_falta_band"] = falta_band
     out["_delta_band"] = delta_band   # Δ por bandeira, para repartir entre a parte do período e a de fora
     fecha = abs(recebido - esperado) <= tol(esperado)
