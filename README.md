@@ -214,6 +214,8 @@ Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa 
 ## Como responder (anotado em 11/12/2026)
 Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe só quando ela pedir.
 
+Pedir arquivo só quando ele já pode existir na data de hoje (horário de Brasília, servidor está em UTC). Extrato de D só existe em D+1; Recebimentos com data efetiva só à tarde de D+1. O que ainda não existe não entra em "o que falta": entra como "amanhã, quando sair". Pedido inútil = perda de confiança (14/12).
+
 ## Regras aprovadas em 11/12/2026 (sobra/falta)
 - **Vale de mesmo valor no dia**: cupom lançado como PIX/cartão no PDV e passada de vale (Alelo, Ticket, Pluxee…) de
   mesmo valor na máquina no mesmo dia, mesmo fora do mesmo minuto, é transferência de forma (sem outro par em aberto).
