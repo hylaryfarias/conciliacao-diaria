@@ -607,36 +607,30 @@ function textoDiretoria(){
   const nDias = diasPeriodo().length, nLojas = D.lojas.length, p = x => `${(x*100).toFixed(2).replace(".", ",")}%`;
   const nDiv = rc.div + rd.div, nSobra = lista.filter(f => difDe(f) > TOL).length, nFalta = lista.filter(f => difDe(f) < -TOL).length;
   const L = [];
-  L.push(`Conciliação diária · PIX, crédito e débito · ${nLojas} lojas · ${dBR(DE)} a ${dBR(ATE)}`);
-  L.push("");
-  L.push(`Cruzamento do PDV (Cloudfy) com as maquininhas Sicredi e o extrato bancário, cupom a cupom.`);
-  L.push("");
-  L.push("Resultado do período");
-  L.push(`• Vendas no PDV: ${brl(fl.pdv)}`);
-  // a diferença máquina − PDV se divide entre o que já foi decidido no fechamento do caixa (sobra − falta, com justificativa) e o que está em dias ainda abertos
-  // dia a dia, com a virada de dia já descontada: o que está em dia fechado foi decidido; o que está em dia aberto ainda está em análise
+  // texto curto para o WhatsApp (negrito com asterisco): vendas, banco, taxas, caixa
   let difFech = 0, difAberto = 0;
   for(const l of D.lojas) for(const m of Object.keys(TABS)) for(const d of l.mod[m].dias){ if(d.data < DE || d.data > ATE || d.maq === undefined) continue; const x = r2(d.maq - d.pdv - viradaUtil(d)); if(d.fechado) difFech = r2(difFech + x); else difAberto = r2(difAberto + x); }
-  const difMaq = r2(difFech + difAberto), pc = Math.abs(difMaq)/Math.max(1,fl.pdv) >= 0.0001 ? `, ${p(Math.abs(difMaq)/Math.max(1,fl.pdv))}` : "";
-  const explica = Math.abs(difMaq) <= 0.004 ? " (igual ao PDV)"
-    : Math.abs(difAberto) <= 0.004 ? ` (${sinal(difMaq)}${pc})`
-    : Math.abs(difFech) <= 0.004 ? ` (${sinal(difMaq)}${pc}, em dias ainda em análise)`
-    : ` (${sinal(difMaq)}${pc}, dos quais ${sinal(difAberto)} em dias ainda em análise)`;
-  L.push(`• Registrado nas maquininhas: ${brl(fl.maq)}${explica}`);
-  L.push(`• Taxas descontadas: MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel das máquinas ${brl(fl.aluguel)}` : ""}`);
-  L.push(`• Esperado na conta: ${brl(fl.esperado)}`);
-  L.push(`• Caiu na conta: ${brl(fl.caiu)}${Math.abs(fl.dif) > 0.004 ? ` (${sinalS(fl.dif)} contra o esperado: ${explicaDif(fl)})` : " (bate com o esperado)"}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}${fl.aConf > 0.004 ? ` · ${brl(fl.aConf)} caíram e esperam o Histórico da Sicredi pra bater` : ""}`);
+  const difMaq = r2(difFech + difAberto);
+  const periodo = DE === ATE ? dBR(DE) : `${dBR(DE)} a ${dBR(ATE)}`;
+  L.push(`*Conciliação diária · PIX, crédito e débito · ${nLojas} lojas · ${periodo}*`);
+  L.push(`Cruzamento do PDV com as maquininhas Sicredi e o extrato bancário`);
   L.push("");
-  L.push("Fechamento do caixa");
-  L.push(`• ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechamentos concluídos (${pct(c.fechados, c.total)}%) · ${nLojas} lojas × ${nDias} dias × 3 formas`);
-  L.push(`• Sobra na máquina nos dias fechados: ${brl(t.sobra)}`);
-  L.push(`• Falta no caixa nos dias fechados: ${brl(Math.abs(t.falta))}`);
-  L.push(`• Líquido: ${brlS(t.liq)}`);
-  L.push(`• Em conferência com as lojas: ${c.olhar} dia${c.olhar===1?"":"s"} com diferença real entre PDV e máquina${c.semmaq ? ` · ${c.semmaq} aguardam relatório da maquininha` : ""}`);
-  if(sv.length || c.semmaq){ L.push(""); L.push("Pontos de atenção"); }
-  if(sv.length) L.push(`• ${sv.length} PIX (${brl(somaV(sv))}) entraram na conta sem ser venda: duplicidades já devolvidas e transferências de outra natureza`);
+  L.push(`💳 *Vendas:* PDV ${brl(fl.pdv)} · máquina ${brl(fl.maq)}${Math.abs(difMaq) > 0.004 ? ` (${sinalS(difMaq)})` : " (igual)"}`);
+  L.push(`🏦 *Caiu na conta:* ${brl(fl.caiu)}${Math.abs(fl.dif) > 0.004 ? ` (${sinalS(fl.dif)} contra o esperado)` : " (bate com o esperado)"}`);
+  if(Math.abs(fl.dif) > 0.004) L.push(`   ${explicaDif(fl)}`);
+  if(fl.aCair > 0.004) L.push(`   ${brl(fl.aCair)} ainda a cair`);
+  if(fl.aConf > 0.004) L.push(`   ${brl(fl.aConf)} caíram e esperam o Histórico da Sicredi pra bater`);
+  if(sv.length) L.push(`   ${sv.length} PIX (${brl(somaV(sv))}) entraram sem ser venda (duplicidades devolvidas e transferências)`);
+  L.push(`💸 *Taxas:* MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}`);
+  L.push(`   ${D.taxas && D.taxas.vendas ? `${D.taxas.vendas} venda${D.taxas.vendas===1?"":"s"} fora do contrato (${brl(D.taxas.a_mais)} a mais): ${Object.entries(D.taxas.lojas).map(([n, x]) => `${n.split(" - ")[0]} (${x.vendas})`).join(", ")}` : "todas as vendas na taxa do contrato"}`);
+  L.push(`🧾 *Caixa:* ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechados`);
+  L.push(`   Sobra ${brl(t.sobra)} · Falta ${brl(Math.abs(t.falta))} · Líquido ${brlS(t.liq)}`);
+  const olhar = [];
+  for(const l of D.lojas) for(const m of Object.keys(TABS)) for(const d of l.mod[m].dias){ if(d.data < DE || d.data > ATE) continue; if(estadoDia(l, m, d) === "olhar") olhar.push(`${l.nome.split(" - ")[0]} ${({pix:"PIX",credito:"crédito",debito:"débito"})[m]} ${dBR(d.data).slice(0,5)} ${sinalS(r2((d.maq??0) - d.pdv - viradaUtil(d)))}`); }
+  L.push(olhar.length ? `   ⚠️ Em conferência com a loja: ${olhar.join(" · ")}` : `   Nenhuma loja em conferência`);
+  if(c.semmaq) L.push(`   ${c.semmaq} aguardam relatório da maquininha`);
   L.push("");
-  L.push(`Painel atualizado diariamente: https://conciliacao-diaria.vercel.app`);
+  L.push(`Painel: conciliacao-diaria.vercel.app`);
   return L.join("\n");
 }
 function fechKpis(){
