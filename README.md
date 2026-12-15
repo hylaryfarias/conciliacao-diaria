@@ -295,20 +295,23 @@ Pedir arquivo só quando ele já pode existir na data de hoje (horário de Bras�
   (terminal TFI5EE70: crédito a 2,45% em vez de 0,91%, débito a 1,45% em vez de 0,75%). É a máquina que está cadastrada
   fora do contrato, não a loja.
 
-## Taxas novas a partir de 14/12/2026 (negociação, vigência 12 meses)
+## Taxas novas (negociação, vigência 12 meses) — em vigor desde as vendas de 12/12/2026
 
-- Débito Master/Visa 0,75% → 0,60%. Crédito à vista 2,40% → 2,33% no custo total (MDR + antecipação automática).
-  ELO, AMEX, Cabal e voucher: sem mudança informada; seguem as taxas antigas até confirmação.
-- `entrada/taxas_sicredi.csv` ganhou a coluna `vigencia_de`: o motor usa a taxa em vigor na data da venda. Para o
-  crédito Master/Visa de 14/12 em diante a conferência é pelo custo total (`credito_total`), porque a Sicredi não
-  informou a divisão entre MDR e antecipação.
-- Medido em 01–10/12 (contrato antigo): crédito Master/Visa já custava 2,33–2,35% no total (0,91% + antecipação);
-  a economia real da negociação está no débito (0,15 ponto). Confirmar com os Recebimentos de 15/12 em diante.
+Tabela MDR negociada com a Sicredi (print de 15/12/2026):
+
+| | Débito | Crédito | Parcelado 2–6 | Parcelado 7–12 | Voucher |
+|---|---|---|---|---|---|
+| Visa e Master | 0,58% | 0,81% | 3,05% | 3,39% | sem mudança |
+| Demais bandeiras | 0,89% | 1,35% | 4,05% | 4,39% | sem mudança |
+
+- Medido no detalhado das 17 lojas: até 11/12 o MDR era 0,91/0,75 (Visa/Master) e 1,35/1,05 (ELO); **de 12/12 em
+  diante** 0,81/0,58 e 1,35/0,89, em todas as lojas. A tabela entrou dois dias antes do combinado (14/12).
+- `entrada/taxas_sicredi.csv` tem as linhas com `vigencia_de = 2026-12-12`; o motor confere MDR = bruto × taxa pela
+  data da venda, e a antecipação segue 1,46% a.m. proporcional aos dias (conferida à parte). Parcelado fica anotado
+  na tabela mas ainda não é conferido venda a venda (o relatório de recebimentos traz uma linha por parcela).
 - Aba "Taxa aplicada por loja" (no `concilia_cartao_banco_*.xlsx` e no `taxas_fora_do_contrato_*.xlsx`): taxa
-  efetiva por loja × produto × bandeira × contrato em vigor, para dar a devolutiva de que a taxa nova entrou em
-  todas as unidades. Vendas fora do contrato continuam na aba própria e no chip do painel.
-- Para validar: Histórico de vendas de 14/12 em diante e Recebimentos exportados a partir de 15/12 à tarde
-  (pagamentos de 15/12 = vendas de 14/12 no débito e no crédito antecipado).
+  efetiva por loja × produto × bandeira × contrato em vigor. Vendas fora do contrato continuam na aba própria e no
+  chip do painel.
 
 ## Texto do fechamento (aprovado em 14/12/2026, manter assim)
 

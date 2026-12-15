@@ -10,8 +10,21 @@ debito;ELO;1.05;
 debito;CABAL;1.10;
 voucher;*;3.60;
 antecipacao;*;1.46;
-# negociação de 14/12/2026 (vigência 12 meses): débito 0,75 → 0,60; crédito à vista 2,40 → 2,33 no custo total (MDR + antecipação)
-debito;MASTER;0.60;2026-12-14
-debito;VISA;0.60;2026-12-14
-credito_total;MASTER;2.33;2026-12-14
-credito_total;VISA;2.33;2026-12-14
+# negociação (vigência 12 meses), tabela MDR da Sicredi; medido no detalhado: em vigor desde as vendas de 12/12/2026
+# Visa e Master: débito 0,58 · crédito 0,81 · parcelado 2-6 3,05 · parcelado 7-12 3,39
+# demais bandeiras: débito 0,89 · crédito 1,35 · parcelado 2-6 4,05 · parcelado 7-12 4,39 · voucher sem mudança
+debito;MASTER;0.58;2026-12-12
+debito;VISA;0.58;2026-12-12
+debito;ELO;0.89;2026-12-12
+debito;CABAL;0.89;2026-12-12
+debito;*;0.89;2026-12-12
+credito;MASTER;0.81;2026-12-12
+credito;VISA;0.81;2026-12-12
+credito;CABAL;1.35;2026-12-12
+credito;*;1.35;2026-12-12
+parcelado_2_6;MASTER;3.05;2026-12-12
+parcelado_2_6;VISA;3.05;2026-12-12
+parcelado_2_6;*;4.05;2026-12-12
+parcelado_7_12;MASTER;3.39;2026-12-12
+parcelado_7_12;VISA;3.39;2026-12-12
+parcelado_7_12;*;4.39;2026-12-12
