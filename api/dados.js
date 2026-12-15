@@ -143,7 +143,8 @@ async function preparar(cfg){
   globalThis.__painelPronto = true;
 }
 
-// Meses fechados (ajustes/meses_fechados.json): nenhum ajuste ou fechamento desse mês entra, muda ou sai do banco
+// Meses fechados (ajustes/meses_fechados.json) e dias fechados (ajustes/dias_fechados.json): nenhum ajuste ou fechamento
+// desse mês/dia entra, muda ou sai do banco
 // pelo painel nem pela importação do repositório. Para alterar algo, o mês sai do arquivo (com autorização) e volta depois.
 function mesesFechados(){
   try{ return require("../ajustes/meses_fechados.json") || {}; }catch(e){ return {}; }
@@ -155,12 +156,30 @@ function mesDe(c, id, doc){
   const i = String(id || "").match(/(\d{4}-\d{2})-\d{2}/);             // ids: <loja>_<data>_<cupom>_... e <loja>_<mod>_<data>
   return i ? i[1] : null;
 }
+// Dias fechados (ajustes/dias_fechados.json): mesma trava, por dia de movimento. Vale para qualquer ajuste ou
+// fechamento cujo "data" (ou a data embutida no id) seja um dia conferido e travado.
+function diasFechados(){
+  try{ return require("../ajustes/dias_fechados.json") || {}; }catch(e){ return {}; }
+}
+function diaDe(c, id, doc){
+  if(c === "vistos") return null;
+  const m = doc && typeof doc.data === "string" && doc.data.match(/^\d{4}-\d{2}-\d{2}/);
+  if(m) return m[0];
+  const i = String(id || "").match(/(\d{4}-\d{2}-\d{2})/);
+  return i ? i[1] : null;
+}
 function travado(c, id, doc, hashImport){
   const mes = mesDe(c, id, doc);
-  const t = mes && mesesFechados()[mes];
-  if(!t) return null;
+  let t = mes && mesesFechados()[mes], rotulo = `mês ${mes}`, dia = null;
+  if(!t){
+    dia = diaDe(c, id, doc);
+    t = dia && diasFechados()[dia];
+    if(!t) return null;
+    rotulo = `dia ${dia.slice(8, 10)}/${dia.slice(5, 7)}`;
+  }
   if(hashImport && t.importar_hash === hashImport) return null;   // a versão do importar.json selada junto com a trava ainda entra
-  return { mes, ...t };
+  const { snapshot, ...resto } = t;                                // o retrato dos números não precisa viajar na resposta
+  return { mes, dia, rotulo, ...resto };
 }
 
 function corpo(req){
@@ -214,7 +233,7 @@ module.exports = async (req, res) => {
       const t = travado(c, id, doc);
       if(t){
         res.statusCode = 423;
-        return res.end(JSON.stringify({ erro: `mês ${t.mes} fechado em ${t.fechado_em}: valores travados, nada é gravado sem autorização`, fechado: t }));
+        return res.end(JSON.stringify({ erro: `${t.rotulo} fechado em ${t.fechado_em}: valores travados, nada é gravado sem autorização`, fechado: t }));
       }
       await redis(cfg, ["HSET", KEY(c), id, JSON.stringify(doc)]);
       const ver = await redis(cfg, ["INCR", "painel:ver"]);
@@ -224,7 +243,7 @@ module.exports = async (req, res) => {
       const t = travado(c, id);
       if(t){
         res.statusCode = 423;
-        return res.end(JSON.stringify({ erro: `mês ${t.mes} fechado em ${t.fechado_em}: valores travados, nada é apagado sem autorização`, fechado: t }));
+        return res.end(JSON.stringify({ erro: `${t.rotulo} fechado em ${t.fechado_em}: valores travados, nada é apagado sem autorização`, fechado: t }));
       }
       await redis(cfg, ["HDEL", KEY(c), id]);
       const ver = await redis(cfg, ["INCR", "painel:ver"]);

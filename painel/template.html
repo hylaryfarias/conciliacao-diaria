@@ -319,6 +319,9 @@ let MESES = [], MES = D0 ? D0.de.slice(0, 7) : null;
 // mês fechado (ajustes/meses_fechados.json, via dados/meses.json): nada de transferir, fechar, reabrir ou desfazer; a API também recusa (423)
 const mesTravado = () => (MESES.find(m => m.mes === MES) || {}).fechado || null;
 let D = D0 ? JSON.parse(JSON.stringify(D0)) : {lojas: []};
+// dia conferido e travado (ajustes/dias_fechados.json, via dados/<mês>.json): nada de transferir, fechar, reabrir ou desfazer nesse dia; a API também recusa (423)
+const diaTravado = d => (d && D && D.dias_fechados && D.dias_fechados[d]) || null;
+const diaDoId = id => { const m = String(id || "").match(/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : null; };
 const TOL = 1.004;  // até R$ 1,00 para mais ou para menos é conciliado
 const aberto = d => Math.abs((d.pdv_sem_par ?? 0) - (d.maq_sem_par ?? 0)) + (d.nao_caiu ?? 0) + (d.servico ?? 0);   // sobras dos dois lados se compensam (comanda parcial)
 const parcial = d => Math.min(d.pdv_sem_par ?? 0, d.maq_sem_par ?? 0);
@@ -783,7 +786,7 @@ function bancoHtml(l, bl, meus){
   } else html += `<p class="vazio">Nenhum PIX sem venda nesta loja no período.</p>`;
   return html;
 }
-const notaFech = (f, comBotao) => `<div class="ajuste-nota fech-nota"><b>Dia fechado no caixa</b> · conferido ${brl(f.caixa)} no caixa físico contra ${brl(f.aberto)} em aberto no painel.<br>${esc(f.justificativa)}<br><small>registrado em ${quando(f.criado_em)}<span data-por="${esc(f.por||"")}"></span></small>${comBotao && dbRef && podeEscrever !== false && !mesTravado() ? `<div class="acoes"><button type="button" class="btn" data-act="reabrir" data-id="${esc(idFech(f))}">Reabrir dia</button></div>` : ""}</div>`;
+const notaFech = (f, comBotao) => `<div class="ajuste-nota fech-nota"><b>Dia fechado no caixa</b> · conferido ${brl(f.caixa)} no caixa físico contra ${brl(f.aberto)} em aberto no painel.<br>${esc(f.justificativa)}<br><small>registrado em ${quando(f.criado_em)}<span data-por="${esc(f.por||"")}"></span></small>${comBotao && dbRef && podeEscrever !== false && !mesTravado() && !diaTravado(f.data) ? `<div class="acoes"><button type="button" class="btn" data-act="reabrir" data-id="${esc(idFech(f))}">Reabrir dia</button></div>` : ""}</div>`;
 function detalhe(){
   if(tab === "caixa"){ caixaDetalhe(); return; }
   if(tab === "fech"){ fechDetalhe(); return; }
@@ -848,12 +851,12 @@ function detalhe(){
       if(p.ajuste){
         const a = p.ajuste, dt = a.criado_em ? new Date(a.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
         acoes = `<div class="ajuste-nota"><b>Justificativa:</b> ${esc(a.justificativa)}<br><small>registrado em ${dt}<span data-por="${esc(a.por||"")}"></span></small></div>` +
-                (podeAjustar ? `<div class="acoes"><button type="button" class="btn" data-act="desfazer" data-id="${esc(idAjuste(a))}">Desfazer</button></div>` : "");
+                (podeAjustar && !diaTravado(a.data) ? `<div class="acoes"><button type="button" class="btn" data-act="desfazer" data-id="${esc(idAjuste(a))}">Desfazer</button></div>` : "");
       } else if(p.fechado){
         acoes = `<div class="ajuste-nota"><b>Dia fechado no caixa:</b> ${esc(p.fechado.justificativa)}<br><small>registrado em ${quando(p.fechado.criado_em)}<span data-por="${esc(p.fechado.por||"")}"></span></small></div>`;
       } else if(p.servico !== undefined){
         acoes = `<div class="ajuste-nota"><b>Sobra na máquina:</b> ${brl(p.servico)}</div>`;
-      } else if(p.cupom && podeAjustar && !p.comanda && !/^CONCILIADO/.test(p.status)){
+      } else if(p.cupom && podeAjustar && !diaTravado(p.data) && !p.comanda && !/^CONCILIADO/.test(p.status)){
         acoes = `<div class="acoes"><button type="button" class="btn primario" data-act="abrir">Transferir para ${p.para ? NOMES[p.para] : "outra forma"}…</button></div>` + formAjuste(p, l);
       } else if(p.cupom && !dbRef){
         acoes = `<div class="ajuste-nota"><small>Para reclassificar, abra o painel conectado ao claude.ai.</small></div>`;
@@ -871,10 +874,10 @@ function tabela(m){
   const f = v => v===undefined ? `<span style="color:var(--ink-muted)">—</span>` : brl(v);
   const podeFechar = !!dbRef && podeEscrever !== false && !mesTravado();
   const fech = (d,i) => d.fechado
-    ? `<span class="chip" data-s="ok" title="${esc(d.fechado.justificativa)}">fechado ✓</span>`
+    ? `<span class="chip" data-s="ok" title="${esc(d.fechado.justificativa)}${diaTravado(d.data) ? ` · dia conferido e travado em ${dBR(diaTravado(d.data).fechado_em)}` : ""}">fechado ✓${diaTravado(d.data) ? " 🔒" : ""}</span>`
     : d.sem_pdv ? `<span style="color:var(--ink-muted)">aguarda PDV</span>`
     : d.maq !== undefined
-      ? (podeFechar ? `<button type="button" class="btn mini ${aberto(d) > TOL ? "" : "quieto"}" data-act="fechar" data-i="${i}">${aberto(d) > TOL ? "Fechar dia…" : "Registrar…"}</button>` : `<span style="color:var(--ink-muted)">aberto</span>`)
+      ? (podeFechar && !diaTravado(d.data) ? `<button type="button" class="btn mini ${aberto(d) > TOL ? "" : "quieto"}" data-act="fechar" data-i="${i}">${aberto(d) > TOL ? "Fechar dia…" : "Registrar…"}</button>` : `<span style="color:var(--ink-muted)">aberto</span>`)
       : `<span style="color:var(--ink-muted)">—</span>`;
   const rows = m.dias.map((d,i) => {
     const t = tone(d), fds = d.dow==="sáb"||d.dow==="dom"||d.feriado;
@@ -1195,9 +1198,13 @@ function avisoTopo(msg){
   el.textContent = msg;
 }
 
-const avisaTrava = () => { const t = mesTravado(); if(t) avisoTopo(`Mês fechado em ${dBR(t.fechado_em)}: os valores estão travados e nada é gravado sem autorização.`); return !!t; };
+const avisaTrava = (data) => {
+  const t = mesTravado(); if(t){ avisoTopo(`Mês fechado em ${dBR(t.fechado_em)}: os valores estão travados e nada é gravado sem autorização.`); return true; }
+  const td = diaTravado(data); if(td){ avisoTopo(`Dia ${dBR(data)} conferido e travado em ${dBR(td.fechado_em)}: os valores estão travados e nada é gravado sem autorização.`); return true; }
+  return false;
+};
 async function salvaFechamento(f, botao){
-  if(!dbRef || avisaTrava()) return;
+  if(!dbRef || avisaTrava(f.data)) return;
   botao.disabled = true;
   try{
     await dbRef.collection("fechamentos").doc(idFech(f)).set(f);
@@ -1208,13 +1215,13 @@ async function salvaFechamento(f, botao){
   }
 }
 async function reabreDia(id, botao){
-  if(!dbRef || avisaTrava()) return;
+  if(!dbRef || avisaTrava(diaDoId(id))) return;
   botao.disabled = true;
   try{ await dbRef.collection("fechamentos").doc(id).delete(); }catch(e){ botao.disabled = false; }
 }
 
 async function salvaAjuste(a, botao){
-  if(!dbRef || avisaTrava()) return;
+  if(!dbRef || avisaTrava(a.data)) return;
   botao.disabled = true;
   try{
     await dbRef.collection("ajustes").doc(idAjuste(a)).set(a);
@@ -1225,7 +1232,7 @@ async function salvaAjuste(a, botao){
   }
 }
 async function desfazAjuste(id, botao){
-  if(!dbRef || avisaTrava()) return;
+  if(!dbRef || avisaTrava(diaDoId(id))) return;
   botao.disabled = true;
   try{ await dbRef.collection("ajustes").doc(id).delete(); }catch(e){ botao.disabled = false; }
 }
@@ -1382,7 +1389,13 @@ function caixaDetalhe(){
 function render(){ tabs(); if(tab === "caixa"){ caixaKpis(); caixaLojas(); caixaDetalhe(); stamp(); return; } if(tab === "fech"){ fechKpis(); fechLojas(); fechDetalhe(); stamp(); return; } document.getElementById("kpis").className = "kpis"; kpis(); lojas(); detalhe(); ligaDias(); ligaAjustes(); stamp(); }
 
 
-function stamp(){ if(!D0) return; const tr = mesTravado(); document.getElementById("stamp").innerHTML = `${tr ? `<span><span class="chip" data-s="aviso" title="${esc(tr.nota||"")}">🔒 mês fechado em ${dBR(tr.fechado_em)} · valores travados</span></span>` : ""}<span>Período <b>${dBR(DE)} a ${dBR(ATE)}/${ATE.slice(0,4)}</b>${(ATE < D0.ate || DE > D0.de) ? ` <small>(relatório: ${dBR(D0.de)} a ${dBR(D0.ate)})</small>` : ""}</span><span>PDV lido até <b>${D.pdv_ate?dBR(D.pdv_ate):"—"}</b></span><span>Extrato lido até <b>${D.extrato_ate?dBR(D.extrato_ate):"—"}</b></span><span>Atualizado em ${D.gerado_em}</span>${ultimoRegistro() ? `<span>Último registro gravado em ${ultimoRegistro()}</span>` : ""}`; }
+function chipDias(){
+  const df = (D && D.dias_fechados) || {}; const dias = Object.keys(df).filter(d => d >= DE && d <= ATE).sort(); if(!dias.length) return "";
+  const mud = dias.filter(d => df[d].mudou && df[d].mudou.length);
+  const tit = dias.map(d => `${dBR(d)}: travado em ${dBR(df[d].fechado_em)}${df[d].nota ? " · " + df[d].nota : ""}${df[d].mudou ? " · MUDOU: " + df[d].mudou.join("; ") : ""}`).join("\n");
+  return `<span><span class="chip" data-s="${mud.length ? "erro" : "aviso"}" title="${esc(tit)}">🔒 ${dias.length === 1 ? "dia conferido" : dias.length + " dias conferidos"}: ${dias.map(d => d.slice(8, 10)).join(", ")}${mud.length ? ` · ⚠ ${mud.map(d => d.slice(8, 10)).join(", ")} mudou desde a trava` : ""}</span></span>`;
+}
+function stamp(){ if(!D0) return; const tr = mesTravado(); document.getElementById("stamp").innerHTML = `${tr ? `<span><span class="chip" data-s="aviso" title="${esc(tr.nota||"")}">🔒 mês fechado em ${dBR(tr.fechado_em)} · valores travados</span></span>` : ""}${chipDias()}<span>Período <b>${dBR(DE)} a ${dBR(ATE)}/${ATE.slice(0,4)}</b>${(ATE < D0.ate || DE > D0.de) ? ` <small>(relatório: ${dBR(D0.de)} a ${dBR(D0.ate)})</small>` : ""}</span><span>PDV lido até <b>${D.pdv_ate?dBR(D.pdv_ate):"—"}</b></span><span>Extrato lido até <b>${D.extrato_ate?dBR(D.extrato_ate):"—"}</b></span><span>Atualizado em ${D.gerado_em}</span>${ultimoRegistro() ? `<span>Último registro gravado em ${ultimoRegistro()}</span>` : ""}`; }
 function ultimoRegistro(){ let m = ""; for(const col of [AJ, FE, VI]) for(const d of Object.values(col || {})) if(d && d.criado_em > m) m = d.criado_em; return m ? quando(m) : ""; }
 async function carregaMes(mes, silencioso){
   const r = await fetch(`dados/${mes}.json`, {cache: "no-store"});

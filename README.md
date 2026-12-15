@@ -205,6 +205,27 @@ alguém abre um dia. `painel/dados/meses.json` lista os meses; o seletor ao lado
 sem sair da página, e o "de / até" anda dentro do mês. `gera_painel.py --de --ate` grava o mês de `--de`.
 `painel/claude.html` é a cópia com tudo embutido, para o artefato no Claude.
 
+## Dia conferido e travado (15/12/2026)
+
+Dezembro é conferido dia a dia: quando um dia está revisado, ele é travado em `ajustes/dias_fechados.json`
+(`{"2026-12-01": {"fechado_em", "por", "nota", "importar_hash", "snapshot"}}`) para não mudar mais.
+Vale o mesmo que a trava de mês (`ajustes/meses_fechados.json`), só que por dia de movimento:
+
+- **API** (`api/dados.js`): nenhum ajuste ou fechamento com `data` nesse dia (ou com a data no id) entra,
+  muda ou sai do banco. Pelo painel a gravação volta 423; na importação do repositório os ids do dia são
+  pulados, salvo a versão de `ajustes/importar.json` selada com a trava (`importar_hash`).
+- **Painel**: o dia aparece `fechado ✓ 🔒`, sem botões de fechar, reabrir, transferir ou desfazer; o carimbo
+  mostra `🔒 dia conferido: 01` (ou `N dias conferidos`).
+- **Retrato**: a trava guarda PDV, maquininha e Δ de cada ponta (loja × forma) do dia. `gera_painel.py`
+  regera o dia normalmente (ele precisa seguir aparecendo com o banco), mas compara com o retrato: se
+  algum número mudou, grava `mudou` no dia e o painel avisa em vermelho (`⚠ 01 mudou desde a trava`).
+- **Scripts de fechamento automático** (fecha_batidos, fecha_auto, auto_transf, regra 4, regras 1 e 2)
+  pulam pontas de dia travado.
+
+Para travar: todas as pontas do dia fechadas, aí `fecha_dia.py 2026-12-01 "<nota>"` (recusa se sobrar
+ponta aberta); regera o painel e sobe. Para mexer num dia travado é preciso autorização: tira o dia do
+arquivo, faz a alteração, trava de novo (novo retrato e novo hash).
+
 ## Lojas na Teknisa (regra anotada em 11/12/2026)
 Conforme as lojas migram do Cloudfy para a Teknisa Retail, elas deixam de ter relatório da TEF (o PIX e os cartões
 passam só pela maquininha e pelo banco). A lista de lojas e a data da migração está em `entrada/lojas_teknisa.csv`.

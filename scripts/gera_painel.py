@@ -71,6 +71,38 @@ def meses_fechados() -> dict:
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+def dias_fechados() -> dict:
+    """Dias conferidos e travados em ajustes/dias_fechados.json: {"2026-12-01": {"fechado_em", "por", "nota", "importar_hash",
+    "snapshot": {"<loja>|<mod>": {"pdv", "maq", "delta"}}}}. O painel desse dia é regerado normalmente (o dia precisa seguir
+    aparecendo com a maquininha e o banco), mas o retrato (snapshot) guardado na trava é comparado com o que saiu: se algum
+    número mudou, o dia recebe "mudou" e o painel avisa. Nenhum ajuste ou fechamento do dia entra, muda ou sai (API e importação)."""
+    f = RAIZ / "ajustes" / "dias_fechados.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def confere_dias_fechados(lojas: list, mes: str) -> dict:
+    """Entradas de dias_fechados.json deste mês, sem o snapshot e com "mudou" quando o retrato não bate com o painel gerado."""
+    out = {}
+    for dia, info in sorted(dias_fechados().items()):
+        if dia[:7] != mes:
+            continue
+        e = {k: v for k, v in info.items() if k != "snapshot"}
+        snap = info.get("snapshot") or {}
+        mud = []
+        for l in lojas:
+            for m in ("pix", "credito", "debito"):
+                d = next((x for x in l["mod"][m]["dias"] if x["data"] == dia), None)
+                atual = {k: (round(d[k], 2) if isinstance(d.get(k), (int, float)) else d.get(k)) for k in ("pdv", "maq", "delta")} if d and d.get("maq") is not None else None
+                antes = snap.get(f"{l['nome']}|{m}")
+                if antes != atual and (antes is not None or atual is not None):
+                    mud.append(f"{l['nome']} {m}: {antes} → {atual}")
+        if mud:
+            e["mudou"] = mud
+            print(f"ATENÇÃO: dia {dia} está fechado (trava) e {len(mud)} número(s) mudaram desde a trava:", *mud, sep="\n  ", file=sys.stderr)
+        out[dia] = e
+    return out
+
+
 def main() -> None:
     args = sys.argv[1:]
     de = pd.Timestamp(args[args.index("--de") + 1]).date()
@@ -526,7 +558,8 @@ def main() -> None:
         lojas.append({"nome": filial, "marca": marca(filial), "ec": ec_de.get(filial), "aluguel": sorted(aluguel_de.get(filial, []), key=lambda a: a["data"]), "aluguel_outros": aluguel_outros.get(filial, []), "estorno_aluguel": estorno_de.get(filial, []), "mod": mods, "caixa": caixa})
 
     dados = {"gerado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y %H:%M"), "de": de.isoformat(), "ate": ate.isoformat(),
-             "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas}
+             "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas,
+             "dias_fechados": confere_dias_fechados(lojas, de.isoformat()[:7])}
     # Vercel: uma página leve (index.html) + um arquivo de dados por mês (dados/<AAAA-MM>.json) + os cupons e
     # lançamentos de cada loja à parte (dados/<AAAA-MM>/<loja>.json), carregados quando alguém abre um dia.
     # Cópia do Claude (claude.html): tudo embutido numa página só, como antes.
