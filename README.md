@@ -244,11 +244,13 @@ passam só pela maquininha e pelo banco). A lista de lojas e a data da migraçã
 Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa cruzado com os "Lançamentos de Caixa"
 (`scripts/teknisa_lanc.py`); a forma de pagamento só aparece no export depois que o dia é consolidado na Teknisa.
 
-## Justificativa descreve o caso, não a correção (15/12/2026)
+## Justificativa do fechamento: só o que compete à diferença (15/12/2026)
 
-Quando um fechamento ou uma transferência é refeita, a justificativa gravada descreve só o caso como ele é
-(cupom, passada, valor, terminal, por que casa). Nada de "o motor tinha casado errado", "era X antes": a correção
-já foi feita, o histórico fica no git, não no painel.
+A justificativa de um fechamento explica **a diferença de fato** (sobra/falta), item a item: cupom sem passada,
+passada sem cupom, centavos. O que não compõe a diferença não entra: transferências de forma (já estão
+registradas como ajuste no painel), comanda agrupada que fecha em zero, histórico de correção ("o motor tinha
+casado errado", "era X antes"). Dia que bate: "PDV e maquininha batem no <forma>, cupom a cupom", e só.
+A justificativa de uma transferência descreve o caso como ele é (cupom, passada, valor, terminal, por que casa).
 
 ## Como responder (anotado em 11/12/2026)
 Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe só quando ela pedir.
