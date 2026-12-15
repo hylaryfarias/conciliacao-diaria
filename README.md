@@ -244,6 +244,12 @@ passam só pela maquininha e pelo banco). A lista de lojas e a data da migraçã
 Para essas lojas o PDV vem do export "Vendas Realizadas no Período" da Teknisa cruzado com os "Lançamentos de Caixa"
 (`scripts/teknisa_lanc.py`); a forma de pagamento só aparece no export depois que o dia é consolidado na Teknisa.
 
+## Justificativa descreve o caso, não a correção (15/12/2026)
+
+Quando um fechamento ou uma transferência é refeita, a justificativa gravada descreve só o caso como ele é
+(cupom, passada, valor, terminal, por que casa). Nada de "o motor tinha casado errado", "era X antes": a correção
+já foi feita, o histórico fica no git, não no painel.
+
 ## Como responder (anotado em 11/12/2026)
 Respostas sucintas: o resultado e o que falta, sem recontar o caminho. Detalhe só quando ela pedir.
 

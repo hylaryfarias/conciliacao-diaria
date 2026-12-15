@@ -19048,7 +19048,7 @@
    "forma": "TEF - VOUCHER",
    "valor": 40.55,
    "aut": "856041",
-   "justificativa": "Baixa incorreta no PDV: cupom 90288 lançado como TEF - VOUCHER às 22:55; na máquina Sicredi a venda passou como débito MDS às 22:52, R$ 40,55, no mesmo terminal TEF (TFI5EE6A, aut. 856041). Mesmo valor, 3 minutos, única passada livre desse valor no dia. O motor havia casado essa passada com o cupom 70566 (R$ 40,00, dif. +0,55), que na verdade é o par do crédito de R$ 40,00 das 20:18.",
+   "justificativa": "Baixa incorreta no PDV: cupom 90288 lançado como TEF - VOUCHER às 22:55; na máquina Sicredi a venda passou como débito MDS às 22:52, R$ 40,55, no mesmo terminal TEF (TFI5EE6A, aut. 856041). Mesmo valor, 3 minutos, única passada livre desse valor no dia.",
    "criado_em": "2026-12-15T19:19:31Z",
    "por": null
   },
@@ -19063,7 +19063,7 @@
    "forma": "CARTAO DEBITO",
    "valor": 40.0,
    "aut": "R31951",
-   "justificativa": "Baixa incorreta no PDV: cupom 70566 (delivery, caixa 003) lançado como CARTAO DEBITO às 01:25; na máquina Sicredi a venda passou como crédito Mastercard às 20:18, R$ 40,00, no terminal de motoboy APT9B7BD (aut. R31951). Único cupom de R$ 40,00 sem passada de débito e única passada de R$ 40,00 sem cupom no dia; cupom de delivery fechado de madrugada para pagamento feito na entrega, como de costume no caixa 003.",
+   "justificativa": "Baixa incorreta no PDV: cupom 70566 (delivery, caixa 003) lançado como CARTAO DEBITO às 01:25; na máquina Sicredi a venda passou como crédito Mastercard às 20:18, R$ 40,00, no terminal de motoboy APT9B7BD (aut. R31951). Único cupom de R$ 40,00 sem passada de débito e única passada de R$ 40,00 sem cupom no dia; cupom de delivery fechado de madrugada para pagamento feito na entrega.",
    "criado_em": "2026-12-15T19:19:31Z",
    "por": null
   },
@@ -19078,7 +19078,7 @@
    "forma": "CARTAO DEBITO",
    "valor": 41.9,
    "aut": "633174",
-   "justificativa": "Baixa incorreta no PDV: cupom 52836 (delivery, caixa 003) lançado como CARTAO DEBITO às 00:30; na máquina Sicredi a venda passou como crédito Visa às 22:23, R$ 41,90, terminal APTC5E17 (aut. 633174). Formas trocadas entre dois cupons de delivery fechados com 3 minutos de diferença (52836 e 52837); o motor tinha casado cruzado com diferença de ±R$ 0,90.",
+   "justificativa": "Baixa incorreta no PDV: cupom 52836 (delivery, caixa 003) lançado como CARTAO DEBITO às 00:30; na máquina Sicredi a venda passou como crédito Visa às 22:23, R$ 41,90, terminal APTC5E17 (aut. 633174). Mesmo valor, única passada livre desse valor no dia.",
    "criado_em": "2026-12-15T19:32:18Z",
    "por": null
   },
@@ -19093,7 +19093,7 @@
    "forma": "CARTAO CREDITO",
    "valor": 41.0,
    "aut": "181029",
-   "justificativa": "Baixa incorreta no PDV: cupom 52837 (delivery, caixa 003) lançado como CARTAO CREDITO às 00:33; na máquina Sicredi a venda passou como débito Visa às 22:30, R$ 41,00, terminal APTC5E17 (aut. 181029). Formas trocadas entre dois cupons de delivery fechados com 3 minutos de diferença (52836 e 52837); o motor tinha casado cruzado com diferença de ±R$ 0,90.",
+   "justificativa": "Baixa incorreta no PDV: cupom 52837 (delivery, caixa 003) lançado como CARTAO CREDITO às 00:33; na máquina Sicredi a venda passou como débito Visa às 22:30, R$ 41,00, terminal APTC5E17 (aut. 181029). Mesmo valor, única passada livre desse valor no dia.",
    "criado_em": "2026-12-15T19:32:18Z",
    "por": null
   }
@@ -66503,7 +66503,7 @@
    "maq": 3653.94,
    "delta": 0,
    "motivo": "bateu",
-   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito. Inclui −R$ 56,75 (cupom 70564 → débito) e +R$ 40,00 (cupom 70566, delivery, vindo do débito: crédito Mastercard das 20:18 na maquininha de motoboy) de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
+   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui −R$ 16,75 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
    "criado_em": "2026-12-15T19:19:31Z",
    "por": null
   },
@@ -66647,7 +66647,7 @@
    "maq": 3910.54,
    "delta": -16.8,
    "motivo": "falta",
-   "justificativa": "Dia fechado com falta de R$ 16,80 no débito: comanda agrupada: débito MDS às 12:07 (R$ 19,40, terminal APTC5E11, aut. 370748) paga os cupons 87826 (12:07, R$ 2,65) e 87827 (12:08, R$ 16,75); falta de R$ 122,45: cupom 52815 (00:20, R$ 77,15, CARTAO DEBITO) e cupom 52838 (00:36, R$ 45,30, CARTAO DEBITO), delivery, sem pagamento correspondente na máquina em nenhuma forma e sem PIX na conta; sobra de R$ 106,00: débito Mastercard às 21:31 (R$ 43,30, terminal APTC5E16, aut. 243693) e débito Visa às 22:16 (R$ 62,70, terminal APTC5E11, aut. 6D59T4), maquininhas de motoboy, sem cupom desse valor em nenhuma forma; −R$ 0,35 de diferença de centavos (débito MDS 13:35 R$ 49,90 × cupom 52854 R$ 50,25). Inclui −R$ 0,90 de transferências de forma registradas no painel (cupons 52836 e 52837 com as formas trocadas).",
+   "justificativa": "Dia fechado com falta de R$ 16,80 no débito: comanda agrupada: débito MDS às 12:07 (R$ 19,40, terminal APTC5E11, aut. 370748) paga os cupons 87826 (12:07, R$ 2,65) e 87827 (12:08, R$ 16,75); falta de R$ 122,45: cupom 52815 (00:20, R$ 77,15, CARTAO DEBITO) e cupom 52838 (00:36, R$ 45,30, CARTAO DEBITO), delivery, sem pagamento correspondente na máquina em nenhuma forma e sem PIX na conta; sobra de R$ 106,00: débito Mastercard às 21:31 (R$ 43,30, terminal APTC5E16, aut. 243693) e débito Visa às 22:16 (R$ 62,70, terminal APTC5E11, aut. 6D59T4), maquininhas de motoboy, sem cupom desse valor em nenhuma forma; −R$ 0,35 de diferença de centavos (débito MDS 13:35 R$ 49,90 × cupom 52854 R$ 50,25). Inclui −R$ 0,90 de transferências de forma registradas no painel.",
    "criado_em": "2026-12-15T19:32:18Z",
    "por": null
   },
@@ -68039,7 +68039,7 @@
    "maq": 3361.34,
    "delta": 0,
    "motivo": "bateu",
-   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui +R$ 0,90 de transferências de forma registradas no painel (cupons de delivery 52836 e 52837 com as formas trocadas: +41,90 do débito, −41,00 para o débito). Dia fechado e o banco creditou o valor integral.",
+   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui +R$ 0,90 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
    "criado_em": "2026-12-15T19:32:18Z",
    "por": null
   },
@@ -73511,7 +73511,7 @@
    "maq": 5209.8,
    "delta": 0,
    "motivo": "bateu",
-   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no débito, cupom a cupom. Inclui −R$ 60,80 de transferências de forma registradas no painel (−84,60 e −33,50 para voucher, +56,75 do crédito, +40,55 do voucher: cupom 90288, −40,00 para o crédito: cupom 70566). Dia fechado.",
+   "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no débito, cupom a cupom. Inclui −R$ 60,80 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
    "criado_em": "2026-12-15T19:19:31Z",
    "por": null
   },
@@ -77351,7 +77351,68 @@
   "vistos": []
  },
  "atualizar": {
-  "ajustes": {},
+  "ajustes": {
+   "BIGGS-01---MARINGA_2026-12-01_90288_voucher_856041": {
+    "loja": "BIGGS 01 - MARINGA",
+    "de": "voucher",
+    "para": "debito",
+    "data": "2026-12-01",
+    "cupom": "90288",
+    "caixa": "001 - BG01 - PDV 001",
+    "hora": "22:55",
+    "forma": "TEF - VOUCHER",
+    "valor": 40.55,
+    "aut": "856041",
+    "justificativa": "Baixa incorreta no PDV: cupom 90288 lançado como TEF - VOUCHER às 22:55; na máquina Sicredi a venda passou como débito MDS às 22:52, R$ 40,55, no mesmo terminal TEF (TFI5EE6A, aut. 856041). Mesmo valor, 3 minutos, única passada livre desse valor no dia.",
+    "criado_em": "2026-12-15T19:19:31Z",
+    "por": null
+   },
+   "BIGGS-01---MARINGA_2026-12-01_70566_debito_R31951": {
+    "loja": "BIGGS 01 - MARINGA",
+    "de": "debito",
+    "para": "credito",
+    "data": "2026-12-01",
+    "cupom": "70566",
+    "caixa": "003 - BG01 - PDV 003",
+    "hora": "01:25",
+    "forma": "CARTAO DEBITO",
+    "valor": 40.0,
+    "aut": "R31951",
+    "justificativa": "Baixa incorreta no PDV: cupom 70566 (delivery, caixa 003) lançado como CARTAO DEBITO às 01:25; na máquina Sicredi a venda passou como crédito Mastercard às 20:18, R$ 40,00, no terminal de motoboy APT9B7BD (aut. R31951). Único cupom de R$ 40,00 sem passada de débito e única passada de R$ 40,00 sem cupom no dia; cupom de delivery fechado de madrugada para pagamento feito na entrega.",
+    "criado_em": "2026-12-15T19:19:31Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_2026-12-01_52836_debito_633174": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "de": "debito",
+    "para": "credito",
+    "data": "2026-12-01",
+    "cupom": "52836",
+    "caixa": "003 - BG02 - PDV 003",
+    "hora": "00:30",
+    "forma": "CARTAO DEBITO",
+    "valor": 41.9,
+    "aut": "633174",
+    "justificativa": "Baixa incorreta no PDV: cupom 52836 (delivery, caixa 003) lançado como CARTAO DEBITO às 00:30; na máquina Sicredi a venda passou como crédito Visa às 22:23, R$ 41,90, terminal APTC5E17 (aut. 633174). Mesmo valor, única passada livre desse valor no dia.",
+    "criado_em": "2026-12-15T19:32:18Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_2026-12-01_52837_credito_181029": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "de": "credito",
+    "para": "debito",
+    "data": "2026-12-01",
+    "cupom": "52837",
+    "caixa": "003 - BG02 - PDV 003",
+    "hora": "00:33",
+    "forma": "CARTAO CREDITO",
+    "valor": 41.0,
+    "aut": "181029",
+    "justificativa": "Baixa incorreta no PDV: cupom 52837 (delivery, caixa 003) lançado como CARTAO CREDITO às 00:33; na máquina Sicredi a venda passou como débito Visa às 22:30, R$ 41,00, terminal APTC5E17 (aut. 181029). Mesmo valor, única passada livre desse valor no dia.",
+    "criado_em": "2026-12-15T19:32:18Z",
+    "por": null
+   }
+  },
   "fechamentos": {
    "ISAIAS-01---MARINGA_credito_2026-10-01": {
     "loja": "ISAIAS 01 - MARINGA",
@@ -78665,6 +78726,22 @@
     "criado_em": "2026-12-11T18:05:09Z",
     "por": null
    },
+   "BIGGS-01---MARINGA_credito_2026-12-01": {
+    "loja": "BIGGS 01 - MARINGA",
+    "mod": "credito",
+    "data": "2026-12-01",
+    "aberto": 0,
+    "caixa": 0,
+    "pdv": 3653.94,
+    "pdv_rel": 3670.69,
+    "transf": -16.75,
+    "maq": 3653.94,
+    "delta": 0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui −R$ 16,75 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
+    "criado_em": "2026-12-15T19:19:31Z",
+    "por": null
+   },
    "BIGGS-02---SANTOS-DUMONT_debito_2026-12-01": {
     "loja": "BIGGS 02 - SANTOS DUMONT",
     "mod": "debito",
@@ -78677,7 +78754,7 @@
     "maq": 3910.54,
     "delta": -16.8,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 16,80 no débito: comanda agrupada: débito MDS às 12:07 (R$ 19,40, terminal APTC5E11, aut. 370748) paga os cupons 87826 (12:07, R$ 2,65) e 87827 (12:08, R$ 16,75); falta de R$ 122,45: cupom 52815 (00:20, R$ 77,15, CARTAO DEBITO) e cupom 52838 (00:36, R$ 45,30, CARTAO DEBITO), delivery, sem pagamento correspondente na máquina em nenhuma forma e sem PIX na conta; sobra de R$ 106,00: débito Mastercard às 21:31 (R$ 43,30, terminal APTC5E16, aut. 243693) e débito Visa às 22:16 (R$ 62,70, terminal APTC5E11, aut. 6D59T4), maquininhas de motoboy, sem cupom desse valor em nenhuma forma; −R$ 0,35 de diferença de centavos (débito MDS 13:35 R$ 49,90 × cupom 52854 R$ 50,25). Inclui −R$ 0,90 de transferências de forma registradas no painel (cupons 52836 e 52837 com as formas trocadas).",
+    "justificativa": "Dia fechado com falta de R$ 16,80 no débito: comanda agrupada: débito MDS às 12:07 (R$ 19,40, terminal APTC5E11, aut. 370748) paga os cupons 87826 (12:07, R$ 2,65) e 87827 (12:08, R$ 16,75); falta de R$ 122,45: cupom 52815 (00:20, R$ 77,15, CARTAO DEBITO) e cupom 52838 (00:36, R$ 45,30, CARTAO DEBITO), delivery, sem pagamento correspondente na máquina em nenhuma forma e sem PIX na conta; sobra de R$ 106,00: débito Mastercard às 21:31 (R$ 43,30, terminal APTC5E16, aut. 243693) e débito Visa às 22:16 (R$ 62,70, terminal APTC5E11, aut. 6D59T4), maquininhas de motoboy, sem cupom desse valor em nenhuma forma; −R$ 0,35 de diferença de centavos (débito MDS 13:35 R$ 49,90 × cupom 52854 R$ 50,25). Inclui −R$ 0,90 de transferências de forma registradas no painel.",
     "criado_em": "2026-12-15T19:32:18Z",
     "por": null
    },
@@ -78693,8 +78770,24 @@
     "maq": 3361.34,
     "delta": 0,
     "motivo": "bateu",
-    "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui +R$ 0,90 de transferências de forma registradas no painel (cupons de delivery 52836 e 52837 com as formas trocadas: +41,90 do débito, −41,00 para o débito). Dia fechado e o banco creditou o valor integral.",
+    "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no crédito, cupom a cupom. Inclui +R$ 0,90 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
     "criado_em": "2026-12-15T19:32:18Z",
+    "por": null
+   },
+   "BIGGS-01---MARINGA_debito_2026-12-01": {
+    "loja": "BIGGS 01 - MARINGA",
+    "mod": "debito",
+    "data": "2026-12-01",
+    "aberto": 0,
+    "caixa": 0,
+    "pdv": 5209.8,
+    "pdv_rel": 5270.6,
+    "transf": -60.8,
+    "maq": 5209.8,
+    "delta": 0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no débito, cupom a cupom. Inclui −R$ 60,80 de transferências de forma registradas no painel. Dia fechado e o banco creditou o valor integral.",
+    "criado_em": "2026-12-15T19:19:31Z",
     "por": null
    }
   },
