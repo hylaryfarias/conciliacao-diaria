@@ -99,7 +99,8 @@ def ler_tef(caminho: str) -> pd.DataFrame:
     df["Data calendário"] = df["dt"].dt.date
     df["Data"] = dia_movimento(df["dt"])
     df["cent"] = (df["Valor Bruto"] * 100).round().astype(int)
-    df["Filial"] = df["Loja - Descrição"].astype(str).str.strip()
+    # no cadastro da TEF a MAPOLI aparece como "CASARIA" (nome antigo da casa; Hylary, 15/12)
+    df["Filial"] = df["Loja - Descrição"].astype(str).str.strip().replace({"CASARIA": "MAPOLI"})
     df["Status"] = df["Status"].astype(str).str.strip()
     df["Modalidade"] = "PIX TEF"
     df["Canal"] = "TEF PIX"

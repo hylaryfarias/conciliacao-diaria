@@ -222,6 +222,9 @@ Pedir arquivo só quando ele já pode existir na data de hoje (horário de Bras�
 - **Comanda agrupada**: uma passada na máquina igual à soma de 2 ou 3 cupons em aberto em até 30 minutos (operador
   cobrou duas comandas juntas) casa os cupons com a passada; se os cupons são de outra forma, viram transferência.
 - **NÃO vale** casar por mesmo valor em outro dia (até 3 dias): prova fraca, ela recusou.
+- **Arquivo TEF** (`entrada/pix_tef_<de>_a_<ate>.xlsx`): é o export "vendas" resumido do portal (Data, Hora, Método, Valor,
+  Status, Loja - Descrição), todas as lojas Cloudfy num arquivo só; nele a MAPOLI vem com o nome **CASARIA** (o leitor já
+  traduz). Só as linhas PIX entram no cruzamento; cartão e voucher vêm do detalhado por EC.
 - **NUNCA casar venda de uma loja com outra** (14/12/2026): passada na máquina de uma loja nunca explica cupom de outra loja,
   mesmo com valor igual e horário próximo (ex.: ROBS débito R$ 77,15 23:56 × BIGGS 02 cupom R$ 77,15 00:20 em 01/12 é coincidência).
   Cada loja fecha só com o próprio PDV, a própria máquina e o próprio extrato. Nem sugerir.
