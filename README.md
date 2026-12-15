@@ -226,6 +226,18 @@ Para travar: todas as pontas do dia fechadas, aí `fecha_dia.py 2026-12-01 "<not
 ponta aberta); regera o painel e sobe. Para mexer num dia travado é preciso autorização: tira o dia do
 arquivo, faz a alteração, trava de novo (novo retrato e novo hash).
 
+## Valor exato em outra forma vence a tolerância (15/12/2026)
+
+Antes de fechar um casamento com diferença de centavos (até R$ 1,00), o motor (`concilia_pix.py`,
+`concilia_cartao.py`: `cupom_exato_outra_forma`) olha se existe cupom de **valor exato** em outra forma que
+passa na maquininha (cartão, PIX ou vale; dinheiro, pagamento online e venda a prazo não entram), até 3 h da
+passada e sem passada própria na forma dele. Se existe, a passada é desse cupom (baixa em forma errada): fica
+"sem par" e o cupom parecido fica livre para a passada certa; a transferência de forma entra pelo caminho normal
+(prova = mesmo valor, única no dia). Medido em dezembro/2026: 183 casamentos com diferença; 15 min pegava só o
+BIGGS 01 01/12 (débito R$ 40,55 era o cupom TEF-VOUCHER 90288, não o 70566 de R$ 40,00, que era o par do crédito
+de R$ 40,00 na maquininha de motoboy); 3 h pega também os pares de delivery com as formas trocadas (BIGGS 02
+01/12: 41,90/41,00; BIGGS 07 14/12: 40,40/40,05), porque o cupom de delivery fecha até ~3 h depois do pagamento.
+
 ## Lojas na Teknisa (regra anotada em 11/12/2026)
 Conforme as lojas migram do Cloudfy para a Teknisa Retail, elas deixam de ter relatório da TEF (o PIX e os cartões
 passam só pela maquininha e pelo banco). A lista de lojas e a data da migração está em `entrada/lojas_teknisa.csv`.

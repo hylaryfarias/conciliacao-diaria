@@ -158,8 +158,40 @@ def casa_servico(res: pd.DataFrame, sobra: pd.DataFrame) -> tuple[pd.DataFrame, 
     return res, sobra[~sobra.index.isin(usados)]
 
 
-def casa_tolerancia(res: pd.DataFrame, sobra: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Último passo: cupom sem par × venda sem par com diferença de até TOLERANCIA_CENT, na janela."""
+# Antes de aceitar um casamento com diferença (até TOLERANCIA_CENT), olha se existe cupom de VALOR EXATO em outra forma que
+# passa na maquininha (cartão, PIX, vale; dinheiro/online/prazo não entram) até 3 h da passada, sem passada própria na forma
+# dele. Se existe, a passada é dele (baixa em forma errada), não do cupom parecido: fica sem par e o cupom parecido fica livre
+# para a passada certa. Medido em dezembro/2026 (183 casamentos com diferença): 15 min pegava 1 caso (BIGGS 01 01/12: débito
+# R$ 40,55 era o cupom TEF-VOUCHER 90288, não o 70566 de 40,00); 3 h pega também os pares de delivery com as formas trocadas
+# (BIGGS 02 01/12: 41,90/41,00; BIGGS 07 14/12: 40,40/40,05), cujo cupom fecha até ~3 h depois do pagamento na entrega.
+JANELA_EXATO_MIN = 180
+MODAL_DO_PDV = {"TEF - CREDITO": "Crédito", "CARTAO CREDITO": "Crédito", "TEF - DEBITO": "Débito", "CARTAO DEBITO": "Débito",
+                "TEF - PIX": "Via QRCODE", "PIX MAQUININHA": "Via QRCODE", "TEF - VOUCHER": "Voucher", "VOUCHER": "Voucher"}
+
+
+def cupom_exato_outra_forma(m: pd.Series, outros: pd.DataFrame, maq_tudo: pd.DataFrame):
+    """Cupom de outra forma com o mesmo valor da passada m (cent), mesmo dia de movimento, até JANELA_EXATO_MIN de distância
+    e sem passada própria (mesmo valor, na forma dele, na mesma janela). Devolve a linha do cupom ou None."""
+    if outros is None or not len(outros):
+        return None
+    dif = (outros["dt_pdv"] - m["dt"]).dt.total_seconds() / 60
+    c = outros[(outros["cent"] == m["cent"]) & (outros["Data"] == m["Data"]) & (dif.abs() <= JANELA_EXATO_MIN)]
+    for _, a in c.iterrows():
+        modal = MODAL_DO_PDV.get(str(a["Desc. pagam."]).upper().strip())
+        if not modal:
+            continue   # dinheiro, pagamento online, venda a prazo: não passam na maquininha, não disputam a passada
+        if maq_tudo is not None and len(maq_tudo):
+            mm = maq_tudo[(maq_tudo["cent"] == m["cent"]) & (((maq_tudo["dt"] - a["dt_pdv"]).dt.total_seconds() / 60).abs() <= JANELA_EXATO_MIN)]
+            mm = mm[mm["Produto"].astype(str).str.upper().str.strip() == "VOUCHER"] if modal == "Voucher" else mm[mm["Modalidade"].astype(str).str.startswith(modal)]
+            if len(mm):
+                continue   # esse cupom tem a própria passada na forma dele; não disputa esta
+        return a
+    return None
+
+
+def casa_tolerancia(res: pd.DataFrame, sobra: pd.DataFrame, outros: pd.DataFrame = None, maq_tudo: pd.DataFrame = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Último passo: cupom sem par × venda sem par com diferença de até TOLERANCIA_CENT, na janela.
+    Não casa se a venda tem cupom de valor exato em outra forma (cupom_exato_outra_forma)."""
     if not len(res) or not len(sobra):
         return res, sobra
     usados: set = set()
@@ -170,8 +202,10 @@ def casa_tolerancia(res: pd.DataFrame, sobra: pd.DataFrame) -> tuple[pd.DataFram
         if len(c) == 0:
             continue
         j = ((c["cent"] - a["cent"]).abs() * 1e6 + (c["dt"] - a["dt_pdv"]).abs().dt.total_seconds()).idxmin()
-        usados.add(j)
         m = sobra.loc[j]
+        if m["cent"] != a["cent"] and cupom_exato_outra_forma(m, outros, maq_tudo) is not None:
+            continue   # a passada é do cupom de valor exato em outra forma; este cupom fica livre para a passada certa
+        usados.add(j)
         res.loc[i, ["Status", "Hora maq", "Dia maq", "Autorização", "Terminal", "Comprovante", "Canal", "Dif. hora (min)", "Dif. valor (R$)"]] = [
             f"CONCILIADO (dif. R$ {(m['cent'] - a['cent'])/100:+.2f})", m["dt"].strftime("%H:%M:%S"), m["Data"],
             str(m["Cód. de autorização"]), str(m["Número do terminal"]), str(m["Comprovante de venda"]), str(m["Canal"]),
@@ -283,7 +317,8 @@ def main() -> None:
         res, sobra = casa(p, ok)
         res, sobra = casa_servico(res, sobra)
         res, sobra = casa_grupos(res, sobra)
-        res, sobra = casa_tolerancia(res, sobra)
+        outros = bruto[(bruto["Filial"] == filial) & ~bruto.index.isin(pdv_all.index) & (bruto["cent"] > 0)]   # cupons das outras formas
+        res, sobra = casa_tolerancia(res, sobra, outros, df[df["Status"].str.upper().isin({"APROVADA", "AUTORIZADA"})])
         res["EC"] = ec
         res = caca_forma_errada(res, df, cartao_pdv[cartao_pdv["Filial"] == filial])
         sp = res[res["Status"] == "SEM PAR NA MAQUININHA"]

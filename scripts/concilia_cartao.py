@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from concilia_pix import TAXA_SERVICO, TOLERANCIA_CENT, carrega_lojas, pares_mais_proximos, texto_servico  # noqa: E402
+from concilia_pix import TAXA_SERVICO, TOLERANCIA_CENT, carrega_lojas, cupom_exato_outra_forma, pares_mais_proximos, texto_servico  # noqa: E402
 from pdv_pix import HORA_VIRADA, explica_sem_par  # noqa: E402
 from pdv_pix import com_base_mesa, ler_pdv  # noqa: E402
 from portal_sicredi import ler_portais  # noqa: E402
@@ -29,7 +29,7 @@ MODAL = {
 JANELA_ANTES_MIN, JANELA_DEPOIS_H = 30, 36
 
 
-def casa(maq: pd.DataFrame, pdv: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def casa(maq: pd.DataFrame, pdv: pd.DataFrame, outros: pd.DataFrame = None, maq_tudo: pd.DataFrame = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     usados: set = set()
     linhas = []
     pdv = pdv.sort_values("dt_pdv")
@@ -86,8 +86,10 @@ def casa(maq: pd.DataFrame, pdv: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFra
             if len(c) == 0:
                 continue
             j = ((c["cent"] - m["cent"]).abs() * 1e6 + (c["dt_pdv"] - tm).abs().dt.total_seconds()).idxmin()
-            usados_t.add(j)
             a = sobra.loc[j]
+            if a["cent"] != m["cent"] and cupom_exato_outra_forma(m, outros, maq_tudo) is not None:
+                continue   # a passada é do cupom de valor exato em outra forma (ver concilia_pix); este cupom fica livre para a passada certa
+            usados_t.add(j)
             res.loc[i, ["Status", "Dia PDV", "Hora PDV", "Cupom", "Caixa", "Forma PDV", "Dif. hora (min)", "Dif. valor (R$)"]] = [
                 f"CONCILIADO (dif. R$ {(m['cent'] - a['cent'])/100:+.2f})", a["Data"], a["dt_pdv"].strftime("%H:%M"), a["Cupom"], a["Caixa"], a["Desc. pagam."],
                 round((a["dt_pdv"] - tm).total_seconds() / 60), (m["cent"] - a["cent"]) / 100]
@@ -103,7 +105,8 @@ def roda(mod: str, bruto: pd.DataFrame, portais: list[str], lojas: dict) -> None
         maq = df[df["Modalidade"].str.startswith(cfg["maq"]) & (df["Status"].str.upper() == "APROVADA")]
         d0, d1 = df["Data"].min(), df["Data"].max()
         p = pdv_all[(pdv_all["Filial"] == filial) & (pdv_all["Data"] >= d0) & (pdv_all["Data"] <= d1)]
-        res, sobra = casa(maq, p)
+        outros = bruto[(bruto["Filial"] == filial) & ~bruto.index.isin(pdv_all.index) & (bruto["cent"] > 0)]   # cupons das outras formas
+        res, sobra = casa(maq, p, outros, df[df["Status"].str.upper().isin({"APROVADA", "AUTORIZADA"})])
         if len(sobra):
             casados = res[res["Status"].astype(str).str.startswith(("CONCILIADO", "SERVIÇO"))]["Cupom"].dropna().astype(str).str.replace(".0", "", regex=False)
             sobra = explica_sem_par(sobra, df[df["Status"].str.upper().isin({"APROVADA", "AUTORIZADA"})], bruto[bruto["Filial"] == filial], casados)
