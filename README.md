@@ -225,6 +225,9 @@ Pedir arquivo só quando ele já pode existir na data de hoje (horário de Bras�
 - **Arquivo TEF** (`entrada/pix_tef_<de>_a_<ate>.xlsx`): é o export "vendas" resumido do portal (Data, Hora, Método, Valor,
   Status, Loja - Descrição), todas as lojas Cloudfy num arquivo só; nele a MAPOLI vem com o nome **CASARIA** (o leitor já
   traduz). Só as linhas PIX entram no cruzamento; cartão e voucher vêm do detalhado por EC.
+- **PIX da conta só prova cupom do mesmo dia** (15/12/2026): um PIX que caiu na conta sem passada na máquina só explica um
+  cupom PIX sem par do mesmo dia de movimento (ou da madrugada seguinte, que o banco credita no dia calendário seguinte).
+  Antes a janela era de 4 dias e um PIX de 11/12 "provou" um cupom de 08/12 na BIGGS 05; o dia fechou como bateu e era falta.
 - **NUNCA casar venda de uma loja com outra** (14/12/2026): passada na máquina de uma loja nunca explica cupom de outra loja,
   mesmo com valor igual e horário próximo (ex.: ROBS débito R$ 77,15 23:56 × BIGGS 02 cupom R$ 77,15 00:20 em 01/12 é coincidência).
   Cada loja fecha só com o próprio PDV, a própria máquina e o próprio extrato. Nem sugerir.

@@ -150,7 +150,11 @@ def classifica_sobra(sobra: pd.DataFrame, vendas: pd.DataFrame, devol: pd.DataFr
         dias = {d - pd.Timedelta(days=k) for k in range(0, 4)}
         v = vendas[(vendas["Filial"] == x["Loja"]) & (vendas["cent"] == x["cent"]) & (vendas["Data"].isin(dias))]
         dv = devol[(devol["Loja"] == x["Loja"]) & (devol["cent"] == x["cent"]) & (devol["doc"] == x["doc"]) & (devol["Data"] >= d)]
-        c = sp[(sp["Filial"] == x["Loja"]) & (sp["cent"] == x["cent"]) & (sp["Data"].isin(dias)) & (~sp.index.isin(usados_sp))] if len(sp) else sp
+        # cupom PIX sem máquina só explica o PIX da conta do MESMO dia de movimento (ou da madrugada seguinte, que o banco
+        # credita no dia calendário seguinte). Nunca dias atrás: em 15/12 um PIX de 11/12 foi tomado como prova de um cupom
+        # de 08/12 e o dia fechou errado (Hylary: "inadmissível").
+        hsp = pd.to_numeric(sp["Hora"].astype(str).str[:2], errors="coerce").fillna(12) if len(sp) else sp
+        c = sp[(sp["Filial"] == x["Loja"]) & (sp["cent"] == x["cent"]) & ((sp["Data"] == d) | ((sp["Data"] == d - pd.Timedelta(days=1)) & (hsp < HORA_VIRADA))) & (~sp.index.isin(usados_sp))] if len(sp) else sp
         # venda de antes do período que cai dentro dele: até 4 dias para trás, igual às vendas do período (sábado 31/10 cai
         # na segunda 03/11; BIGGS 08 e 09 tinha 14 PIX assim marcados como "outra natureza" em novembro)
         ant = antes[(antes["Filial"] == x["Loja"]) & (antes["cent"] == x["cent"]) & (pd.to_datetime(antes["dt"]) >= pd.Timestamp(d) - pd.Timedelta(days=4)) & (pd.to_datetime(antes["dt"]) <= pd.Timestamp(d) + pd.Timedelta(days=1)) & (~antes.index.isin(usados_ant))] if antes is not None and len(antes) else pd.DataFrame()
