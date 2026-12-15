@@ -66951,7 +66951,7 @@
    "maq": 6298.64,
    "delta": -110,
    "motivo": "falta",
-   "justificativa": "Dia fechado com falta de R$ 110,00 no débito: falta de R$ 113,70: cupom 2001959 (20:02, R$ 113,70, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 3,70: débito MDS às 20:02 (R$ 3,70) na máquina sem cupom no PDV.",
+   "justificativa": "Dia fechado com falta de R$ 110,00 no débito: cupom 2001959 (20:03, R$ 113,70, CARTAO DEBITO) foi passado na máquina como R$ 3,70 (débito MDS às 20:02, terminal APTF31C6, aut. 500894); faltaram R$ 110,00 na digitação do valor.",
    "criado_em": "2026-12-09T12:52:04Z",
    "por": null
   },
@@ -78663,6 +78663,22 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 29/11: PDV e maquininha batem no crédito, cupom a cupom. Dia fechado. Inclui −R$ 214,09 de transferências de forma registradas no painel.",
     "criado_em": "2026-12-11T18:05:09Z",
+    "por": null
+   },
+   "BIGGS-05---PORTUGAL_debito_2026-12-01": {
+    "loja": "BIGGS 05 - PORTUGAL",
+    "mod": "debito",
+    "data": "2026-12-01",
+    "aberto": 117.4,
+    "caixa": -110,
+    "pdv": 6408.64,
+    "pdv_rel": 6413.63,
+    "transf": -4.99,
+    "maq": 6298.64,
+    "delta": -110,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 110,00 no débito: cupom 2001959 (20:03, R$ 113,70, CARTAO DEBITO) foi passado na máquina como R$ 3,70 (débito MDS às 20:02, terminal APTF31C6, aut. 500894); faltaram R$ 110,00 na digitação do valor.",
+    "criado_em": "2026-12-09T12:52:04Z",
     "por": null
    },
    "BIGGS-01---MARINGA_credito_2026-12-01": {
