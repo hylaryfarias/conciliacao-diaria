@@ -79,6 +79,22 @@ def vendas_cartao(df: pd.DataFrame) -> pd.DataFrame:
     return v
 
 
+def estornos_aluguel(caminho: str, filiais) -> pd.DataFrame:
+    """Entradas 'REEMBOLSO POS SICREDI' no extrato: aluguel de máquina cobrado indevidamente e devolvido pela Sicredi
+    (Hylary, 15/12/2026: 'são somente as entradas; os valores foram cobrados indevidamente e creditados em conta').
+    Não é venda nem lote: fica numa aba própria e o painel mostra como estorno nas taxas do mês."""
+    ex = _extrato_bruto(caminho)
+    ex["Valor"] = pd.to_numeric(ex["Valor"], errors="coerce").fillna(0)
+    ex = ex[ex["Descrição"].astype(str).str.upper().str.contains("REEMBOLSO POS") & (ex["Valor"] > 0)].copy()
+    if not len(ex):
+        return pd.DataFrame(columns=["Loja", "Data", "Descrição", "Valor"])
+    ex["Data"] = pd.to_datetime(ex["Data"]).dt.date
+    mapa = {chave_loja(f): f for f in filiais}
+    ex["Loja"] = ex["Loja"].map(lambda x: mapa.get(chave_loja(x), str(x)))
+    ex = ex[ex["Loja"].isin(filiais)]
+    return ex[["Loja", "Data", "Descrição", "Valor"]].sort_values(["Data", "Loja"]).reset_index(drop=True)
+
+
 def extrato_cartao(caminho: str, filiais) -> pd.DataFrame:
     ex = _extrato_bruto(caminho)
     ex = ex[ex["Descrição"].astype(str).str.upper().str.startswith("SICREDI ")].copy()
@@ -528,6 +544,7 @@ def main() -> None:
     filiais = list(lojas.values())
     ex = extrato_cartao(extrato_arq, filiais)
     extrato_ate = ex["Data"].max() if len(ex) else None
+    EST = estornos_aluguel(extrato_arq, filiais)
 
     lotes, por_dia_venda = [], []
     for (filial, ec), df in ler_portais(portais, lojas).items():
@@ -650,6 +667,7 @@ def main() -> None:
         V.to_excel(w, sheet_name="Por dia de venda", index=False)
         ex.sort_values(["Loja", "Data"]).to_excel(w, sheet_name="Extrato cartão", index=False)
         (T if len(T) else pd.DataFrame(columns=["Filial", "Pagamento", "Venda", "Produto", "Bandeira", "A mais (R$)", "Motivo"])).to_excel(w, sheet_name="Taxas fora do contrato", index=False)
+        EST.to_excel(w, sheet_name="Estornos de aluguel", index=False)
         if len(TA):
             TA.to_excel(w, sheet_name="Taxa aplicada por loja", index=False)
     if len(T) or len(TA):

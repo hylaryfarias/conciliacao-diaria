@@ -592,7 +592,8 @@ function fluxoDinheiro(lojas){
   const arr = r2(arrL.reduce((a,x) => a + (x.delta || 0), 0));
   // lote sem o valor exato do Recebimentos: a antecipação é estimada pela taxa e sobra um resíduo maior que centavo (não é arredondamento)
   const estL = arrL.filter(x => x.exato === false), est = r2(estL.reduce((a,x) => a + (x.delta || 0), 0));
-  return {pdv, maq, esperado, caiu, aCair, aConf, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr: r2(arr - est), nArr: arrL.length - estL.length, est, nEst: estL.length};
+  const estornos = lojas.flatMap(l => (l.estorno_aluguel || []).filter(a => a.data >= DE && a.data <= ATE).map(a => ({loja: l.nome, ...a})));
+  return {pdv, maq, esperado, caiu, aCair, aConf, dif, mdr, antec: r2(rc.antec + rd.antec), aluguel: r2(rc.aluguel + rd.aluguel), estorno: r2(sum(estornos, a => a.valor)), estornos, pixDif: r2(pixBanco - pixMaq + pixAg), cardDif: r2(rc.delta + rd.delta - arr), pixNaoCaiu, nDiv: rc.div + rd.div, arr: r2(arr - est), nArr: arrL.length - estL.length, est, nEst: estL.length};
 }
 function explicaDif(fl){
   // separa o que é lote de cartão pago diferente do previsto do que é PIX da maquininha que não chegou à conta
@@ -629,6 +630,7 @@ function textoDiretoria(){ const TX = taxasRecorte();
   if(fl.aConf > 0.004) L.push(`> ${brl(fl.aConf)} caíram e esperam o Histórico da Sicredi pra bater`);
   if(sv.length) L.push(`> ${sv.length} PIX (${brl(somaV(sv))}) entraram sem ser venda (duplicidades devolvidas e transferências)`);
   L.push(`💸 *Taxas:* MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}`);
+  if(fl.estorno > 0.004) L.push(`> Estorno de aluguel cobrado indevido: +${brl(fl.estorno)} (${fl.estornos.map(a => `${a.loja.split(" - ")[0]} ${brl(a.valor)} em ${dBR(a.data).slice(0,5)}`).join(" · ")})`);
   L.push(`> ${TX && TX.vendas ? `${TX.vendas} venda${TX.vendas===1?"":"s"} fora do contrato (${brl(TX.a_mais)} a mais): ${Object.entries(TX.lojas).map(([n, x]) => `${n.split(" - ")[0]} (${x.vendas})`).join(", ")}` : "todas as vendas na taxa do contrato"}`);
   L.push(`🧾 *Caixa:* ${c.fechados.toLocaleString("pt-BR")} de ${c.total.toLocaleString("pt-BR")} fechados`);
   L.push(`> Sobra ${brl(t.sobra)} · Falta ${brl(Math.abs(t.falta))} · Líquido ${brlS(t.liq)}`);
@@ -659,7 +661,7 @@ function fechKpis(){ const TX = taxasRecorte();
     <div class="fluxo">
       <div class="passo"><div class="lbl">Vendas no PDV</div><div class="val">${brl(fl.pdv)}</div><div class="sub">conciliado, já com as transferências de forma</div></div>
       <div class="passo" data-tone="${tone(r2(fl.maq - fl.pdv))}"><div class="lbl">Na maquininha</div><div class="val">${brl(fl.maq)}</div><div class="sub">${Math.abs(fl.maq - fl.pdv) <= 0.004 ? "igual ao PDV" : `${sinal(r2(fl.maq - fl.pdv))} contra o PDV`}</div></div>
-      <div class="passo"><div class="lbl">Esperado na conta</div><div class="val">${brl(fl.esperado)}</div><div class="sub">já descontados MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}</div></div>
+      <div class="passo"><div class="lbl">Esperado na conta</div><div class="val">${brl(fl.esperado)}</div><div class="sub">já descontados MDR ${brl(fl.mdr)}${fl.antec ? ` · antecipação ${brl(fl.antec)}` : ""}${fl.aluguel ? ` · aluguel ${brl(fl.aluguel)}` : ""}${fl.estorno > 0.004 ? ` · estorno de aluguel +${brl(fl.estorno)} creditado à parte` : ""}</div></div>
       <div class="passo" data-tone="${Math.abs(fl.dif) > TOL ? "erro" : "ok"}"><div class="lbl">Caiu no banco</div><div class="val">${brl(fl.caiu)}</div><div class="sub">${Math.abs(fl.dif) <= 0.004 ? "bate com o esperado" : `${sinalS(fl.dif)} contra o esperado · ${explicaDif(fl)}`}${fl.aCair > 0.004 ? ` · ${brl(fl.aCair)} ainda a cair` : ""}${fl.aConf > 0.004 ? ` · ${brl(fl.aConf)} esperam o Histórico da Sicredi` : ""}</div></div>
     </div>
   </div>
@@ -748,16 +750,17 @@ function taxasLoja(l){
   const bD = sum(dias("debito"), d => d.maq), mD = sum(dias("debito"), d => d.mdr), bC = sum(dias("credito"), d => d.maq), mC = sum(dias("credito"), d => d.mdr), pix = sum(dias("pix"), d => d.maq);
   const rc = recebTotais(recebLotes(l.mod.credito || {})), rd = recebTotais(recebLotes(l.mod.debito || {}));
   const alug = sum((l.aluguel || []).filter(a => a.data >= DE && a.data <= ATE), a => a.valor);
-  const antec = r2(rc.antec + rd.antec), total = r2(mD + mC + antec + alug);
-  return {bD, mD, bC, mC, pix, antec, alug, total, cartao: r2(bD + bC)};
+  const est = sum((l.estorno_aluguel || []).filter(a => a.data >= DE && a.data <= ATE), a => a.valor);
+  const antec = r2(rc.antec + rd.antec), total = r2(mD + mC + antec + alug - est);
+  return {bD, mD, bC, mC, pix, antec, alug, est, total, cartao: r2(bD + bC)};
 }
 function taxasHtml(){
   const rows = [...D.lojas].sort((a,b) => a.nome.localeCompare(b.nome)).map(l => ({l, t: taxasLoja(l)})).filter(x => x.t.cartao > 0.004 || x.t.pix > 0.004);
   if(!rows.length) return "";
   const T = rows.reduce((a, {t}) => { for(const k of Object.keys(t)) a[k] = r2((a[k] || 0) + t[k]); return a; }, {});
   const pct = (x, b) => b > 0.004 ? (x / b * 100).toFixed(2).replace(".", ",") + "%" : "—";
-  const linha = (nome, t, tot) => `<tr${tot ? "" : ""}><td>${esc(nome)}</td><td>${brl(t.pix)}</td><td>${brl(t.bD)}</td><td>${brl(t.mD)}<small class="vir">${pct(t.mD, t.bD)}</small></td><td>${brl(t.bC)}</td><td>${brl(t.mC)}<small class="vir">${pct(t.mC, t.bC)}</small></td><td>${brl(t.antec)}<small class="vir">${pct(t.antec, t.bC)}</small></td><td>${t.alug ? brl(t.alug) : "—"}</td><td><b>${brl(t.total)}</b><small class="vir">${pct(t.total, t.cartao)} do cartão</small></td></tr>`;
-  return `<div class="det-head"><h3>Taxas do mês</h3><span class="meta">${dBR(DE)} a ${dBR(ATE)} · MDR pelo Histórico de vendas, antecipação e aluguel pelos lotes pagos · PIX não tem taxa</span></div>
+  const linha = (nome, t, tot) => `<tr${tot ? "" : ""}><td>${esc(nome)}</td><td>${brl(t.pix)}</td><td>${brl(t.bD)}</td><td>${brl(t.mD)}<small class="vir">${pct(t.mD, t.bD)}</small></td><td>${brl(t.bC)}</td><td>${brl(t.mC)}<small class="vir">${pct(t.mC, t.bC)}</small></td><td>${brl(t.antec)}<small class="vir">${pct(t.antec, t.bC)}</small></td><td>${t.alug ? brl(t.alug) : "—"}${t.est > 0.004 ? `<small class="vir">estorno −${brl(t.est)}</small>` : ""}</td><td><b>${brl(t.total)}</b><small class="vir">${pct(t.total, t.cartao)} do cartão</small></td></tr>`;
+  return `<div class="det-head"><h3>Taxas do mês</h3><span class="meta">${dBR(DE)} a ${dBR(ATE)} · MDR pelo Histórico de vendas, antecipação e aluguel pelos lotes pagos · estorno = aluguel cobrado indevido e devolvido pela Sicredi (REEMBOLSO POS) · PIX não tem taxa</span></div>
     <div class="tablewrap"><table class="fech-t taxas-t"><thead><tr><th>Loja</th><th>PIX (bruto)</th><th>Débito (bruto)</th><th>MDR débito</th><th>Crédito (bruto)</th><th>MDR crédito</th><th>Antecipação</th><th>Aluguel</th><th>Total de taxas</th></tr></thead><tbody>${rows.map(({l, t}) => linha(l.nome, t)).join("")}</tbody><tfoot>${linha("Total", T, true)}</tfoot></table></div>`;
 }
 function tabelaFech(L){
@@ -825,6 +828,8 @@ function detalhe(){
         partes.push(a);
       } else if(rt.aluguel > 0.004) partes.push(`aluguel das máquinas ${brl(rt.aluguel)} · ${rt.alugEm.map(dBR).join(" e ")}`);
       else partes.push("sem aluguel no recorte");
+      const estL = (l.estorno_aluguel || []).filter(a => a.data >= DE && a.data <= ATE);
+      if(estL.length) partes.push(`estorno de aluguel cobrado indevido: +${brl(sum(estL, a => a.valor))} creditado em ${estL.map(a => dBR(a.data)).join(" e ")} (REEMBOLSO POS SICREDI)`);
       return `<div class="ponta"><div class="lbl">Taxas e aluguel</div><div class="val">${brl(tot)}</div><div class="sub">${partes.join("<br>")}</div></div>`; })();
     html += `<div class="pontas">
       <div class="ponta"><div class="lbl">PDV relatório</div><div class="val">${brl(sum(m.dias,rel))}</div><div class="sub">${sum(m.dias,trf) ? `${sinal(sum(m.dias,trf))} transf. · conciliado ${brl(pdv)}` : `${m.dias.reduce((a,d)=>a+d.pdv_qtd,0)} lançamentos`}</div></div>

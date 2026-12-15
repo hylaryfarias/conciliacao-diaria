@@ -283,6 +283,14 @@ No relatório de Recebimentos, a venda de crédito cancelada vem com "Desconto a
 ## Lote pago junto com vendas de fora do período (14/12)
 A Sicredi paga num lote só vendas de dias diferentes (10 e 11/12 caíram juntas em 14/12). O motor confere o lote inteiro, mas o Δ agora é repartido por bandeira na proporção do líquido do período: a falta de uma venda de fora do período não vira cobrança do dia que está no painel (caso: AMEX do BIGGS 02 de 11/12 apareceu como "divergente" no painel de 01–10). E a data de pagamento programada no Recebimentos (linhas depois do último dia completo do export) agora vale como data da venda: a AMEX de 11/12 cai em 15/12 como "Liquidação de Venda", sem antecipação, e não em 14/12.
 
+## Estorno de aluguel de máquina (15/12/2026)
+
+Quando a Sicredi cobra aluguel indevido e devolve, o extrato traz uma entrada `REEMBOLSO POS SICREDI` na conta da loja.
+Não é venda nem lote: `concilia_cartao_banco.estornos_aluguel` separa essas entradas na aba **Estornos de aluguel**, o
+painel leva para `loja.estorno_aluguel` e mostra na Taxas do mês (coluna Aluguel, "estorno −R$", abatido do total), na
+ponta "Taxas e aluguel" da loja e no texto da diretoria (linha abaixo de 💸 Taxas). Só entradas; a cobrança em si continua
+vindo do Histórico de aluguel / Recebimentos. Caso: 14/12/2026, BIGGS 06 R$ 870,00, BIGGS 10 R$ 15,00, BIGGS 12 R$ 8,29.
+
 ## Regra 4 (aprovada em 14/12/2026): dinheiro com correspondência exata
 Cupom lançado como DINHEIRO no PDV com o mesmo valor de uma passada da máquina sem cupom, no mesmo dia, vira a forma da máquina (transferência dinheiro → PIX/crédito/débito). Se houver mais de um cupom dinheiro com o valor, vai o mais próximo no horário. Caso medido: BIGGS 02, 09/12, o caixa fechou cinco comandas como dinheiro de madrugada e às 17:50 (R$ 253,05) que tinham passado na máquina. Medido em 01–12/12: 33 trocas, R$ 1.443,59, 15 delas no BIGGS 02. Script: scratchpad `mede4.mjs` + `regra4.py <de> <ate> [--grava]`.
 

@@ -169,6 +169,14 @@ def main() -> None:
                     aluguel_outros.setdefault(fil, []).append({"data": d.isoformat(), "valor": sum(bands.values()) / 100, "de": prod})
     except Exception:
         pass
+    # aluguel cobrado indevidamente e devolvido pela Sicredi ("REEMBOLSO POS SICREDI" no extrato): entrada que não é venda
+    estorno_de = {}
+    try:
+        for _, q in le("concilia_cartao_banco_*.xlsx", "Estornos de aluguel").iterrows():
+            if de <= q["Data"] <= ate:
+                estorno_de.setdefault(str(q["Loja"]), []).append({"data": q["Data"].isoformat(), "valor": r2(q["Valor"]), "desc": str(q["Descrição"])})
+    except Exception:
+        pass
     MODK = {"PIX": "pix", "Crédito": "credito", "Débito": "debito"}
     cupL = le("concilia_cupom.xlsx", "Linhas")
     cupR = le("concilia_cupom.xlsx", "Cupons resolvidos")
@@ -515,7 +523,7 @@ def main() -> None:
                 q, c = cx_maq[(filial, d)]; cx.setdefault("voucher", {"pdv": 0.0, "qtd": 0}); cx["voucher"].update(maq=r2(c / 100), maq_qtd=q)
             if cx:
                 caixa[d.isoformat()] = cx
-        lojas.append({"nome": filial, "marca": marca(filial), "ec": ec_de.get(filial), "aluguel": sorted(aluguel_de.get(filial, []), key=lambda a: a["data"]), "aluguel_outros": aluguel_outros.get(filial, []), "mod": mods, "caixa": caixa})
+        lojas.append({"nome": filial, "marca": marca(filial), "ec": ec_de.get(filial), "aluguel": sorted(aluguel_de.get(filial, []), key=lambda a: a["data"]), "aluguel_outros": aluguel_outros.get(filial, []), "estorno_aluguel": estorno_de.get(filial, []), "mod": mods, "caixa": caixa})
 
     dados = {"gerado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y %H:%M"), "de": de.isoformat(), "ate": ate.isoformat(),
              "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas}
