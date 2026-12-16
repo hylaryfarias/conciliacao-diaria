@@ -103,6 +103,33 @@ def confere_dias_fechados(lojas: list, mes: str) -> dict:
     return out
 
 
+def nao_pagos(lojas: list, de: date, ate: date) -> list:
+    """Vendas de cartão que a loja deu como pagas e a Sicredi não aprovou (saida/pendentes_sicredi.xlsx,
+    gerado por pendentes_sicredi.py). Marca o dia da forma com nao_pago (soma) e devolve a lista do período."""
+    arq = RAIZ / "saida" / "pendentes_sicredi.xlsx"
+    if not arq.exists():
+        return []
+    np_ = pd.read_excel(arq, sheet_name="Não pagos", dtype=str).fillna("")
+    out = []
+    por_nome = {l["nome"]: l for l in lojas}
+    for _, r in np_.iterrows():
+        d = str(r["Dia movimento"])[:10]
+        if not (de.isoformat() <= d <= ate.isoformat()):
+            continue
+        item = {"loja": r["Loja"], "data": d, "hora": r["Hora"], "forma": r["Forma"], "valor": r2(float(r["Valor"])), "situacao": r["Situação"],
+                "detalhe": r["Detalhe"], "cupom": r["Cupom"], "terminal": r["Terminal"], "aut": r["Autorização"]}
+        out.append(item)
+        l = por_nome.get(r["Loja"])
+        mod = l and l["mod"].get(r["Forma"])
+        dia = mod and next((x for x in mod["dias"] if x["data"] == d), None)
+        if dia is not None:
+            dia["nao_pago"] = r2(dia.get("nao_pago", 0) + item["valor"])
+            dia.setdefault("nao_pago_itens", []).append(item)
+    if out:
+        print(f"ATENÇÃO: {len(out)} venda(s) não paga(s) pela Sicredi no período: " + "; ".join(f"{x['loja']} {x['data']} R$ {x['valor']:.2f}" for x in out), file=sys.stderr)
+    return out
+
+
 def main() -> None:
     args = sys.argv[1:]
     de = pd.Timestamp(args[args.index("--de") + 1]).date()
@@ -559,7 +586,7 @@ def main() -> None:
 
     dados = {"gerado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y %H:%M"), "de": de.isoformat(), "ate": ate.isoformat(),
              "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas,
-             "dias_fechados": confere_dias_fechados(lojas, de.isoformat()[:7])}
+             "dias_fechados": confere_dias_fechados(lojas, de.isoformat()[:7]), "nao_pagos": nao_pagos(lojas, de, ate)}
     # Vercel: uma página leve (index.html) + um arquivo de dados por mês (dados/<AAAA-MM>.json) + os cupons e
     # lançamentos de cada loja à parte (dados/<AAAA-MM>/<loja>.json), carregados quando alguém abre um dia.
     # Cópia do Claude (claude.html): tudo embutido numa página só, como antes.
