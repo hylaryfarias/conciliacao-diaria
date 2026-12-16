@@ -75959,7 +75959,7 @@
    "maq": 821.63,
    "delta": -30.08,
    "motivo": "falta",
-   "justificativa": "Dia fechado com falta de R$ 30,08 no débito: falta de R$ 30,08: cupom 41870 (13:15, R$ 30,08, TEF - DEBITO) sem pagamento correspondente na máquina em nenhuma forma.",
+   "justificativa": "Dia fechado com falta de R$ 30,08 no débito: cupom 41870 (13:15, R$ 30,08, TEF - DEBITO) passou na máquina às 13:15:10 (terminal TFI5EE8F, aut. J6WWXW, cartão final 2448) e a TEF registrou como aprovada, mas na Sicredi a venda ficou com status Pendente, sem bandeira e sem pagamento. A Sicredi não confirmou a transação, então o valor não entra na conta.",
    "criado_em": "2026-12-14T16:02:38Z",
    "por": null
   },
@@ -78743,6 +78743,22 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado e o banco creditou o valor integral.",
     "criado_em": "2026-12-15T19:19:31Z",
+    "por": null
+   },
+   "MAPOLI_debito_2026-12-11": {
+    "loja": "MAPOLI",
+    "mod": "debito",
+    "data": "2026-12-11",
+    "aberto": 30.08,
+    "caixa": -30.08,
+    "pdv": 851.71,
+    "pdv_rel": 903.35,
+    "transf": -51.64,
+    "maq": 821.63,
+    "delta": -30.08,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 30,08 no débito: cupom 41870 (13:15, R$ 30,08, TEF - DEBITO) passou na máquina às 13:15:10 (terminal TFI5EE8F, aut. J6WWXW, cartão final 2448) e a TEF registrou como aprovada, mas na Sicredi a venda ficou com status Pendente, sem bandeira e sem pagamento. A Sicredi não confirmou a transação, então o valor não entra na conta.",
+    "criado_em": "2026-12-14T16:02:38Z",
     "por": null
    }
   },
