@@ -130,6 +130,19 @@ def nao_pagos(lojas: list, de: date, ate: date) -> list:
     return out
 
 
+def auditoria_receb() -> list:
+    """Inconsistências dos relatórios de pagamentos (saida/auditoria_recebimentos.xlsx, de audita_recebimentos.py)."""
+    arq = RAIZ / "saida" / "auditoria_recebimentos.xlsx"
+    if not arq.exists():
+        return []
+    a = pd.read_excel(arq, sheet_name="Inconsistências", dtype=str).fillna("")
+    out = [{"loja": r["Loja"], "tipo": r["Tipo"], "data": r["Data da venda"], "hora": r["Hora"], "produto": r["Produto"],
+            "valor": r2(float(r["Valor"] or 0)), "pago": r["Pago em"], "detalhe": r["Detalhe"]} for _, r in a.iterrows()]
+    if out:
+        print(f"ATENÇÃO: {len(out)} inconsistência(s) nos recebimentos: " + "; ".join(f"{x['tipo']} {x['loja']} {x['data']} R$ {x['valor']:.2f}" for x in out), file=sys.stderr)
+    return out
+
+
 def main() -> None:
     args = sys.argv[1:]
     de = pd.Timestamp(args[args.index("--de") + 1]).date()
@@ -586,7 +599,7 @@ def main() -> None:
 
     dados = {"gerado_em": datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y %H:%M"), "de": de.isoformat(), "ate": ate.isoformat(),
              "extrato_ate": extrato_ate.isoformat() if extrato_ate else None, "pdv_ate": pdv_ate.isoformat(), "taxas": taxas, "lojas": lojas,
-             "dias_fechados": confere_dias_fechados(lojas, de.isoformat()[:7]), "nao_pagos": nao_pagos(lojas, de, ate)}
+             "dias_fechados": confere_dias_fechados(lojas, de.isoformat()[:7]), "nao_pagos": nao_pagos(lojas, de, ate), "auditoria_receb": auditoria_receb()}
     # Vercel: uma página leve (index.html) + um arquivo de dados por mês (dados/<AAAA-MM>.json) + os cupons e
     # lançamentos de cada loja à parte (dados/<AAAA-MM>/<loja>.json), carregados quando alguém abre um dia.
     # Cópia do Claude (claude.html): tudo embutido numa página só, como antes.

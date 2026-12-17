@@ -353,3 +353,13 @@ Delivery direto (14/12, Hylary): muitos pedidos são baixados como "delivery dir
 - No painel: aviso vermelho no topo ("⚠ N vendas não pagas pela Sicredi · R$ X", com a lista no título) e, no conciliador de caixa, a venda entra no "Esperado na conta" da forma e do dia, com o status do banco "não pago R$ X · pendente Sicredi". Assim o "Caiu na conta" mostra a diferença em vez de dizer que caiu tudo.
 - PIX pela TEF não passa pelo portal Sicredi (vai direto para a conta e é conferido no extrato) e voucher é pago pela operadora; por isso o cruzamento TEF × Sicredi olha só débito e crédito.
 - Medição de 01/11 a 13/12: das vendas de cartão aprovadas na TEF, só as duas da MAPOLI (25/11 R$ 27,77 e 11/12 R$ 30,08, terminal TFI5EE8F, TEF offline) não foram aprovadas pela Sicredi. BIGGS 05 e BIGGS 13 em 12/11 vieram pendentes no export de 13/11 e aprovadas no de 19/11 (pagas em 18/11); novembro não se mexe.
+
+## Auditoria dos recebimentos e regra de mostrar tudo (17/12/2026)
+
+"Vc teria que ter me mostrado qualquer inconsistência" — toda inconsistência encontrada nos relatórios entra na resposta, sem esperar a pergunta.
+
+`scripts/audita_recebimentos.py` roda todo dia no `roda_tudo.sh` (desde o dia 1º do mês) e grava `saida/auditoria_recebimentos.xlsx`. Cruza cada linha do Relatório de Pagamentos de todas as lojas com os relatórios de vendas e aponta: pago sem venda aprovada; venda aprovada com pagamento vencido que não aparece em nenhum pagamento; venda cancelada sem desconto, desconto sem venda paga ou cancelamento com valor diferente; venda paga duas vezes; valor pago diferente do vendido; liquidação mais de 2 dias úteis depois da prevista (feriados nacionais fora); e lançamento fora do padrão (ex.: "CR-Pagamento de Auxílio Social do Governo Federal", BIGGS 06, 25/11, R$ 0,26). No painel: aviso vermelho no topo, com a lista no título.
+
+- Venda de crédito cancelada depois de paga: a Sicredi desconta o líquido e devolve a taxa de antecipação; com a devolução contada o par fecha em zero (dezembro, 38 vendas: R$ 0,02 de arredondamento).
+- Atraso de 1 a 3 dias corridos em venda feita perto da meia-noite, voucher ou fim de semana/feriado é normal e não entra.
+- Medição de 01/11 a 15/12: única inconsistência real é a venda MAPOLI 25/11 R$ 27,77, pendente na Sicredi e paga em 17/12 (novembro não se mexe).

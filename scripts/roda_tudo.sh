@@ -12,4 +12,5 @@ python3 scripts/concilia_cupom.py > /dev/null
 rm -f saida/concilia_cartao_banco_*.xlsx
 python3 scripts/concilia_cartao_banco.py "$EXT" entrada/portal/*detalhado*.xlsx --de "$DE" --ate "$ATE" --aluguel "entrada/aluguel/*.xlsx" --recebimentos "entrada/recebimentos/*.xlsx" > /dev/null
 python3 scripts/pendentes_sicredi.py "$PDV" "entrada/portal/*detalhado*.xlsx" "entrada/pix_tef_*.xlsx" --de "$DE" --ate "$ATE"
+python3 scripts/audita_recebimentos.py "entrada/recebimentos/*.xlsx" "entrada/portal/*detalhado*.xlsx" --de "${DE:0:8}01"
 python3 scripts/gera_painel.py "$PDV" --de "$DE" --ate "$ATE"
