@@ -44,6 +44,15 @@ def identifica(arq: str, lojas: dict):
         df = pd.DataFrame(rows[h + 1:], columns=rows[h]); df = df[df["Filial"].astype(str).str.strip() != ""]
         d = pd.to_datetime(df["Data"], dayfirst=True).dt.date
         return "pdv", f"entrada/pdv_cupons_{d.min():%Y-%m-%d}_a_{d.max():%Y-%m-%d}.xlsx", f"PDV cupons {d.min():%d/%m}–{d.max():%d/%m} · {len(df)} linhas · {df['Filial'].nunique()} lojas", (d.min(), d.max())
+    if "Data de pagamento" in cab and "Código de pagamento" in cab:   # Relatório de Pagamentos (recebimentos) da Sicredi
+        h = rows.index(next(r for r in rows if "Data de pagamento" in r))
+        df = pd.DataFrame(rows[h + 1:], columns=[str(c) for c in rows[h]]); df = df[df["Data de pagamento"].astype(str).str.match(r"\d{2}/\d{2}/\d{4}")]
+        ec = re.search(r"EC ?: ?(\d{8})", topo); ec = ec.group(1) if ec else str(df["Número do estabelecimento"].iloc[0])
+        filial = lojas.get(ec, f"EC {ec}")
+        per = re.search(r"(\d{2}/\d{2}/\d{4}) até (\d{2}/\d{2}/\d{4})", topo)
+        p = pd.to_datetime(df["Data de pagamento"], dayfirst=True).dt.date
+        a, b = (pd.to_datetime(per.group(1), dayfirst=True).date(), pd.to_datetime(per.group(2), dayfirst=True).date()) if per else (p.min(), p.max())
+        return "recebimentos", f"entrada/recebimentos/recebimentos_{ec}_{a:%Y-%m-%d}_a_{b:%Y-%m-%d}.xlsx", f"Recebimentos Sicredi · {filial} · período {a:%d/%m}–{b:%d/%m} · pagos {p.min():%d/%m}–{p.max():%d/%m} · {len(df)} linhas", (p.min(), p.max())
     if "Data da venda" in cab:
         h = rows.index(next(r for r in rows if "Data da venda" in r))
         df = pd.DataFrame(rows[h + 1:], columns=rows[h]); df = df[df["Data da venda"].astype(str).str.match(r"\d{2}/\d{2}/\d{4}")]
