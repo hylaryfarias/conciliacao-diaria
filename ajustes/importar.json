@@ -19096,6 +19096,23 @@
    "justificativa": "Baixa incorreta no PDV: cupom 52837 (delivery, caixa 003) lançado como CARTAO CREDITO às 00:33; na máquina Sicredi a venda passou como débito Visa às 22:30, R$ 41,00, terminal APTC5E17 (aut. 181029). Mesmo valor, única passada livre desse valor no dia.",
    "criado_em": "2026-12-15T19:32:18Z",
    "por": null
+  },
+  "BIGGS-01---MARINGA_2026-12-15_93531_debito_198773": {
+   "loja": "BIGGS 01 - MARINGA",
+   "de": "debito",
+   "para": "voucher",
+   "data": "2026-12-15",
+   "cupom": "93531",
+   "caixa": "001 - BG01 - PDV 001",
+   "hora": "20:34",
+   "forma": "TEF - DEBITO",
+   "valor": 56.3,
+   "justificativa": "Baixa incorreta no PDV: cupom 93531 lançado como TEF - DEBITO às 20:34, a venda passou na máquina como Voucher ELO Full às 20:31, R$ 56,30, terminal TFI5EE6A (aut. 198773). Mesmo valor, mesmo terminal, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-18T18:00:00Z",
+   "por": null,
+   "aut": "198773",
+   "data_maq": "2026-12-15",
+   "id": "BIGGS-01---MARINGA_2026-12-15_93531_debito_198773"
   }
  },
  "fechamentos": {
@@ -77977,6 +77994,22 @@
    "motivo": "bateu",
    "justificativa": "Conferido no fechamento de 15/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado.",
    "criado_em": "2026-12-17T20:28:42Z",
+   "por": null
+  },
+  "BIGGS-01---MARINGA_debito_2026-12-15": {
+   "loja": "BIGGS 01 - MARINGA",
+   "mod": "debito",
+   "data": "2026-12-15",
+   "aberto": 0,
+   "caixa": 0,
+   "pdv": 4726.15,
+   "pdv_rel": 4782.45,
+   "transf": -56.3,
+   "maq": 4726.15,
+   "delta": 0,
+   "motivo": "bateu",
+   "justificativa": "Conferido no fechamento de 15/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado.",
+   "criado_em": "2026-12-18T18:00:00Z",
    "por": null
   }
  },
