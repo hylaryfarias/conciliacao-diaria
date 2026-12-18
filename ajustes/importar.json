@@ -78011,6 +78011,22 @@
    "justificativa": "Conferido no fechamento de 15/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado.",
    "criado_em": "2026-12-18T18:00:00Z",
    "por": null
+  },
+  "BIGGS-01---MARINGA_pix_2026-12-15": {
+   "loja": "BIGGS 01 - MARINGA",
+   "mod": "pix",
+   "data": "2026-12-15",
+   "aberto": 24.25,
+   "caixa": -24.25,
+   "pdv": 1933.84,
+   "pdv_rel": 1933.84,
+   "transf": 0,
+   "maq": 1909.59,
+   "delta": -24.25,
+   "motivo": "falta",
+   "justificativa": "Dia fechado com falta de R$ 24,25 no PIX: falta de R$ 24,25: cupom 72549 (00:53, R$ 24,25, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma.",
+   "criado_em": "2026-12-18T18:10:00Z",
+   "por": null
   }
  },
  "vistos": {},
