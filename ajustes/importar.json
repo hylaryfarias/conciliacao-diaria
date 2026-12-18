@@ -19827,6 +19827,23 @@
    "aut": "bRg7lI",
    "data_maq": "2026-12-14",
    "id": "MAPOLI_2026-12-14_41951_debito_bRg7lI"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-15_2001208_dinheiro_SE0010000000020L3F8E6GNCWCQPT6WLMI": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "dinheiro",
+   "para": "pix",
+   "data": "2026-12-15",
+   "cupom": "2001208",
+   "caixa": "002 - BG02 - TEKNISA 002",
+   "hora": "22:20",
+   "forma": "DINHEIRO",
+   "valor": 91.8,
+   "justificativa": "Baixa incorreta no PDV: cupom 2001208 lançado como DINHEIRO às 22:20, a venda passou na máquina como PIX às 22:18, R$ 91,80, terminal APTC5E11 (aut. SE0010000000020L3F8E6GNCWCQPT6WLMI). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-18T19:05:00Z",
+   "por": null,
+   "aut": "SE0010000000020L3F8E6GNCWCQPT6WLMI",
+   "data_maq": "2026-12-15",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-15_2001208_dinheiro_SE0010000000020L3F8E6GNCWCQPT6WLMI"
   }
  },
  "fechamentos": {

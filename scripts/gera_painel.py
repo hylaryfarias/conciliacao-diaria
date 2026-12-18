@@ -257,12 +257,14 @@ def main() -> None:
     cupR = le("concilia_cupom.xlsx", "Cupons resolvidos")
     resolv_pdv, resolv_maq, expl = {}, {}, {}
     if len(cupL):
-        cupL = cupL[(cupL["Data"] >= de) & (cupL["Data"] <= ate)]
+        cupL = cupL[(cupL["Data"] >= de) & (cupL["Data"] <= ate + pd.Timedelta(days=1))]   # +1: passada da madrugada seguinte é do último dia
         for _, q in cupR.iterrows():
             expl[(q["Filial"], str(q["Cupom"]))] = f"comanda {q['Cupom']} fechou {q['Total']:.2f}: PDV {q['FormasPDV']} · máquina {q['FormasMaq']}"
         ferr = {}   # (filial, mod, data, cupom) -> dados da venda na máquina (forma errada 1:1)
         for _, q in cupL.iterrows():
             k = (q["Filial"], MODK[q["Forma"]], q["Data"])
+            if q["Lado"] != "PDV":   # passada da máquina: a chave é o dia de movimento (00:21 do dia 16 é do dia 15)
+                k = (q["Filial"], MODK[q["Forma"]], (pd.Timestamp(f"{q['Data']} {str(q['Hora'])[:8]}") - pd.Timedelta(hours=HORA_VIRADA)).date())
             if q["Tipo"] == "FORMA ERRADA":
                 if q["Lado"] == "PDV":
                     ferr[(q["Filial"], MODK[q["Forma"]], q["Data"], str(q["Ref"]).replace(".0", ""))] = q
