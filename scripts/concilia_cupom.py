@@ -93,8 +93,11 @@ def main() -> None:
         mm = M.loc[achado]
         if sorted(g["Forma"]) == sorted(mm["Forma"]) and len(g) == len(mm):
             continue
-        usados_m.update(achado)
         tipo = "FORMA ERRADA" if (len(g) == 1 and len(mm) == 1) else "COMANDA"
+        # forma errada 1:1 só no mesmo dia de movimento: passada de outro dia é de outra venda (BIGGS 05 11/12, 37,00)
+        if tipo == "FORMA ERRADA" and (mm["dt"].iloc[0] - pd.Timedelta(hours=HORA_VIRADA)).date() != (dtc - pd.Timedelta(hours=HORA_VIRADA)).date():
+            continue
+        usados_m.update(achado)
         resolvidos.append(dict(Tipo=tipo, Filial=fil, Cupom=cup, Data=g["Data"].min(), Hora=dtc.strftime("%H:%M"), Caixa=g["Caixa"].iloc[0], Total=alvo / 100,
                                FormasPDV=" + ".join(f"{r.Forma} {r.cent/100:.2f}" for r in g.itertuples()),
                                FormasMaq=" + ".join(f"{r.Forma} {r.cent/100:.2f} ({r.dt:%H:%M})" for r in mm.itertuples()),

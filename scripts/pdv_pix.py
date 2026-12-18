@@ -117,6 +117,16 @@ def explica_sem_par(sobra: pd.DataFrame, maq_tudo: pd.DataFrame, pdv_loja: pd.Da
     sobra["Status"] = sobra["Status"].astype(object); sobra["Cupom igual"] = sobra["Cupom igual"].astype(object)
     vou = maq_tudo[maq_tudo["Modalidade"].isin(VOUCHER_MOD) & maq_tudo["Status"].str.upper().isin({"APROVADA", "AUTORIZADA"})]
     usados: set = set()
+    # passada de voucher que já tem cupom de voucher do mesmo valor no PDV (até 30 min) é desse cupom: não serve de
+    # explicação para outra baixa (BIGGS 07 10/12 26,65; BIGGS 13 11/12 41,25)
+    pv = pdv_loja[pdv_loja["Desc. pagam."].astype(str).str.contains("VOUCHER|VALE|ALIMENT|REFEI|TICKET|ALELO|PLUXEE|SODEXO", case=False)]
+    for _, c in pv.sort_values("dt_pdv").iterrows():
+        if not len(vou):
+            break
+        dv = (vou["dt"] - c["dt_pdv"]).abs().dt.total_seconds() / 60
+        k = vou[(vou["cent"] == c["cent"]) & (dv <= 30) & (~vou.index.isin(usados))]
+        if len(k):
+            usados.add(dv[k.index].idxmin())
     casados = {str(c) for c in cupons_casados}
     for i, a in sobra.iterrows():
         if str(a["Status"]) != "SEM PAR NA MAQUININHA":

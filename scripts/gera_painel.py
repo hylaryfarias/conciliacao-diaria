@@ -291,6 +291,7 @@ def main() -> None:
             return pend
         for r in row.get("lanc", []):
             if r.get("c") in rp and not str(r.get("s", "")).startswith("CONCILIADO"):
+                r.pop("hm", None); r.pop("a", None); r.pop("t", None)
                 r["s"] = "CONCILIADO POR TOTAL DA COMANDA"; r["cm"] = expl.get((filial, rp[r["c"]][1]), "")
             if r.get("a") in rm and str(r.get("s", "")).startswith("MAQUININHA SEM PAR"):
                 r["s"] = "CONCILIADO POR TOTAL DA COMANDA"; r["c"] = rm[r["a"]][1]; r["cm"] = expl.get((filial, rm[r["a"]][1]), "")
@@ -303,7 +304,8 @@ def main() -> None:
         for p in pend:
             if p["data"] != d.isoformat():
                 novo.append(p); continue
-            if p.get("cupom") in rp and p["status"].startswith("SEM PAR"):
+            if p.get("cupom") in rp and p["status"].startswith(("SEM PAR", "PROVÁVEL FORMA ERRADA")):   # a comanda já pagou o cupom: a pista de forma errada sai
+                p = {k: v for k, v in p.items() if k not in ("aut", "para", "data_maq")}
                 p = {**p, "status": "CONCILIADO POR TOTAL DA COMANDA", "detalhe": expl.get((filial, rp[p["cupom"]][1]), ""), "comanda": True}
             elif p["status"].startswith("MAQUININHA SEM PAR") and any(f"aut. {a}" in str(p["ref"]) for a in rm):
                 continue
