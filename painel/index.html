@@ -684,7 +684,7 @@ function fechLojas(){ const TX = taxasRecorte();
   const ul = document.getElementById("lojas"), lista = fechLista();
   document.getElementById("lojas-n").textContent = D.lojas.length;
   const info = D.lojas.map(l => ({l, c: contaEstados([l]), t: fechTotais(lista.filter(f => f.loja === l.nome))}));
-  info.sort((a,b) => (b.c.olhar - a.c.olhar) || (b.c.limpo - a.c.limpo) || a.l.nome.localeCompare(b.l.nome));
+  info.sort((a,b) => a.l.nome.localeCompare(b.l.nome));   // ordem fixa (alfabética), igual às outras abas
   ul.innerHTML = info.map(({l, c, t}) => {
     const bk = bancoLoja(l), bDiv = Math.abs(bk.div) > TOL, bancoOk = !bDiv && bk.pend <= TOL && bk.conf <= TOL;
     const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
