@@ -70,6 +70,7 @@ def main() -> None:
         c = M[(M["Filial"] == fil) & (~M.index.isin(usados_m))].copy()
         dif = (dtc - c["dt"]).dt.total_seconds() / 60
         c = c[(dif >= -JANELA_DEPOIS_MIN) & (dif <= JANELA_ANTES_H * 60)]
+        c = c[(c["dt"] - pd.Timedelta(hours=HORA_VIRADA)).dt.date == (dtc - pd.Timedelta(hours=HORA_VIRADA)).date()]   # só passadas do mesmo dia de movimento
         if len(c) == 0:
             continue
         c["dist"] = (c["dt"] - dtc).abs().dt.total_seconds(); c = c.sort_values("dist").head(MAX_CAND)
@@ -94,8 +95,10 @@ def main() -> None:
         if sorted(g["Forma"]) == sorted(mm["Forma"]) and len(g) == len(mm):
             continue
         tipo = "FORMA ERRADA" if (len(g) == 1 and len(mm) == 1) else "COMANDA"
-        # forma errada 1:1 só no mesmo dia de movimento: passada de outro dia é de outra venda (BIGGS 05 11/12, 37,00)
-        if tipo == "FORMA ERRADA" and (mm["dt"].iloc[0] - pd.Timedelta(hours=HORA_VIRADA)).date() != (dtc - pd.Timedelta(hours=HORA_VIRADA)).date():
+        # forma errada e comanda só no mesmo dia de movimento: passada de outro dia é de outra venda (BIGGS 05 11/12, 37,00;
+        # BIGGS 02 cupom 2001513 do dia 16 tinha levado débito 91,80 + 6,00 e PIX 30,90 do dia 15)
+        dmc = (dtc - pd.Timedelta(hours=HORA_VIRADA)).date()
+        if any((t - pd.Timedelta(hours=HORA_VIRADA)).date() != dmc for t in mm["dt"]):
             continue
         usados_m.update(achado)
         resolvidos.append(dict(Tipo=tipo, Filial=fil, Cupom=cup, Data=g["Data"].min(), Hora=dtc.strftime("%H:%M"), Caixa=g["Caixa"].iloc[0], Total=alvo / 100,

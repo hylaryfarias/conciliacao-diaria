@@ -374,3 +374,12 @@ antes, no mesmo dia de movimento. O que não passa nesses critérios fica para a
 em outra forma é refeito (`--reabre`) e entra em `atualizar.fechamentos`.
 VR (Refeição/Benefícios) passa na maquininha Sicredi pela TEF, mas não aparece no relatório de vendas da Sicredi: a VR
 paga direto na conta (PIX "VR BENEFICIOS"). Voucher VR se confere no relatório da TEF.
+
+## Ordem de busca: o mais perto do real primeiro (18/12/2026)
+
+"Vc só busca em outras referências depois de não achar nada que seja o mais próximo possível do real." Ordem:
+1. mesma forma, mesmo minuto, valor exato (inclusive dois cupons da mesma forma pagos numa passada só, no mesmo minuto);
+2. só então outra forma no mesmo dia de movimento (forma errada, comanda);
+3. só então outros dias ou outros relatórios (banco, TEF).
+Comanda e forma errada nunca usam passada de outro dia de movimento (BIGGS 02: cupom 2001513 do dia 16 tinha levado
+débito 91,80 + 6,00 e PIX 30,90 do dia 15; o débito 91,80 das 21:36 é dos cupons de débito 43,40 + 48,40 das 21:37).
