@@ -363,3 +363,14 @@ Delivery direto (14/12, Hylary): muitos pedidos são baixados como "delivery dir
 - Venda de crédito cancelada depois de paga: a Sicredi desconta o líquido e devolve a taxa de antecipação; com a devolução contada o par fecha em zero (dezembro, 38 vendas: R$ 0,02 de arredondamento).
 - Atraso de 1 a 3 dias corridos em venda feita perto da meia-noite, voucher ou fim de semana/feriado é normal e não entra.
 - Medição de 01/11 a 15/12: única inconsistência real é a venda MAPOLI 25/11 R$ 27,77, pendente na Sicredi e paga em 17/12 (novembro não se mexe).
+
+## Forma errada automática (18/12/2026)
+
+"PROVÁVEL FORMA ERRADA" com correspondência forte é transferida sem perguntar (`scripts/auto_forma.py --grava`):
+valor exato, mesma loja; a passada de destino está livre (sem par no PDV; no voucher, não casou com cupom de voucher);
+uma passada para o cupom e um cupom para a passada; horário até 40 min, ou delivery (cupom de madrugada) com a passada
+antes, no mesmo dia de movimento. O que não passa nesses critérios fica para a revisão. Depois,
+`scripts/fecha_auto.py <dia>... --grava` fecha como batido o que zerou. Dia já fechado com falta que tinha a passada
+em outra forma é refeito (`--reabre`) e entra em `atualizar.fechamentos`.
+VR (Refeição/Benefícios) passa na maquininha Sicredi pela TEF, mas não aparece no relatório de vendas da Sicredi: a VR
+paga direto na conta (PIX "VR BENEFICIOS"). Voucher VR se confere no relatório da TEF.
