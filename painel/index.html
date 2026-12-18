@@ -1397,8 +1397,8 @@ function chipNaoPagos(){   // vendas que a loja deu como pagas e a Sicredi não 
   return `<span><span class="chip" data-s="erro" title="${esc(tit)}">⚠ ${L.length} venda${L.length === 1 ? "" : "s"} não paga${L.length === 1 ? "" : "s"} pela Sicredi · ${brl(tot)}</span></span>`;
 }
 function chipAuditoria(){   // inconsistências dos relatórios de pagamentos (audita_recebimentos.py)
-  const L = (D && D.auditoria_receb) || []; if(!L.length) return "";
-  const tit = L.map(x => `${x.tipo} · ${x.loja} · venda ${x.data} ${x.hora} · ${brl(x.valor)}${x.pago ? " · pago " + x.pago : ""}\n  ${x.detalhe}`).join("\n");
+  const L = ((D && D.auditoria_receb) || []).filter(x => x.data >= DE && x.data <= ATE); if(!L.length) return "";   // pertence ao dia da venda: só no período filtrado
+  const tit = L.map(x => `${x.tipo} · ${x.loja} · venda ${dBR(x.data)} ${x.hora} · ${brl(x.valor)}${x.pago ? " · pago " + x.pago : ""}\n  ${x.detalhe}`).join("\n");
   return `<span><span class="chip" data-s="erro" title="${esc(tit)}">⚠ ${L.length} inconsistência${L.length === 1 ? "" : "s"} nos recebimentos</span></span>`;
 }
 function chipDias(){
