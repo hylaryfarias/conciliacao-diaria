@@ -1,7 +1,6 @@
 """Fecha como batido (loja, forma, dia) sem fechamento que zerou depois das transferências. Uso: fecha_auto.py <dia> [<dia>...] [--grava]"""
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime, timezone
-import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 D = json.load(open(R + "painel/dados/2026-12.json"))
 J = json.load(open(R + "ajustes/importar.json"))

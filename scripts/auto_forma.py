@@ -2,14 +2,13 @@
 Uso: python3 auto_forma.py [--grava]
 Critérios: valor exato; passada livre (não casada com outro cupom); uma passada só para o cupom e um cupom só
 para a passada; horário: até 40 min, ou delivery (cupom de madrugada) com passada antes, no mesmo dia de movimento."""
-import json, re, sys, glob
+import json, os, re, sys, glob
 from datetime import datetime, timedelta, timezone
 import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from portal_sicredi import ler_portal
 from pdv_pix import ler_pdv, VOUCHER_MOD
 
-import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
 D = json.load(open(R + "painel/dados/2026-12.json"))
 J = json.load(open(R + "ajustes/importar.json"))
