@@ -86639,6 +86639,22 @@
     "justificativa": "Conferido no fechamento de 01/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. Inclui +R$ 24,75 de transferência de forma registrada no painel.",
     "criado_em": "2026-12-21T22:40:00Z",
     "por": null
+   },
+   "BIGGS-08-e-09---PARANAGUA-STREET_pix_2026-12-08": {
+    "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+    "mod": "pix",
+    "data": "2026-12-08",
+    "aberto": 736.92,
+    "caixa": 40.2,
+    "pdv": 945.17,
+    "pdv_rel": 945.17,
+    "transf": 0,
+    "maq": 985.37,
+    "delta": 40.2,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 40,20 no PIX: mesa paga no PIX das 22:39 de R$ 278,70, que cobre os cupons 1000554 (22:52, R$ 119,10), 1000546, 1000553 e 1000551 (22:53, R$ 39,90 cada), total R$ 238,80, sobra de R$ 39,90 (equivale a mais um item de R$ 39,90 sem cupom no PDV); cupons 1000552 (22:48, R$ 65,67) e 1000576 (23:58, R$ 43,89) pagos no PIX das 22:46 de R$ 109,86, sobra de R$ 0,30.",
+    "criado_em": "2026-12-21T22:55:00Z",
+    "por": null
    }
   },
   "vistos": {}
