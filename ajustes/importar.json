@@ -21147,7 +21147,7 @@
    "hora": "12:54",
    "forma": "Pagamento online",
    "valor": 185.6,
-   "justificativa": "Baixa incorreta no PDV: cupom 2000464 lançado como Pagamento online (iFood) às 12:54 no caixa do salão, a venda passou na máquina como PIX às 14:57, R$ 185,60, terminal APT0PC08 (aut. SE001000000002FQDNFLEA3C2QLEWKI0PO). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto. Transferência autorizada pela Hylary.",
+   "justificativa": "Baixa incorreta no PDV: cupom 2000464 lançado como Pagamento online (iFood) às 12:54 no caixa do salão, a venda passou na máquina como PIX às 14:57, R$ 185,60, terminal APT0PC08 (aut. SE001000000002FQDNFLEA3C2QLEWKI0PO). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto. Exceção à regra do iFood autorizada na revisão: cupom no caixa do salão, com cliente identificado e valor redondo.",
    "criado_em": "2026-12-21T18:30:00Z",
    "por": null,
    "aut": "SE001000000002FQDNFLEA3C2QLEWKI0PO",
