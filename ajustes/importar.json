@@ -85908,7 +85908,7 @@
     "maq": 2709.4,
     "delta": -37.22,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 37,22 no PIX: falta de R$ 183,20: cupom 3000581 (01:02, R$ 149,40, PIX MAQUININHA), cupom 3000507 (23:11, R$ 14,90, PIX MAQUININHA), cupom 3000569 (00:25, R$ 18,90, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 146,07: PIX às 01:43 (R$ 146,07) na máquina sem cupom no PDV. Diferença de −R$ 0,09 em casamentos dentro da tolerância de R$ 1,00.",
+    "justificativa": "Dia fechado com falta de R$ 37,22 no PIX: falta de R$ 33,80: cupom 3000507 (23:11, R$ 14,90, PIX MAQUININHA), cupom 3000569 (00:25, R$ 18,90, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; cupom 3000581 (01:02, R$ 149,40, PIX MAQUININHA) pago no PIX das 01:43 de R$ 146,07, mesma venda, falta de R$ 3,33. Diferença de −R$ 0,09 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-14T16:02:38Z",
     "por": null
    },
