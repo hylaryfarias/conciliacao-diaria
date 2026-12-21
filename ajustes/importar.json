@@ -21221,6 +21221,23 @@
    "aut": "SE001000000002153ENKKW1JQPYWQCWP62",
    "data_maq": "2026-12-15",
    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-15_2001122_dinheiro_SE001000000002153ENKKW1JQPYWQCWP62"
+  },
+  "BIGGS-04---WINSTON_2026-12-11_3000582_pix_683111": {
+   "loja": "BIGGS 04 - WINSTON",
+   "de": "pix",
+   "para": "credito",
+   "data": "2026-12-11",
+   "cupom": "3000582",
+   "caixa": "003 - BG04 - TEKNISA 003",
+   "hora": "01:00",
+   "forma": "PIX MAQUININHA",
+   "valor": 518.49,
+   "justificativa": "Baixa incorreta no PDV: cupom 3000582 (encomenda de cliente identificado) lançado como PIX MAQUININHA em 11/12 às 01:00, sem PIX na máquina; a venda foi paga no crédito ELO Full em 15/12 às 15:13, R$ 518,49, terminal CLF12B3D (aut. 683111). Mesmo valor até os centavos, único no mês.",
+   "criado_em": "2026-12-21T20:30:00Z",
+   "por": null,
+   "aut": "683111",
+   "data_maq": "2026-12-15",
+   "id": "BIGGS-04---WINSTON_2026-12-11_3000582_pix_683111"
   }
  },
  "fechamentos": {
@@ -85877,6 +85894,38 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 239,19 no PIX: falta de R$ 239,19: cupom 3000765 (00:49, R$ 69,50, PIX MAQUININHA), cupom 3000692 (22:29, R$ 96,30, PIX MAQUININHA), cupom 3000737 (23:32, R$ 73,39, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma. Comanda dividida na mesma forma: PIX das 21:42 e das 22:18 (R$ 96,30 cada, mesmo pagador) pagam o cupom 3000704 (22:41, R$ 192,60).",
     "criado_em": "2026-12-14T16:02:38Z",
+    "por": null
+   },
+   "BIGGS-04---WINSTON_pix_2026-12-11": {
+    "loja": "BIGGS 04 - WINSTON",
+    "mod": "pix",
+    "data": "2026-12-11",
+    "aberto": 329.27,
+    "caixa": -37.22,
+    "pdv": 2746.62,
+    "pdv_rel": 3251.36,
+    "transf": -504.74,
+    "maq": 2709.4,
+    "delta": -37.22,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 37,22 no PIX: falta de R$ 183,20: cupom 3000581 (01:02, R$ 149,40, PIX MAQUININHA), cupom 3000507 (23:11, R$ 14,90, PIX MAQUININHA), cupom 3000569 (00:25, R$ 18,90, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 146,07: PIX às 01:43 (R$ 146,07) na máquina sem cupom no PDV. Diferença de −R$ 0,09 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-14T16:02:38Z",
+    "por": null
+   },
+   "BIGGS-04---WINSTON_credito_2026-12-15": {
+    "loja": "BIGGS 04 - WINSTON",
+    "mod": "credito",
+    "data": "2026-12-15",
+    "aberto": 37.81,
+    "caixa": -37.79,
+    "pdv": 3947.84,
+    "pdv_rel": 3505.75,
+    "transf": 442.09,
+    "maq": 3910.05,
+    "delta": -37.79,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 37,79 no crédito: falta de R$ 37,80: cupom 1000917 (16:24, R$ 37,80, CARTAO CREDITO) sem pagamento correspondente na máquina; sobra de R$ 0,01: crédito ELO Full às 21:24 (R$ 0,01) na máquina sem cupom no PDV.",
+    "criado_em": "2026-12-21T17:14:46Z",
     "por": null
    }
   },
