@@ -85830,6 +85830,22 @@
     "justificativa": "Conferido no fechamento de 17/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. O cupom 44587 (23:40, R$ 23,25) foi pago no PIX das 00:20, 40 minutos depois.",
     "criado_em": "2026-12-21T17:14:46Z",
     "por": null
+   },
+   "BIGGS-03---GOIAS_pix_2026-12-13": {
+    "loja": "BIGGS 03 - GOIAS",
+    "mod": "pix",
+    "data": "2026-12-13",
+    "aberto": 56.4,
+    "caixa": -32.4,
+    "pdv": 927.17,
+    "pdv_rel": 927.17,
+    "transf": 0,
+    "maq": 894.77,
+    "delta": -32.4,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 32,40 no PIX contra a maquininha: o cupom 45027 (20:30, R$ 44,40, PIX MAQUININHA) foi pago por PIX direto na conta da loja, fora da maquininha, creditado na segunda 14/12 (R$ 44,40); sobra de R$ 12,00: PIX às 18:15 (R$ 12,00) na máquina sem cupom no PDV. No caixa, o dia fica com R$ 12,00 a mais.",
+    "criado_em": "2026-12-15T13:17:59Z",
+    "por": null
    }
   },
   "vistos": {}
