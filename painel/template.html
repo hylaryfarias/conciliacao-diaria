@@ -1315,22 +1315,29 @@ function caixaLinhas(l, data){
       if(!d) return {forma:m, nome, pdv:0, maq:null, dif:0, estado:"vazio"};
       const pdv = r2(d.pdv), maq = d.maq === undefined || d.sem_pdv ? null : r2(d.maq);
       const dif = maq === null ? null : r2(maq - pdv - viradaUtil(d));
-      let esp = null, caiu = null, bst = "", btone = "";
+      let esp = null, caiu = null, aCair = 0, bst = "", btone = "";
       if(m === "pix"){ esp = maq; caiu = d.banco === undefined ? null : r2(d.banco);
         if((d.nao_caiu || 0) > TOL){ bst = `não caiu ${brl(d.nao_caiu)}`; btone = "erro"; } else if((d.aguarda || 0) > TOL){ bst = "aguarda extrato"; btone = "aguarda"; } else if(caiu !== null){ bst = `caiu ${String(d.credito || "").replace(/\d{4}-(\d{2})-(\d{2})/g, "$2/$1")}`; btone = "ok"; } }
       else { esp = d.liquido === undefined ? null : r2(d.liquido); caiu = (d.receb_st === "CONCILIADO" || d.receb_st === "DIVERGENTE") && d.liq_pago !== undefined ? r2(d.liq_pago) : null;   // só o que a Sicredi confirmou pago; "aguarda" = relatório de recebimentos ainda não cobre a data do pagamento
         const pe = String(d.pago_em || "").replace(/\d{4}-(\d{2})-(\d{2})/g, "$2/$1");
-        if(d.receb_st === "CONCILIADO"){ bst = `caiu ${pe}`; btone = "ok"; } else if(d.receb_st === "DIVERGENTE"){ bst = `diverge · ${pe}`; btone = "erro"; } else if(d.receb_st){ bst = String(d.receb_st).toLowerCase().replace("aguarda portal", "aguarda recebimentos"); btone = "aguarda"; } }
+        // parte já paga e parte com pagamento futuro (ex.: crédito de 19/12: R$ 6.660,90 em 21/12 e R$ 87,31 em 22/12): conta o que já caiu e separa o que ainda vai cair
+        const rc = (l.mod[m].receb || []).filter(r => r.por_dia && r.por_dia[data] !== undefined), ext = D.extrato_ate || "";
+        const fut = rc.filter(r => r.data > ext), pas = rc.filter(r => r.data <= ext);
+        if(caiu === null && fut.length && pas.every(r => r.recebido !== null && r.recebido !== undefined) && esp !== null && Math.abs(sum(rc, r => r.por_dia[data]) - esp) <= TOL){
+          caiu = sum(pas, r => r.por_dia[data]); aCair = r2(esp - caiu);
+          const dd = x => x.map(r => r.data.slice(8,10) + "/" + r.data.slice(5,7)).join(", ");
+          bst = `${pas.length ? `caiu ${dd(pas)} · ` : ""}${brl(aCair)} cai ${dd(fut)}`; btone = "aguarda";
+        } else if(d.receb_st === "CONCILIADO"){ bst = `caiu ${pe}`; btone = "ok"; } else if(d.receb_st === "DIVERGENTE"){ bst = `diverge · ${pe}`; btone = "erro"; } else if(d.receb_st){ bst = String(d.receb_st).toLowerCase().replace("aguarda portal", "aguarda recebimentos"); btone = "aguarda"; } }
       if((d.nao_pago || 0) > 0){ esp = r2((esp ?? 0) + d.nao_pago); bst = `não pago ${brl(d.nao_pago)} · pendente Sicredi${bst ? " · " + bst : ""}`; btone = "erro"; }   // a loja deu como paga, a Sicredi não aprovou: devia cair e não cai
       const taxa = esp === null || maq === null ? null : r2(maq - esp + (d.nao_pago || 0));   // MDR + antecipação já descontados do esperado; PIX é integral
-      return {forma:m, nome, pdv, maq, dif, estado: estadoDia(l, m, d), fech: d.fechado || null, qtd: d.pdv_qtd, esp, caiu, bst, btone, taxa};
+      return {forma:m, nome, pdv, maq, dif, estado: estadoDia(l, m, d), fech: d.fechado || null, qtd: d.pdv_qtd, esp, caiu, aCair, bst, btone, taxa};
     }
     const c = cx[m] || {}; const pdv = r2((c.pdv || 0) + (extra[m] || 0));
     if(m === "voucher"){ const maq = c.maq === undefined ? null : r2(c.maq); return {forma:m, nome, pdv, maq, dif: maq === null ? null : r2(maq - pdv), estado: maq === null ? "semmaq" : Math.abs(maq - pdv) <= TOL ? "bateu" : "difere", qtd:c.qtd || 0, voucher:true}; }
     return {forma:m, nome, pdv, maq: pdv, dif: 0, estado: pdv ? "pdv" : "vazio", qtd: c.qtd || 0, semAdq: true};
   }).filter(r => r.pdv || r.maq);
 }
-const cxTotais = linhas => ({pdv: sum(linhas, r => r.pdv), maq: sum(linhas, r => r.maq ?? r.pdv), dif: sum(linhas, r => r.dif ?? 0), esp: sum(linhas, r => r.esp ?? 0), taxa: sum(linhas, r => r.taxa ?? 0), caiu: sum(linhas, r => r.caiu ?? 0), semBanco: linhas.some(r => r.esp !== null && r.esp !== undefined && (r.caiu === null || r.caiu === undefined)), aberto: linhas.some(r => r.estado === "olhar" && !(r.dif !== null && Math.abs(r.dif) <= TOL))});
+const cxTotais = linhas => ({pdv: sum(linhas, r => r.pdv), maq: sum(linhas, r => r.maq ?? r.pdv), dif: sum(linhas, r => r.dif ?? 0), esp: sum(linhas, r => r.esp ?? 0), taxa: sum(linhas, r => r.taxa ?? 0), caiu: sum(linhas, r => r.caiu ?? 0), aCair: sum(linhas, r => r.aCair ?? 0), semBanco: linhas.some(r => r.esp !== null && r.esp !== undefined && (r.caiu === null || r.caiu === undefined)), aberto: linhas.some(r => r.estado === "olhar" && !(r.dif !== null && Math.abs(r.dif) <= TOL))});
 const cxBanco = r => !r.bst ? (r.esp === null || r.esp === undefined ? "" : `<span class="chip" data-s="aguarda">aguarda</span>`) : `<span class="chip" data-s="${r.btone || "aguarda"}">${esc(r.bst)}</span>`;
 const cxSit = r => r.semAdq ? `<span class="chip" data-s="aguarda" title="não passa pela maquininha">só PDV</span>`
   : r.estado === "difere" ? `<span class="chip" data-s="aviso" title="voucher ainda não é conciliado cupom a cupom: comparação só do total do dia">total difere</span>`
@@ -1342,8 +1349,8 @@ function caixaKpis(){
   const data = cxDia(), l = D.lojas.find(x => x.nome === sel);
   const lojas = l ? [l] : D.lojas;
   const todas = lojas.map(x => cxTotais(caixaLinhas(x, data)));
-  const t = {pdv: sum(todas, x => x.pdv), maq: sum(todas, x => x.maq), dif: sum(todas, x => x.dif), esp: sum(todas, x => x.esp), caiu: sum(todas, x => x.caiu), semBanco: todas.some(x => x.semBanco)};
-  const nAb = todas.filter(x => x.aberto).length; const difB = r2(t.caiu - t.esp);
+  const t = {pdv: sum(todas, x => x.pdv), maq: sum(todas, x => x.maq), dif: sum(todas, x => x.dif), esp: sum(todas, x => x.esp), caiu: sum(todas, x => x.caiu), aCair: sum(todas, x => x.aCair), semBanco: todas.some(x => x.semBanco)};
+  const nAb = todas.filter(x => x.aberto).length; const difB = r2(t.caiu - t.esp + t.aCair);   // só o que já devia ter caído até o extrato
   const k = document.getElementById("kpis"); k.className = "kpis ger";
   k.innerHTML = `<div class="bloco">
     <div class="ger-top"><div><h4>Conciliador de caixa · ${l ? esc(l.nome) : `${D.lojas.length} lojas`} · ${dBR(data)}/${data.slice(0,4)}</h4>
@@ -1353,7 +1360,7 @@ function caixaKpis(){
       <div class="passo"><div class="lbl">Venda sistema (PDV)</div><div class="val">${brl(t.pdv)}</div><div class="sub">todas as formas, já com as transferências</div></div>
       <div class="passo" data-tone="${Math.abs(t.dif) <= TOL ? "ok" : "erro"}"><div class="lbl">Venda adquirente (Sicredi)</div><div class="val">${brl(t.maq)}</div><div class="sub">${Math.abs(t.dif) <= TOL ? "igual ao PDV" : `${sinal(t.dif)} contra o PDV`} · dinheiro, online e prazo pelo PDV</div></div>
       <div class="passo"><div class="lbl">Esperado na conta</div><div class="val">${brl(t.esp)}</div><div class="sub">PIX integral · cartão líquido de MDR e antecipação · voucher fora</div></div>
-      <div class="passo" data-tone="${t.semBanco ? "" : Math.abs(difB) <= TOL ? "ok" : "erro"}"><div class="lbl">Caiu na conta</div><div class="val">${brl(t.caiu)}</div><div class="sub">${t.semBanco ? "parte ainda sem extrato ou recebimentos" : Math.abs(difB) <= TOL ? "bate com o esperado" : `${sinal(difB)} contra o esperado`}</div></div>
+      <div class="passo" data-tone="${t.semBanco ? "" : Math.abs(difB) <= TOL ? "ok" : "erro"}"><div class="lbl">Caiu na conta</div><div class="val">${brl(t.caiu)}</div><div class="sub">${t.semBanco ? "parte ainda sem extrato ou recebimentos" : (Math.abs(difB) <= TOL ? (t.aCair > TOL ? "bate com o que já devia ter caído" : "bate com o esperado") : `${sinal(difB)} contra o esperado`) + (t.aCair > TOL ? ` · ${brl(t.aCair)} ainda vai cair` : "")}</div></div>
     </div></div>`;
   const sd = document.getElementById("cx-dia"); if(sd) sd.addEventListener("change", ev => { CXD = ev.target.value; try{localStorage.setItem("cx-dia",CXD)}catch(e){} render(); });
 }
@@ -1370,20 +1377,20 @@ function caixaDetalhe(){
   let html = "";
   if(l){
     const linhas = caixaLinhas(l, data), t = cxTotais(linhas);
-    const dbk = r2(t.caiu - t.esp), bkChip = t.semBanco || linhas.some(r => r.btone === "aguarda") ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco ${sinalS(dbk)} contra o esperado</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
+    const dbk = r2(t.caiu - t.esp + t.aCair), bkChip = t.semBanco || linhas.some(r => r.btone === "aguarda" && !r.aCair) ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco ${sinalS(dbk)} contra o esperado</span>` : t.aCair > TOL ? `<span class="chip" data-s="aguarda">banco creditou o que já venceu · ${brl(t.aCair)} ainda vai cair</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
     html += `<div class="det-head"><h3>${esc(l.nome)} · ${dBR(data)} ${bkChip}</h3><span class="meta">PDV × adquirente por forma de pagamento · clique na loja de novo para ver todas</span></div>
     <div class="tablewrap"><table class="fech-t"><thead><tr><th>Forma</th><th>Cupons</th><th>Venda (PDV)</th><th>Máquina (Sicredi)</th><th>Diferença</th><th title="MDR e antecipação descontados pela Sicredi">Taxas</th><th>Esperado na conta</th><th>Caiu na conta</th><th>Banco</th></tr></thead><tbody>
     ${linhas.map(r => `<tr><td>${esc(r.nome)}</td><td>${r.qtd ?? ""}</td>${tdV(r.pdv)}${tdV(r.semAdq ? null : r.maq)}${r.dif === null ? "<td>—</td>" : tdS(r.dif)}${tdV(r.taxa ?? null)}${tdV(r.esp ?? null)}${tdV(r.caiu ?? null)}<td>${r.semAdq || r.voucher ? "" : cxBanco(r)}</td></tr>`).join("")}
-    <tr class="total"><td><b>Total</b></td><td></td><td><b>${brl(t.pdv)}</b></td><td><b>${brl(t.maq)}</b></td>${tdS(t.dif)}<td><b>${brl(t.taxa)}</b></td><td><b>${brl(t.esp)}</b></td><td><b>${brl(t.caiu)}</b></td>${tdS(r2(t.caiu - t.esp))}</tr></tbody></table></div>`;
+    <tr class="total"><td><b>Total</b></td><td></td><td><b>${brl(t.pdv)}</b></td><td><b>${brl(t.maq)}</b></td>${tdS(t.dif)}<td><b>${brl(t.taxa)}</b></td><td><b>${brl(t.esp)}</b></td><td><b>${brl(t.caiu)}</b></td>${tdS(r2(t.caiu - t.esp + t.aCair))}</tr></tbody></table></div>`;
     const fechs = linhas.filter(r => r.fech);
     if(fechs.length) html += `<div class="det-head"><h3>Como o dia fechou</h3><span class="meta">registrado no painel</span></div><div class="tablewrap"><table class="fech-t"><thead><tr><th>Forma</th><th>Motivo</th><th>Diferença</th><th>Justificativa</th></tr></thead><tbody>${fechs.map(r => `<tr><td>${esc(r.nome)}</td><td>${esc(MOTIVOS[r.fech.motivo] || r.fech.motivo || "")}</td>${tdS(r.dif ?? 0)}<td style="white-space:normal;max-width:60ch">${esc(r.fech.justificativa || "")}</td></tr>`).join("")}</tbody></table></div>`;
   }
   const linhasL = D.lojas.map(x => ({x, t: cxTotais(caixaLinhas(x, data))})).sort((a,b) => a.x.nome.localeCompare(b.x.nome));
-  const tt = {pdv: sum(linhasL, y => y.t.pdv), maq: sum(linhasL, y => y.t.maq), dif: sum(linhasL, y => y.t.dif), taxa: sum(linhasL, y => y.t.taxa), esp: sum(linhasL, y => y.t.esp), caiu: sum(linhasL, y => y.t.caiu)};
+  const tt = {pdv: sum(linhasL, y => y.t.pdv), maq: sum(linhasL, y => y.t.maq), dif: sum(linhasL, y => y.t.dif), taxa: sum(linhasL, y => y.t.taxa), esp: sum(linhasL, y => y.t.esp), caiu: sum(linhasL, y => y.t.caiu), aCair: sum(linhasL, y => y.t.aCair)};
   html += `<div class="det-head"><h3>Todas as lojas · ${dBR(data)}</h3><span class="meta">PDV × adquirente, todas as formas · clique para abrir a loja</span></div>
   <div class="tablewrap"><table class="fech-t"><thead><tr><th>Loja</th><th>Venda (PDV)</th><th>Máquina (Sicredi)</th><th>Diferença</th><th title="MDR e antecipação descontados pela Sicredi">Taxas</th><th>Esperado na conta</th><th>Caiu na conta</th><th>Banco</th></tr></thead><tbody>
-  ${linhasL.map(({x, t}) => { const db = r2(t.caiu - t.esp); return `<tr><td><button type="button" class="link" data-nome="${esc(x.nome)}">${esc(x.nome)}</button></td>${tdV(t.pdv)}${tdV(t.maq)}${tdS(t.dif)}${tdV(t.taxa)}${tdV(t.esp)}${tdV(t.caiu)}${t.semBanco ? `<td><span class="chip" data-s="aguarda">aguarda</span></td>` : tdS(db)}</tr>`; }).join("")}
-  <tr class="total"><td><b>Total</b></td><td><b>${brl(tt.pdv)}</b></td><td><b>${brl(tt.maq)}</b></td>${tdS(tt.dif)}<td><b>${brl(tt.taxa)}</b></td><td><b>${brl(tt.esp)}</b></td><td><b>${brl(tt.caiu)}</b></td>${tdS(r2(tt.caiu - tt.esp))}</tr></tbody></table></div>`;
+  ${linhasL.map(({x, t}) => { const db = r2(t.caiu - t.esp + t.aCair); return `<tr><td><button type="button" class="link" data-nome="${esc(x.nome)}">${esc(x.nome)}</button></td>${tdV(t.pdv)}${tdV(t.maq)}${tdS(t.dif)}${tdV(t.taxa)}${tdV(t.esp)}${tdV(t.caiu)}${t.semBanco ? `<td><span class="chip" data-s="aguarda">aguarda</span></td>` : tdS(db)}</tr>`; }).join("")}
+  <tr class="total"><td><b>Total</b></td><td><b>${brl(tt.pdv)}</b></td><td><b>${brl(tt.maq)}</b></td>${tdS(tt.dif)}<td><b>${brl(tt.taxa)}</b></td><td><b>${brl(tt.esp)}</b></td><td><b>${brl(tt.caiu)}</b></td>${tdS(r2(tt.caiu - tt.esp + tt.aCair))}</tr></tbody></table></div>`;
   el.innerHTML = html;
   el.querySelectorAll("button.link").forEach(b => b.addEventListener("click", () => { sel = b.dataset.nome; try{localStorage.setItem("loja",sel)}catch(e){} render(); }));
 }
