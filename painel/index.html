@@ -1326,7 +1326,7 @@ function caixaLinhas(l, data){
         if(caiu === null && fut.length && pas.every(r => r.recebido !== null && r.recebido !== undefined) && esp !== null && Math.abs(sum(rc, r => r.por_dia[data]) - esp) <= TOL){
           caiu = sum(pas, r => r.por_dia[data]); aCair = r2(esp - caiu);
           const dd = x => x.map(r => r.data.slice(8,10) + "/" + r.data.slice(5,7)).join(", ");
-          bst = `${pas.length ? `caiu ${dd(pas)} · ` : ""}${brl(aCair)} cai ${dd(fut)}`; btone = "aguarda";
+          bst = pas.length ? `caiu ${dd(pas)}` : "aguarda"; btone = "aguarda";
         } else if(d.receb_st === "CONCILIADO"){ bst = `caiu ${pe}`; btone = "ok"; } else if(d.receb_st === "DIVERGENTE"){ bst = `diverge · ${pe}`; btone = "erro"; } else if(d.receb_st){ bst = String(d.receb_st).toLowerCase().replace("aguarda portal", "aguarda recebimentos"); btone = "aguarda"; } }
       if((d.nao_pago || 0) > 0){ esp = r2((esp ?? 0) + d.nao_pago); bst = `não pago ${brl(d.nao_pago)} · pendente Sicredi${bst ? " · " + bst : ""}`; btone = "erro"; }   // a loja deu como paga, a Sicredi não aprovou: devia cair e não cai
       const taxa = esp === null || maq === null ? null : r2(maq - esp + (d.nao_pago || 0));   // MDR + antecipação já descontados do esperado; PIX é integral
@@ -1360,7 +1360,7 @@ function caixaKpis(){
       <div class="passo"><div class="lbl">Venda sistema (PDV)</div><div class="val">${brl(t.pdv)}</div><div class="sub">todas as formas, já com as transferências</div></div>
       <div class="passo" data-tone="${Math.abs(t.dif) <= TOL ? "ok" : "erro"}"><div class="lbl">Venda adquirente (Sicredi)</div><div class="val">${brl(t.maq)}</div><div class="sub">${Math.abs(t.dif) <= TOL ? "igual ao PDV" : `${sinal(t.dif)} contra o PDV`} · dinheiro, online e prazo pelo PDV</div></div>
       <div class="passo"><div class="lbl">Esperado na conta</div><div class="val">${brl(t.esp)}</div><div class="sub">PIX integral · cartão líquido de MDR e antecipação · voucher fora</div></div>
-      <div class="passo" data-tone="${t.semBanco ? "" : Math.abs(difB) <= TOL ? "ok" : "erro"}"><div class="lbl">Caiu na conta</div><div class="val">${brl(t.caiu)}</div><div class="sub">${t.semBanco ? "parte ainda sem extrato ou recebimentos" : (Math.abs(difB) <= TOL ? (t.aCair > TOL ? "bate com o que já devia ter caído" : "bate com o esperado") : `${sinal(difB)} contra o esperado`) + (t.aCair > TOL ? ` · ${brl(t.aCair)} ainda vai cair` : "")}</div></div>
+      <div class="passo" data-tone="${t.semBanco ? "" : Math.abs(difB) <= TOL ? "ok" : "erro"}"><div class="lbl">Caiu na conta</div><div class="val">${brl(t.caiu)}</div><div class="sub">${t.semBanco ? "parte ainda sem extrato ou recebimentos" : (Math.abs(difB) <= TOL ? (t.aCair > TOL ? "bate com o esperado até hoje" : "bate com o esperado") : `${sinal(difB)} contra o esperado`)}</div></div>
     </div></div>`;
   const sd = document.getElementById("cx-dia"); if(sd) sd.addEventListener("change", ev => { CXD = ev.target.value; try{localStorage.setItem("cx-dia",CXD)}catch(e){} render(); });
 }
@@ -1377,7 +1377,7 @@ function caixaDetalhe(){
   let html = "";
   if(l){
     const linhas = caixaLinhas(l, data), t = cxTotais(linhas);
-    const dbk = r2(t.caiu - t.esp + t.aCair), bkChip = t.semBanco || linhas.some(r => r.btone === "aguarda" && !r.aCair) ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco ${sinalS(dbk)} contra o esperado</span>` : t.aCair > TOL ? `<span class="chip" data-s="aguarda">banco creditou o que já venceu · ${brl(t.aCair)} ainda vai cair</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
+    const dbk = r2(t.caiu - t.esp + t.aCair), bkChip = t.semBanco || linhas.some(r => r.btone === "aguarda" && !r.aCair) ? `<span class="chip" data-s="aguarda">banco ainda não confirmou tudo</span>` : Math.abs(dbk) > TOL ? `<span class="chip" data-s="erro">banco ${sinalS(dbk)} contra o esperado</span>` : t.aCair > TOL ? `<span class="chip" data-s="aguarda">banco creditou o esperado até hoje</span>` : t.esp ? `<span class="chip" data-s="ok">banco creditou o esperado</span>` : "";
     html += `<div class="det-head"><h3>${esc(l.nome)} · ${dBR(data)} ${bkChip}</h3><span class="meta">PDV × adquirente por forma de pagamento · clique na loja de novo para ver todas</span></div>
     <div class="tablewrap"><table class="fech-t"><thead><tr><th>Forma</th><th>Cupons</th><th>Venda (PDV)</th><th>Máquina (Sicredi)</th><th>Diferença</th><th title="MDR e antecipação descontados pela Sicredi">Taxas</th><th>Esperado na conta</th><th>Caiu na conta</th><th>Banco</th></tr></thead><tbody>
     ${linhas.map(r => `<tr><td>${esc(r.nome)}</td><td>${r.qtd ?? ""}</td>${tdV(r.pdv)}${tdV(r.semAdq ? null : r.maq)}${r.dif === null ? "<td>—</td>" : tdS(r.dif)}${tdV(r.taxa ?? null)}${tdV(r.esp ?? null)}${tdV(r.caiu ?? null)}<td>${r.semAdq || r.voucher ? "" : cxBanco(r)}</td></tr>`).join("")}
@@ -1408,13 +1408,23 @@ function chipAuditoria(){   // inconsistências dos relatórios de pagamentos (a
   const tit = L.map(x => `${x.tipo} · ${x.loja} · venda ${dBR(x.data)} ${x.hora} · ${brl(x.valor)}${x.pago ? " · pago " + x.pago : ""}\n  ${x.detalhe}`).join("\n");
   return `<span><span class="chip" data-s="erro" title="${esc(tit)}">⚠ ${L.length} inconsistência${L.length === 1 ? "" : "s"} nos recebimentos</span></span>`;
 }
+function recebCompletoAte(){   // último dia em que PIX, débito e crédito de todas as lojas já caíram inteiros (o dia seguinte ainda tem pagamento por vir)
+  if(!D || !D.lojas) return null; const inc = new Set(), dias = new Set();
+  for(const l of D.lojas) for(const m of Object.keys(TABS)) for(const d of (l.mod[m] || {dias:[]}).dias){
+    if(d.data < D.de || d.data > D.ate) continue; dias.add(d.data);
+    if(m === "pix"){ if((d.maq || 0) > 0 && ((d.aguarda || 0) > TOL || (d.sem_banco || 0) > TOL || d.banco === undefined)) inc.add(d.data); }
+    else if((d.liquido || 0) > 0 && d.receb_st !== "CONCILIADO" && d.receb_st !== "DIVERGENTE") inc.add(d.data);
+  }
+  let ate = null; for(const d of [...dias].sort()){ if(inc.has(d)) break; ate = d; } return ate;
+}
+function chipReceb(){ const a = recebCompletoAte(); return a ? `<span><span class="chip" data-s="ok">Recebimentos completos até <b>${dBR(a)}</b></span></span>` : ""; }
 function chipDias(){
   const df = (D && D.dias_fechados) || {}; const dias = Object.keys(df).filter(d => d >= DE && d <= ATE).sort(); if(!dias.length) return "";
   const mud = dias.filter(d => df[d].mudou && df[d].mudou.length);
   const tit = dias.map(d => `${dBR(d)}: travado em ${dBR(df[d].fechado_em)}${df[d].nota ? " · " + df[d].nota : ""}${df[d].mudou ? " · MUDOU: " + df[d].mudou.join("; ") : ""}`).join("\n");
   return `<span><span class="chip" data-s="${mud.length ? "erro" : "aviso"}" title="${esc(tit)}">🔒 ${dias.length === 1 ? "dia conferido" : dias.length + " dias conferidos"}: ${dias.map(d => d.slice(8, 10)).join(", ")}${mud.length ? ` · ⚠ ${mud.map(d => d.slice(8, 10)).join(", ")} mudou desde a trava` : ""}</span></span>`;
 }
-function stamp(){ if(!D0) return; const tr = mesTravado(); document.getElementById("stamp").innerHTML = `${tr ? `<span><span class="chip" data-s="aviso" title="${esc(tr.nota||"")}">🔒 mês fechado em ${dBR(tr.fechado_em)} · valores travados</span></span>` : ""}${chipNaoPagos()}${chipAuditoria()}${chipDias()}<span>Período <b>${dBR(DE)} a ${dBR(ATE)}/${ATE.slice(0,4)}</b>${(ATE < D0.ate || DE > D0.de) ? ` <small>(relatório: ${dBR(D0.de)} a ${dBR(D0.ate)})</small>` : ""}</span><span>PDV lido até <b>${D.pdv_ate?dBR(D.pdv_ate):"—"}</b></span><span>Extrato lido até <b>${D.extrato_ate?dBR(D.extrato_ate):"—"}</b></span><span>Atualizado em ${D.gerado_em}</span>${ultimoRegistro() ? `<span>Último registro gravado em ${ultimoRegistro()}</span>` : ""}`; }
+function stamp(){ if(!D0) return; const tr = mesTravado(); document.getElementById("stamp").innerHTML = `${tr ? `<span><span class="chip" data-s="aviso" title="${esc(tr.nota||"")}">🔒 mês fechado em ${dBR(tr.fechado_em)} · valores travados</span></span>` : ""}${chipNaoPagos()}${chipAuditoria()}${chipDias()}<span>Período <b>${dBR(DE)} a ${dBR(ATE)}/${ATE.slice(0,4)}</b>${(ATE < D0.ate || DE > D0.de) ? ` <small>(relatório: ${dBR(D0.de)} a ${dBR(D0.ate)})</small>` : ""}</span><span>PDV lido até <b>${D.pdv_ate?dBR(D.pdv_ate):"—"}</b></span><span>Extrato lido até <b>${D.extrato_ate?dBR(D.extrato_ate):"—"}</b></span>${chipReceb()}<span>Atualizado em ${D.gerado_em}</span>${ultimoRegistro() ? `<span>Último registro gravado em ${ultimoRegistro()}</span>` : ""}`; }
 function ultimoRegistro(){ let m = ""; for(const col of [AJ, FE, VI]) for(const d of Object.values(col || {})) if(d && d.criado_em > m) m = d.criado_em; return m ? quando(m) : ""; }
 async function carregaMes(mes, silencioso){
   const r = await fetch(`dados/${mes}.json`, {cache: "no-store"});
