@@ -21136,6 +21136,23 @@
    "aut": "SE00100000000233JEZC12A9OR6S6XIN2C",
    "data_maq": "2026-12-16",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-16_1048838_debito_SE00100000000233JEZC12A9OR6S6XIN2C"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-12_2000464_online_SE001000000002FQDNFLEA3C2QLEWKI0PO": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "online",
+   "para": "pix",
+   "data": "2026-12-12",
+   "cupom": "2000464",
+   "caixa": "002 - BG02 - TEKNISA 002",
+   "hora": "12:54",
+   "forma": "Pagamento online",
+   "valor": 185.6,
+   "justificativa": "Baixa incorreta no PDV: cupom 2000464 lançado como Pagamento online (iFood) às 12:54 no caixa do salão, a venda passou na máquina como PIX às 14:57, R$ 185,60, terminal APT0PC08 (aut. SE001000000002FQDNFLEA3C2QLEWKI0PO). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto. Transferência autorizada pela Hylary.",
+   "criado_em": "2026-12-21T18:30:00Z",
+   "por": null,
+   "aut": "SE001000000002FQDNFLEA3C2QLEWKI0PO",
+   "data_maq": "2026-12-12",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-12_2000464_online_SE001000000002FQDNFLEA3C2QLEWKI0PO"
   }
  },
  "fechamentos": {
@@ -85599,6 +85616,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 20,03 no PIX: cupom 2001021 (21:38, R$ 141,50, PIX MAQUININHA) pago no PIX das 21:37 de R$ 161,50, mesma venda, sobra de R$ 20,00. Comanda dividida na mesma forma: PIX das 20:57 de R$ 39,05 e R$ 39,08 pagam o cupom 2001015 (20:58, R$ 78,10). Diferença de +R$ 0,03 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-21T17:14:46Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_pix_2026-12-12": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "pix",
+    "data": "2026-12-12",
+    "aberto": 0,
+    "caixa": 0,
+    "pdv": 2518.37,
+    "pdv_rel": 2332.77,
+    "transf": 185.6,
+    "maq": 2518.37,
+    "delta": 0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 12/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral.",
+    "criado_em": "2026-12-14T16:02:38Z",
     "por": null
    }
   },
