@@ -85552,6 +85552,22 @@
     "justificativa": "Dia fechado com sobra de R$ 60,00 no débito: sobra de R$ 60,00: débito Visa às 19:31 (R$ 60,00) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-18T18:23:36Z",
     "por": null
+   },
+   "BIGGS-01---MARINGA_pix_2026-12-12": {
+    "loja": "BIGGS 01 - MARINGA",
+    "mod": "pix",
+    "data": "2026-12-12",
+    "aberto": 195.2,
+    "caixa": -1.9,
+    "pdv": 3215.72,
+    "pdv_rel": 3215.72,
+    "transf": 0,
+    "maq": 3213.82,
+    "delta": -1.9,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 1,90 no PIX: falta de R$ 98,60: cupom 72107 (02:18, R$ 98,60, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 96,60: PIX às 01:35 (R$ 96,60) na máquina sem cupom no PDV. Diferença de +R$ 0,10 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-14T16:02:38Z",
+    "por": null
    }
   },
   "vistos": {}
