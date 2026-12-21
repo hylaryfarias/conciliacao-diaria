@@ -86232,6 +86232,22 @@
     "justificativa": "Dia fechado com sobra de R$ 17,80 no débito: cupom 2007499 (00:57, R$ 67,80, CARTAO DEBITO) pago no débito MDS das 00:56 de R$ 64,78, mesma venda, falta de R$ 3,02; cupom 2007378 (21:48, R$ 37,90, CARTAO DEBITO) pago no débito MDS das 21:47 de R$ 33,50, mesma venda, falta de R$ 4,40. Falta de R$ 106,65: cupom 5004557 (23:09, R$ 41,00, CARTAO DEBITO), cupom 5004562 (23:14, R$ 41,40, CARTAO DEBITO), cupom 5004606 (00:56, R$ 24,25, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 131,87: débito ELO Full às 00:14 (R$ 22,57), débito MDS às 20:22 (R$ 40,00), débito MDS às 22:00 (R$ 69,30) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-21T20:30:00Z",
     "por": null
+   },
+   "BIGGS-05---PORTUGAL_credito_2026-12-08": {
+    "loja": "BIGGS 05 - PORTUGAL",
+    "mod": "credito",
+    "data": "2026-12-08",
+    "aberto": 215.4,
+    "caixa": 53.89,
+    "pdv": 4905.22,
+    "pdv_rel": 4878.57,
+    "transf": 26.65,
+    "maq": 4959.11,
+    "delta": 53.89,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 53,89 no crédito: sobra de R$ 53,80: crédito Visa às 21:03 (R$ 53,80) na máquina sem cupom no PDV. Comanda agrupada na mesma forma: crédito ELO Full às 19:56 (R$ 76,90) e às 19:57 (R$ 3,90), total R$ 80,80, pagam os cupons 2004367 (19:58, R$ 6,90) e 2004487 (01:16, R$ 73,90). Diferença de +R$ 0,09 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-21T20:45:00Z",
+    "por": null
    }
   },
   "vistos": {}
