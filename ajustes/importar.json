@@ -85980,8 +85980,8 @@
     "maq": 4174.37,
     "delta": 0.0,
     "motivo": "bateu",
-    "justificativa": "Conferido no fechamento de 17/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. Comanda agrupada na mesma forma: PIX das 23:01 (R$ 51,50) e das 23:02 (R$ 224,88) pagam os cupons 1001391 (R$ 270,38) e 1001392 (R$ 6,00), 23:02. Diferença de R$ 0,00 em casamentos dentro da tolerância de R$ 1,00 (+R$ 0,60 e −R$ 0,60).",
-    "criado_em": "2026-12-21T17:14:46Z",
+    "justificativa": "Conferido no fechamento de 17/12: PDV e maquininha batem no total do PIX. Dia fechado e o banco creditou o valor integral. Cupom 1001391 (R$ 270,38) pago em dois PIX, às 23:01 (R$ 51,50) e 23:02 (R$ 224,88), total R$ 276,38, sobra de R$ 6,00; cupom 1001392 (23:02, R$ 6,00) sem pagamento correspondente na máquina, falta de R$ 6,00. Diferença de R$ 0,00 em casamentos dentro da tolerância de R$ 1,00 (+R$ 0,60 e −R$ 0,60).",
+    "criado_em": "2026-12-21T23:05:00Z",
     "por": null
    },
    "BIGGS-04---WINSTON_pix_2026-12-12": {
@@ -86444,8 +86444,8 @@
     "maq": 4587.92,
     "delta": 0.39,
     "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 0,39 no PIX: cupons 2037097 (16:26, R$ 35,80) e 2037096 (16:26, R$ 6,60), cliente Luana, pagos no PIX das 15:32 de R$ 42,80 com pagadora de mesmo nome, mesma venda, sobra de R$ 0,40; cupom 2037167 (23:00, R$ 28,90, PIX MAQUININHA) pago no PIX das 02:04 de R$ 28,90, mesmo dia de movimento. Diferença de −R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
-    "criado_em": "2026-12-21T21:50:00Z",
+    "justificativa": "Dia fechado com sobra de R$ 0,39 no PIX: cupom 2037097 (16:26, R$ 35,80, cliente Luana) pago no PIX das 15:32 de R$ 42,80, pagadora de mesmo nome, mesma venda, sobra de R$ 7,00; cupom 2037096 (16:26, R$ 6,60, mesma cliente) sem pagamento correspondente na máquina, falta de R$ 6,60; cupom 2037167 (23:00, R$ 28,90, PIX MAQUININHA) pago no PIX das 02:04 de R$ 28,90, mesmo dia de movimento. Diferença de −R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-21T23:05:00Z",
     "por": null
    },
    "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-09": {
@@ -86540,8 +86540,8 @@
     "maq": 1839.01,
     "delta": -65.35,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 65,35 no PIX: falta de R$ 65,37: cupom 1001041 (22:38, R$ 65,37, PIX MAQUININHA) sem pagamento correspondente na máquina. Mesa paga em partes: cupom 1001088 (23:34, R$ 267,24 no PIX) pago nos PIX das 22:26 (R$ 65,87), 23:07 (R$ 60,38) e 23:08 (R$ 140,99), total R$ 267,24; cupons 1001062 (23:16, R$ 73,48) e 1001063 (23:16, R$ 72,58) pagos no PIX das 22:10 de R$ 146,07. Diferença de +R$ 0,02 em casamentos dentro da tolerância de R$ 1,00.",
-    "criado_em": "2026-12-21T22:40:00Z",
+    "justificativa": "Dia fechado com falta de R$ 65,35 no PIX: falta de R$ 211,43: cupom 1001041 (22:38, R$ 65,37, PIX MAQUININHA), cupom 1001062 (23:16, R$ 73,48, PIX MAQUININHA), cupom 1001063 (23:16, R$ 72,58, PIX MAQUININHA) sem pagamento correspondente na máquina; sobra de R$ 146,07: PIX às 22:10 (R$ 146,07) na máquina sem cupom no PDV. Cupom 1001088 (23:34, R$ 267,24) pago em três PIX, às 22:26 (R$ 65,87), 23:07 (R$ 60,38) e 23:08 (R$ 140,99), total R$ 267,24. Diferença de +R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-21T23:05:00Z",
     "por": null
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_pix_2026-12-17": {
@@ -86556,8 +86556,8 @@
     "maq": 969.36,
     "delta": -3.0,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 3,00 no PIX: cupons 1001149 (00:18, R$ 75,02) e 1001150 (00:18, R$ 54,89), total R$ 129,91, pagos no PIX das 23:59 de R$ 126,91, mesma mesa, falta de R$ 3,00.",
-    "criado_em": "2026-12-21T22:40:00Z",
+    "justificativa": "Dia fechado com falta de R$ 3,00 no PIX: falta de R$ 129,91: cupom 1001149 (00:18, R$ 75,02, PIX MAQUININHA), cupom 1001150 (00:18, R$ 54,89, PIX MAQUININHA) sem pagamento correspondente na máquina; sobra de R$ 126,91: PIX às 23:59 (R$ 126,91) na máquina sem cupom no PDV.",
+    "criado_em": "2026-12-21T23:05:00Z",
     "por": null
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_credito_2026-12-16": {
@@ -86652,8 +86652,8 @@
     "maq": 985.37,
     "delta": 40.2,
     "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 40,20 no PIX: mesa paga no PIX das 22:39 de R$ 278,70, que cobre os cupons 1000554 (22:52, R$ 119,10), 1000546, 1000553 e 1000551 (22:53, R$ 39,90 cada), total R$ 238,80, sobra de R$ 39,90 (equivale a mais um item de R$ 39,90 sem cupom no PDV); cupons 1000552 (22:48, R$ 65,67) e 1000576 (23:58, R$ 43,89) pagos no PIX das 22:46 de R$ 109,86, sobra de R$ 0,30.",
-    "criado_em": "2026-12-21T22:55:00Z",
+    "justificativa": "Dia fechado com sobra de R$ 40,20 no PIX: falta de R$ 348,36: cupom 1000576 (23:58, R$ 43,89, PIX MAQUININHA), cupom 1000552 (22:48, R$ 65,67, PIX MAQUININHA), cupom 1000554 (22:52, R$ 119,10, PIX MAQUININHA), cupom 1000546 (22:53, R$ 39,90, PIX MAQUININHA), cupom 1000553 (22:53, R$ 39,90, PIX MAQUININHA), cupom 1000551 (22:53, R$ 39,90, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 388,56: PIX às 22:39 (R$ 278,70), PIX às 22:46 (R$ 109,86) na máquina sem cupom no PDV.",
+    "criado_em": "2026-12-21T23:05:00Z",
     "por": null
    }
   },
