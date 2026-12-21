@@ -21204,6 +21204,23 @@
    "aut": "SE001000000002G4W9TLX3WTPYWEXHRNU4",
    "data_maq": "2026-12-08",
    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-08_53468_debito_SE001000000002G4W9TLX3WTPYWEXHRNU4"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-15_2001122_dinheiro_SE001000000002153ENKKW1JQPYWQCWP62": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "dinheiro",
+   "para": "pix",
+   "data": "2026-12-15",
+   "cupom": "2001122",
+   "caixa": "002 - BG02 - TEKNISA 002",
+   "hora": "19:01",
+   "forma": "DINHEIRO",
+   "valor": 24.9,
+   "justificativa": "Baixa incorreta no PDV: cupom 2001122 lançado como DINHEIRO às 19:01, a venda foi paga por PIX na máquina no mesmo minuto, R$ 30,90, terminal APTC5E11 (aut. SE001000000002153ENKKW1JQPYWQCWP62). Único cupom solto no horário; os R$ 6,00 a mais são o valor de uma trufa, provavelmente não lançada no cupom.",
+   "criado_em": "2026-12-21T20:00:00Z",
+   "por": null,
+   "aut": "SE001000000002153ENKKW1JQPYWQCWP62",
+   "data_maq": "2026-12-15",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-15_2001122_dinheiro_SE001000000002153ENKKW1JQPYWQCWP62"
   }
  },
  "fechamentos": {
@@ -85764,6 +85781,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 0,01 no débito: sobra de R$ 0,01: débito MDS às 21:29 (R$ 0,01) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-11T16:02:44Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_pix_2026-12-15": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "pix",
+    "data": "2026-12-15",
+    "aberto": 6.0,
+    "caixa": 6.0,
+    "pdv": 2355.15,
+    "pdv_rel": 2243.45,
+    "transf": 111.7,
+    "maq": 2361.15,
+    "delta": 6.0,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 6,00 no PIX: cupom 2001122 (19:01, R$ 24,90) pago no PIX das 19:01 de R$ 30,90, mesma venda, sobra de R$ 6,00 (valor de uma trufa, provavelmente não lançada no cupom).",
+    "criado_em": "2026-12-21T17:14:46Z",
     "por": null
    }
   },
