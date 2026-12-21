@@ -383,3 +383,12 @@ paga direto na conta (PIX "VR BENEFICIOS"). Voucher VR se confere no relatório 
 3. só então outros dias ou outros relatórios (banco, TEF).
 Comanda e forma errada nunca usam passada de outro dia de movimento (BIGGS 02: cupom 2001513 do dia 16 tinha levado
 débito 91,80 + 6,00 e PIX 30,90 do dia 15; o débito 91,80 das 21:36 é dos cupons de débito 43,40 + 48,40 das 21:37).
+
+## Fechamento automático do que for possível (21/12/2026)
+
+"Fecha tudo que vc conseguir, até o dia completo. E eu volto revisando." `scripts/fecha_dia.py <de> <ate> --grava` fecha
+cada loja/forma/dia aberto com a justificativa só do que compõe a diferença: cupons sem pagamento (falta), vendas da
+máquina sem cupom (sobra), serviço não baixado, virada de dia, comanda agrupada na mesma forma (2 ou 3 cupons em até
+10 min = uma passada de 90 min antes a 30 min depois) e diferença dentro da tolerância. Não fecha quando a conta não
+bate dentro de R$ 1,00 ou quando há comanda paga em formas diferentes sem correspondência forte: esses ficam para a revisão.
+Comanda paga em duas formas com tudo perto do cupom vira transferência da parte paga na outra forma.
