@@ -84106,7 +84106,6 @@
    "ISAIAS-01---MARINGA_2026-10-15_44076_pix_007339",
    "BIGGS-01---MARINGA_2026-10-01_76004_pix",
    "BIGGS-01---MARINGA_2026-10-01_76004_pix_",
-   "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8",
    "BIGGS-02---SANTOS-DUMONT_2026-12-03_88572_dinheiro_696413",
    "BIGGS-02---SANTOS-DUMONT_2026-12-03_88575_dinheiro_717840",
    "BIGGS-02---SANTOS-DUMONT_2026-12-03_88573_dinheiro_514263",
@@ -84130,7 +84129,25 @@
   "vistos": []
  },
  "atualizar": {
-  "ajustes": {},
+  "ajustes": {
+   "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "de": "dinheiro",
+    "para": "pix",
+    "data": "2026-12-03",
+    "cupom": "88571",
+    "caixa": "002 - BG02 - PDV 002",
+    "hora": "18:46",
+    "forma": "DINHEIRO",
+    "valor": 42.4,
+    "justificativa": "Baixa incorreta no PDV: cupom 88571 (pedido por WhatsApp) lançado como DINHEIRO às 18:46, a venda foi paga antes por PIX na máquina às 12:25, R$ 42,40, terminal APTC5E16 (aut. SE001000000002C6I9ODG813P6QQWGOOZ8). Mesmo valor, e o extrato mostra o PIX vindo do mesmo cliente do cupom.",
+    "criado_em": "2026-12-21T19:00:00Z",
+    "por": null,
+    "aut": "SE001000000002C6I9ODG813P6QQWGOOZ8",
+    "data_maq": "2026-12-03",
+    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8"
+   }
+  },
   "fechamentos": {
    "ISAIAS-01---MARINGA_credito_2026-10-01": {
     "loja": "ISAIAS 01 - MARINGA",
