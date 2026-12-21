@@ -86573,7 +86573,7 @@
     "caixa": 1.04,
     "aberto": 0,
     "motivo": "sobra",
-    "justificativa": "Conferido no fechamento de 16/12: PDV e maquininha batem no crédito. Dia fechado. Mesas pagas em partes: cupom 1001058 (23:14, R$ 121,86) pago em duas passadas às 22:10 (R$ 60,90 e R$ 60,96); cupom 1001086 (23:32, R$ 148,80) pago às 22:00 (R$ 69,73) e 22:01 (R$ 79,08); cupons 1001085 (R$ 67,40) e 1001084 (R$ 64,13) pagos às 22:06 (R$ 131,54); cupom 1001044 (22:48, R$ 60,37) pago às 22:45 (R$ 60,38); cupom 1001087 (23:33) pago em duas passadas iguais de R$ 93,22, uma no crédito e outra no débito (no PDV, R$ 92,22 no crédito e R$ 94,23 no débito). Inclui −R$ 24,49 de transferência de forma registrada no painel. Diferença de +R$ 1,04 dentro da tolerância por forma, compensada no débito.",
+    "justificativa": "Dia fechado com sobra de R$ 1,04 no crédito: cupom 1001087 (23:33, R$ 92,22 no crédito) pago no crédito Visa das 21:31 de R$ 93,22, mesma mesa, sobra de R$ 1,00 (compensada no débito, onde o mesmo cupom tem falta de R$ 1,01). Mesas pagas em partes: cupom 1001058 (23:14, R$ 121,86) pago em duas passadas às 22:10 (R$ 60,90 e R$ 60,96); cupom 1001086 (23:32, R$ 148,80) pago às 22:00 (R$ 69,73) e 22:01 (R$ 79,08); cupons 1001085 (R$ 67,40) e 1001084 (R$ 64,13) pagos às 22:06 (R$ 131,54); cupom 1001044 (22:48, R$ 60,37) pago às 22:45 (R$ 60,38). Inclui −R$ 24,49 de transferência de forma registrada no painel. Diferença de +R$ 0,04 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-21T22:40:00Z"
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_debito_2026-12-16": {
