@@ -85846,6 +85846,38 @@
     "justificativa": "Dia fechado com falta de R$ 32,40 no PIX contra a maquininha: o cupom 45027 (20:30, R$ 44,40, PIX MAQUININHA) foi pago por PIX direto na conta da loja, fora da maquininha, creditado na segunda 14/12 (R$ 44,40); sobra de R$ 12,00: PIX às 18:15 (R$ 12,00) na máquina sem cupom no PDV. No caixa, o dia fica com R$ 12,00 a mais.",
     "criado_em": "2026-12-15T13:17:59Z",
     "por": null
+   },
+   "BIGGS-04---WINSTON_pix_2026-12-17": {
+    "loja": "BIGGS 04 - WINSTON",
+    "mod": "pix",
+    "data": "2026-12-17",
+    "aberto": 552.76,
+    "caixa": 0.0,
+    "pdv": 4174.37,
+    "pdv_rel": 4174.37,
+    "transf": 0.0,
+    "maq": 4174.37,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 17/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. Comanda agrupada na mesma forma: PIX das 23:01 (R$ 51,50) e das 23:02 (R$ 224,88) pagam os cupons 1001391 (R$ 270,38) e 1001392 (R$ 6,00), 23:02. Diferença de R$ 0,00 em casamentos dentro da tolerância de R$ 1,00 (+R$ 0,60 e −R$ 0,60).",
+    "criado_em": "2026-12-21T17:14:46Z",
+    "por": null
+   },
+   "BIGGS-04---WINSTON_pix_2026-12-12": {
+    "loja": "BIGGS 04 - WINSTON",
+    "mod": "pix",
+    "data": "2026-12-12",
+    "aberto": 431.79,
+    "caixa": -239.19,
+    "pdv": 2512.42,
+    "pdv_rel": 2407.02,
+    "transf": 105.4,
+    "maq": 2273.23,
+    "delta": -239.19,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 239,19 no PIX: falta de R$ 239,19: cupom 3000765 (00:49, R$ 69,50, PIX MAQUININHA), cupom 3000692 (22:29, R$ 96,30, PIX MAQUININHA), cupom 3000737 (23:32, R$ 73,39, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma. Comanda dividida na mesma forma: PIX das 21:42 e das 22:18 (R$ 96,30 cada, mesmo pagador) pagam o cupom 3000704 (22:41, R$ 192,60).",
+    "criado_em": "2026-12-14T16:02:38Z",
+    "por": null
    }
   },
   "vistos": {}
