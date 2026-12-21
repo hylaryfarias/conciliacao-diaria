@@ -29,7 +29,7 @@
   --display:"Instrument Sans",system-ui,sans-serif;
   --radius:10px;
 }
-/* Fundo claro fixo, pedido da Hylary: o painel não segue o tema escuro do visualizador. */
+/* Fundo claro fixo, pedido do Financeiro: o painel não segue o tema escuro do visualizador. */
 :root{color-scheme:light}
 
 *{box-sizing:border-box}
@@ -563,7 +563,7 @@ function estadoDia(l, m, d){
   if(d.maq === undefined) return d.pdv > 0.004 ? "semmaq" : "vazio";
   if(d.sem_pdv) return "sempdv";
   const bruto = r2((d.maq ?? 0) - d.pdv - viradaUtil(d));
-  return aberto(d) <= TOL && Math.abs(bruto) <= TOL ? "bateu" : "olhar";   // bate = fechado; o "Fechar dia" vira só um registro opcional (Hylary, 17/11)
+  return aberto(d) <= TOL && Math.abs(bruto) <= TOL ? "bateu" : "olhar";   // bate = fechado; o "Fechar dia" vira só um registro opcional (Financeiro, 17/11)
 }
 const diasPeriodo = () => { const s = new Set(); for(const l of D.lojas) for(const m of Object.keys(TABS)) for(const d of l.mod[m].dias) if(d.data >= DE && d.data <= ATE) s.add(d.data); return [...s].sort(); };
 function mapaLoja(l){   // {mod: {data: estado}}

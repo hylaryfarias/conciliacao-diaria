@@ -116,7 +116,7 @@ async function semearSePreciso(cfg){
 // Registros gravados no repositório (ajustes/importar.json) entram no banco uma vez, por conteúdo do arquivo.
 // É o caminho para o Claude lançar transferências e fechamentos sem acesso direto ao banco: ele faz o push,
 // a Vercel publica, e na próxima leitura o painel importa. HSETNX: nunca sobrescreve o que já está gravado
-// (o que a Hylary fez no painel vence); "atualizar" substitui; "remover" apaga ids listados. Cada versão do arquivo é aplicada uma vez.
+// (o que o Financeiro fez no painel vence); "atualizar" substitui; "remover" apaga ids listados. Cada versão do arquivo é aplicada uma vez.
 async function importarRepositorio(cfg){
   let imp, texto;
   try{ imp = require("../ajustes/importar.json"); texto = JSON.stringify(imp); }catch(e){ return false; }

@@ -81,7 +81,7 @@ def vendas_cartao(df: pd.DataFrame) -> pd.DataFrame:
 
 def estornos_aluguel(caminho: str, filiais) -> pd.DataFrame:
     """Entradas 'REEMBOLSO POS SICREDI' no extrato: aluguel de máquina cobrado indevidamente e devolvido pela Sicredi
-    (Hylary, 15/12/2026: 'são somente as entradas; os valores foram cobrados indevidamente e creditados em conta').
+    (Financeiro, 15/12/2026: 'são somente as entradas; os valores foram cobrados indevidamente e creditados em conta').
     Não é venda nem lote: fica numa aba própria e o painel mostra como estorno nas taxas do mês."""
     ex = _extrato_bruto(caminho)
     ex["Valor"] = pd.to_numeric(ex["Valor"], errors="coerce").fillna(0)

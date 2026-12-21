@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auditoria venda a venda dos relatórios de pagamentos (recebimentos) da Sicredi × relatórios de vendas.
 
-Mostra toda inconsistência sem esperar alguém perguntar (Hylary, 17/12/2026: "vc teria que ter me mostrado qualquer
+Mostra toda inconsistência sem esperar alguém perguntar (Financeiro, 17/12/2026: "vc teria que ter me mostrado qualquer
 inconsistência"). Olha pagamentos com data ≥ --de e vendas de dia de movimento ≥ --de:
 
   PAGO SEM VENDA APROVADA      pagamento de venda que não está Aprovada/Autorizada em nenhum export de vendas

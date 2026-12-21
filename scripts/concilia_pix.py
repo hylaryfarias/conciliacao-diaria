@@ -25,7 +25,7 @@ valor, no mesmo dia ou no dia anterior, que também não tenha par no PDV. Se ac
 """
 JANELA_ANTES_MIN, JANELA_DEPOIS_H = 30, 36  # PDV pode fechar o cupom antes/depois do PIX na máquina
 GRUPO_MAX, GRUPO_CAND, GRUPO_ESPALHA_H = 4, 24, 3  # conta dividida: até 4 por grupo, todos em até 3 h
-TOLERANCIA_CENT = 100  # até R$ 1,00 de diferença, para mais ou para menos, fecha (Hylary)
+TOLERANCIA_CENT = 100  # até R$ 1,00 de diferença, para mais ou para menos, fecha (Financeiro)
 TAXA_SERVICO = 0.10  # restaurante: a máquina cobra o cupom + 10% de serviço, o PDV registra só o cupom
 CARTAO_PDV = ("CARTAO CREDITO", "CARTAO DEBITO", "TEF - CREDITO", "TEF - DEBITO")
 import sys

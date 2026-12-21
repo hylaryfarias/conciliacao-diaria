@@ -75,6 +75,32 @@ def pix_do_portal(df: pd.DataFrame) -> pd.DataFrame:
     return df[(band == "PIX") | (prod == "PIX") | mod.str.contains("QRCODE|PIX")].copy()
 
 
+def ler_vr_tef(caminho: str) -> pd.DataFrame:
+    """Vale VR (VR Benefícios / VR Refeição) aprovado no relatório da TEF. Passa na maquininha pela TEF, mas quem paga
+    é a VR, direto na conta: não aparece no portal Sicredi. Sai com Filial, Data (dia de movimento), dt e cent."""
+    import glob
+    arqs = [a for parte in str(caminho).split(",") for a in (sorted(glob.glob(parte.strip())) or [parte.strip()])]
+    partes = []
+    for a in arqs:
+        wb = CalamineWorkbook.from_path(a)
+        rows = wb.get_sheet_by_name(wb.sheet_names[0]).to_python()
+        h = next(i for i, r in enumerate(rows) if "Método Pagamento" in r or "Loja - Descrição" in r)
+        partes.append(pd.DataFrame(rows[h + 1 :], columns=rows[h]).assign(_arq=len(partes)))
+    df = pd.concat(partes, ignore_index=True)
+    df = df[df["Data"].astype(str).str.match(r"\d{2}/\d{2}/\d{4}")].copy()
+    chave = [c for c in ("Data", "Hora", "Valor", "Status", "Loja - Descrição", "Produto") if c in df.columns]
+    df["_seq"] = df.groupby(["_arq"] + chave).cumcount()          # igual dentro do mesmo arquivo fica; entre arquivos sai
+    df = df.drop_duplicates(subset=chave + ["_seq"]).drop(columns=["_arq", "_seq"])
+    df = df[(df["Método Pagamento"].astype(str).str.strip().str.lower() == "voucher")
+            & df["Produto"].astype(str).str.strip().str.upper().str.startswith("VR")
+            & (df["Status"].astype(str).str.strip() == "Aprovada")].copy()
+    df["dt"] = pd.to_datetime(df["Data"] + " " + df["Hora"].astype(str).str.strip(), dayfirst=True)
+    df["Data"] = dia_movimento(df["dt"])
+    df["cent"] = (pd.to_numeric(df["Valor"], errors="coerce").fillna(0) * 100).round().astype(int)
+    df["Filial"] = df["Loja - Descrição"].astype(str).str.strip().replace({"CASARIA": "MAPOLI"})
+    return df.reset_index(drop=True)
+
+
 def ler_tef(caminho: str) -> pd.DataFrame:
     """Relatório de PIX pela TEF (colunas Data, Hora, Valor, Status, Loja - Descrição).
     Sai com as mesmas colunas que pix_do_portal, para entrar junto no casamento."""
@@ -99,7 +125,7 @@ def ler_tef(caminho: str) -> pd.DataFrame:
     df["Data calendário"] = df["dt"].dt.date
     df["Data"] = dia_movimento(df["dt"])
     df["cent"] = (df["Valor Bruto"] * 100).round().astype(int)
-    # no cadastro da TEF a MAPOLI aparece como "CASARIA" (nome antigo da casa; Hylary, 15/12)
+    # no cadastro da TEF a MAPOLI aparece como "CASARIA" (nome antigo da casa; Financeiro, 15/12)
     df["Filial"] = df["Loja - Descrição"].astype(str).str.strip().replace({"CASARIA": "MAPOLI"})
     df["Status"] = df["Status"].astype(str).str.strip()
     df["Modalidade"] = "PIX TEF"

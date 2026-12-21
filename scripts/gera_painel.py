@@ -20,7 +20,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 from concilia_pix import HORA_VIRADA, carrega_lojas  # noqa: E402
-from portal_sicredi import ler_portais, ler_tef  # noqa: E402
+from portal_sicredi import ler_portais, ler_tef, ler_vr_tef  # noqa: E402
 
 # Lojas cujo PIX passa pela TEF (não aparece no Histórico do Sicredi). Sem o relatório da TEF, o PIX delas é
 # conciliado PDV × banco: o cupom confirmado pelo extrato conta como pago.
@@ -183,6 +183,15 @@ def main() -> None:
                 cx_maq[(fil, d_)] = (len(g), int(g["cent"].sum()))
     except Exception as e:   # sem portal não há voucher da máquina; a visão de caixa segue só com o PDV
         print("voucher da máquina indisponível:", e, file=sys.stderr)
+    # VR (Benefícios/Refeição) passa na maquininha pela TEF, mas é paga pela VR direto na conta e não aparece no portal
+    # Sicredi: entra no voucher da máquina pelo relatório da TEF (sem isso o vale VR aparecia como falta no caixa)
+    try:
+        vr = ler_vr_tef(str(RAIZ / "entrada" / "pix_tef_*.xlsx"))
+        for (fil, d_), g in vr.groupby(["Filial", "Data"]):
+            q_, c_ = cx_maq.get((fil, d_), (0, 0))
+            cx_maq[(fil, d_)] = (q_ + len(g), c_ + int(g["cent"].sum()))
+    except Exception as e:
+        print("VR da TEF indisponível:", e, file=sys.stderr)
 
     e1 = le("concilia_pix_2*.xlsx", "Resumo loja x dia"); e1p = le("concilia_pix_2*.xlsx", "PDV sem par"); e1m = le("concilia_pix_2*.xlsx", "Maquininha sem par")
     e2 = le("concilia_pix_banco_*.xlsx", "Resumo loja x dia", "Venda"); e2p = le("concilia_pix_banco_*.xlsx", "Pendências"); e2s = le("concilia_pix_banco_*.xlsx", "Banco sem venda")

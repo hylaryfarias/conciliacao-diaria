@@ -63,7 +63,7 @@ def _extrato_bruto(caminho: str) -> pd.DataFrame:
         ex["Data"] = pd.to_datetime(ex["Data"], errors="coerce").dt.date
     chave = [c for c in ("Data", "Descrição", "Valor", "Loja", "Saldo após") if c in ex.columns]
     ex = ex.drop_duplicates(subset=chave).reset_index(drop=True)
-    # correções de categoria feitas pela Hylary no painel de extratos depois do export (entrada/extrato_categoria.csv:
+    # correções de categoria feitas pelo Financeiro no painel de extratos depois do export (entrada/extrato_categoria.csv:
     # loja;data;descricao;valor;categoria). Ex.: PIX da maquininha classificado como "Vendas no B2B" por engano.
     corr = RAIZ / "entrada" / "extrato_categoria.csv"
     if corr.exists() and "Categoria" in ex.columns:
@@ -152,7 +152,7 @@ def classifica_sobra(sobra: pd.DataFrame, vendas: pd.DataFrame, devol: pd.DataFr
         dv = devol[(devol["Loja"] == x["Loja"]) & (devol["cent"] == x["cent"]) & (devol["doc"] == x["doc"]) & (devol["Data"] >= d)]
         # cupom PIX sem máquina só explica o PIX da conta do MESMO dia de movimento (ou da madrugada seguinte, que o banco
         # credita no dia calendário seguinte). Nunca dias atrás: em 15/12 um PIX de 11/12 foi tomado como prova de um cupom
-        # de 08/12 e o dia fechou errado (Hylary: "inadmissível").
+        # de 08/12 e o dia fechou errado (Financeiro: "inadmissível").
         hsp = pd.to_numeric(sp["Hora"].astype(str).str[:2], errors="coerce").fillna(12) if len(sp) else sp
         c = sp[(sp["Filial"] == x["Loja"]) & (sp["cent"] == x["cent"]) & ((sp["Data"] == d) | ((sp["Data"] == d - pd.Timedelta(days=1)) & (hsp < HORA_VIRADA))) & (~sp.index.isin(usados_sp))] if len(sp) else sp
         # venda de antes do período que cai dentro dele: até 4 dias para trás, igual às vendas do período (sábado 31/10 cai

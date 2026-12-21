@@ -54,10 +54,10 @@ como **"aguarda extrato"**, nunca como divergência.
   o valor já foi pago por outro crédito: cliente pagou duas vezes, devolver (ou DEVOLVIDO quando há
   DEVOLUCAO PIX do mesmo pagador no extrato); (c) OUTRA NATUREZA — sem venda de mesmo valor.
   Janela das vendas do PDV passa a ser por dia de movimento (madrugada do último dia entra).
-- **Sobras dos dois lados se compensam** (Hylary): baixa no PDV sem par e venda na máquina sem par
+- **Sobras dos dois lados se compensam** (Financeiro): baixa no PDV sem par e venda na máquina sem par
   são pagamento parcial de comanda. O painel abre o dia só pelo líquido |PDV sem par − máquina sem par|
   e mostra as duas listas em amarelo, para consulta.
-- **Até R$ 1,00 é conciliado** (Hylary): último passo do casamento aceita diferença de até R$ 1,00
+- **Até R$ 1,00 é conciliado** (Financeiro): último passo do casamento aceita diferença de até R$ 1,00
   entre PDV e máquina na janela; no painel, dia e loja só ficam vermelhos se o aberto passar de R$ 1,00.
 - **PIX só existe pela máquina** (QR code/TEF). PIX do PDV sem par na máquina → procurar cartão
   órfão de mesmo valor em D ou D−1 (o motor já faz e marca "PROVÁVEL FORMA ERRADA").
@@ -94,7 +94,7 @@ transferível no painel para Voucher.
 
 ## Transferência de forma com evidência é automática
 
-Regra da Hylary (20/10): toda baixa com forma errada que tenha evidência na máquina (mesmo valor,
+Regra do Financeiro (20/10): toda baixa com forma errada que tenha evidência na máquina (mesmo valor,
 mesma loja, poucos minutos de diferença: PIX baixado e cartão na máquina, crédito × débito, dinheiro
 baixado e PIX na máquina, vale baixado como cartão) é transferida direto, sem clique um a um. O registro
 continua igual: um documento em `ajustes` no painel (id `<loja>_<data>_<cupom>_<origem>_<aut>`), com a
@@ -342,7 +342,7 @@ Formato ajustado em 14/12 (tarde): sub-linhas começam com ">" na coluna 0 (cita
 
 Regra 4 estendida (14/12, "é troca de forma, mesma coisa"): além de dinheiro, vale o cupom em VOUCHER, "Pagamento online" só quando a forma Teknisa é DELIVERY DIRETO (iFood continua fora: o pedido é pago na plataforma) e "Venda a prazo". Mesmo critério: valor exato, cupom de 15 min antes a 3 h depois da passada (delivery direto: até 1 h antes, o pedido é lançado antes de ser pago na entrega), sem cupom em aberto na própria forma que explique. Medido 01–12/12: 34 trocas, R$ 1.657,45 (14 dinheiro, 11 delivery direto, 9 vale). Caso: BIGGS 04 09/12, primeiro dia no Teknisa, o caixa 003 fechou as comandas da noite em lote às 02:2x com a forma que calhou; BIGGS 13 09/12, 4 pedidos de delivery direto pagos na máquina.
 Sincronização com o painel publicado: `sync_prod.py <mes>` simula o banco (todas as versões commitadas do importar.json, HSETNX/HSET/HDEL) e monta `atualizar`/`remover` do mês com o que mudou. Rodar sempre que um fechamento já commitado for refeito. Scripts que tiram fechamento pra refazer também tiram do `atualizar` (senão o HSET devolve o velho).
-Delivery direto (14/12, Hylary): muitos pedidos são baixados como "delivery direto" sem a forma real; a forma correta vem da passada da máquina (regra 4). O que não casar com passada nenhuma é dinheiro na entrega ou valor diferente (taxa de entrega, troco): fica como está e vai na lista pra loja.
+Delivery direto (14/12, Financeiro): muitos pedidos são baixados como "delivery direto" sem a forma real; a forma correta vem da passada da máquina (regra 4). O que não casar com passada nenhuma é dinheiro na entrega ou valor diferente (taxa de entrega, troco): fica como está e vai na lista pra loja.
 
 ## Venda não paga pela Sicredi (16/12/2026)
 
@@ -392,3 +392,7 @@ máquina sem cupom (sobra), serviço não baixado, virada de dia, comanda agrupa
 10 min = uma passada de 90 min antes a 30 min depois) e diferença dentro da tolerância. Não fecha quando a conta não
 bate dentro de R$ 1,00 ou quando há comanda paga em formas diferentes sem correspondência forte: esses ficam para a revisão.
 Comanda paga em duas formas com tudo perto do cupom vira transferência da parte paga na outra forma.
+
+## VR pela TEF (21/12/2026)
+
+VR (Benefícios/Refeição) passa na maquininha pela TEF, mas a VR paga direto na conta: não aparece no portal Sicredi. `ler_vr_tef` (portal_sicredi.py) lê as linhas Voucher/VR aprovadas de `entrada/pix_tef_*.xlsx` e o `gera_painel.py` soma no vale da máquina do caixa (antes o VR aparecia como falta de vale). Cupom lançado como TEF - DEBITO com VR de mesmo valor na TEF até 5 min (sem passada de débito na Sicredi) é transferido débito → vale, aut "VR<hhmmss>". Medido 01–17/12: 23 cupons, R$ 1.535,15 (BIGGS 01, 04, 11, 12, 13, ISAIAS 01, MAPOLI, ROBS).
