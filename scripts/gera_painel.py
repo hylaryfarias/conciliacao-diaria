@@ -591,7 +591,7 @@ def main() -> None:
                         if d["data"] == p["data"]:
                             for r in d.get("lanc", []):
                                 if r.get("c") == p.get("cupom") and str(r.get("s", "")).startswith("PROVÁVEL"):
-                                    r["s"] = "SEM PAR NA MAQUININHA"; r.pop("hm", None); r.pop("t", None); r.pop("a", None)
+                                    r["s"] = "SEM PAR NA MAQUININHA"; r.pop("hm", None); r.pop("t", None); r.pop("a", None); r.pop("vm", None); r.pop("dm", None)
         caixa = {}
         for d in pd.date_range(de, ate).date:
             cx = {}
