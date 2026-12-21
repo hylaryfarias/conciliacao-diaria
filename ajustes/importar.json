@@ -85798,6 +85798,38 @@
     "justificativa": "Dia fechado com sobra de R$ 6,00 no PIX: cupom 2001122 (19:01, R$ 24,90) pago no PIX das 19:01 de R$ 30,90, mesma venda, sobra de R$ 6,00 (valor de uma trufa, provavelmente não lançada no cupom).",
     "criado_em": "2026-12-21T17:14:46Z",
     "por": null
+   },
+   "BIGGS-03---GOIAS_pix_2026-12-04": {
+    "loja": "BIGGS 03 - GOIAS",
+    "mod": "pix",
+    "data": "2026-12-04",
+    "aberto": 49.3,
+    "caixa": -5,
+    "pdv": 1745.45,
+    "pdv_rel": 1745.45,
+    "transf": 0,
+    "maq": 1740.45,
+    "delta": -5,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 5,00 no PIX: cupom 53235 (00:01, R$ 27,65, PIX MAQUININHA) pago no PIX das 00:00 de R$ 21,65, mesma venda, falta de R$ 6,00. Diferença de +R$ 1,00 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-08T21:23:44Z",
+    "por": null
+   },
+   "BIGGS-03---GOIAS_pix_2026-12-17": {
+    "loja": "BIGGS 03 - GOIAS",
+    "mod": "pix",
+    "data": "2026-12-17",
+    "aberto": 46.5,
+    "caixa": 0.0,
+    "pdv": 1651.39,
+    "pdv_rel": 1651.39,
+    "transf": 0.0,
+    "maq": 1651.39,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 17/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. O cupom 44587 (23:40, R$ 23,25) foi pago no PIX das 00:20, 40 minutos depois.",
+    "criado_em": "2026-12-21T17:14:46Z",
+    "por": null
    }
   },
   "vistos": {}
