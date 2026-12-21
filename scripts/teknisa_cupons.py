@@ -11,7 +11,7 @@ def forma(t: str) -> str:
     u = t.upper().strip()
     tef = "(TEF)" in u or u.endswith(" TEF")
     if "PIX" in u: return "TEF - PIX" if tef else "PIX MAQUININHA"
-    if any(v in u for v in ("ALELO", "VR ", "TICKET", "PLUXEE", "SODEXO", "VOUCHER", "BEN ", "FLASH")): return "TEF - VOUCHER" if tef else "VOUCHER"
+    if any(v in u for v in ("ALELO", "VR ", "TICKET", "PLUXEE", "SODEXO", "VOUCHER", "BEN ", "FLASH")) or (("REFEI" in u or "ALIMENTA" in u) and "FUNC" not in u): return "TEF - VOUCHER" if tef else "VOUCHER"
     if "DEBITO" in u: return "TEF - DEBITO" if tef else "CARTAO DEBITO"
     if "CREDITO" in u or "AMEX" in u or "HIPERCARD" in u: return "TEF - CREDITO" if tef else "CARTAO CREDITO"
     if u == "DINHEIRO": return "DINHEIRO"

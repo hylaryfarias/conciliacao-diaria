@@ -168,6 +168,7 @@ def main() -> None:
             if f in fs:
                 return m
         if "VOUCHER" in f or "VALE" in f: return "voucher"
+        if ("REFEI" in f or "ALIMENTA" in f) and "FUNC" not in f: return "voucher"   # Teknisa "REFEICAO TEF": vale refeição passado na máquina
         if "DINHEIRO" in f: return "dinheiro"
         if "ONLINE" in f or "IFOOD" in f: return "online"
         if "PRAZO" in f: return "prazo"
