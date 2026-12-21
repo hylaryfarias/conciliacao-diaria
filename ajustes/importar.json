@@ -21170,6 +21170,23 @@
    "aut": "SE001000000002C6I9ODG813P6QQWGOOZ8",
    "data_maq": "2026-12-03",
    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-07_53451_dinheiro_SE001000000002HLEKQ7ZXWTQ9QKTVPMH6": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "dinheiro",
+   "para": "pix",
+   "data": "2026-12-07",
+   "cupom": "53451",
+   "caixa": "003 - BG02 - PDV 003",
+   "hora": "01:06",
+   "forma": "DINHEIRO",
+   "valor": 40.5,
+   "justificativa": "Baixa incorreta no PDV: cupom 53451 (pedido por WhatsApp, R$ 46,50) lançado todo como DINHEIRO às 01:06; R$ 40,50 foram pagos por PIX na máquina às 00:02, terminal APT0PC09 (aut. SE001000000002HLEKQ7ZXWTQ9QKTVPMH6), e o extrato mostra o PIX vindo do mesmo cliente do cupom. Os R$ 6,00 restantes ficam em dinheiro.",
+   "criado_em": "2026-12-21T19:20:00Z",
+   "por": null,
+   "aut": "SE001000000002HLEKQ7ZXWTQ9QKTVPMH6",
+   "data_maq": "2026-12-07",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-07_53451_dinheiro_SE001000000002HLEKQ7ZXWTQ9QKTVPMH6"
   }
  },
  "fechamentos": {
@@ -85681,6 +85698,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 0,01 no PIX: sobra de R$ 0,01: PIX às 21:37 (R$ 0,01) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-08T21:23:44Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_pix_2026-12-07": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "pix",
+    "data": "2026-12-07",
+    "aberto": 0,
+    "caixa": 0,
+    "pdv": 2778.06,
+    "pdv_rel": 2737.56,
+    "transf": 40.5,
+    "maq": 2778.06,
+    "delta": 0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 07/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral.",
+    "criado_em": "2026-12-11T16:02:44Z",
     "por": null
    }
   },
