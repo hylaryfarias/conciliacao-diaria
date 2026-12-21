@@ -84231,6 +84231,23 @@
     "aut": "SE000000220272IN6AJ7V1YF6VV46S5ERK",
     "data_maq": "2026-12-02",
     "id": "BIGGS-06---HIGIENOPOLIS_2026-12-02_1002087_voucher_SE000000220272IN6AJ7V1YF6VV46S5ERK"
+   },
+   "BIGGS-07---JAMIL-E-ACAI_2026-12-04_4061982_outros_SE001000000002C9ZGZ5H0F62X9W978Z5A": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "de": "outros",
+    "para": "pix",
+    "data": "2026-12-04",
+    "cupom": "4061982",
+    "caixa": "004 - BG07 - TEKNISA 004",
+    "hora": "02:15",
+    "forma": "TAXA EXTRA",
+    "valor": 57.95,
+    "justificativa": "Baixa incorreta no PDV: cupom 4061982 lançado como TAXA EXTRA (cliente BEATRYZ/WPP); a venda foi paga no PIX das 21:23 de 04/12, R$ 57,95, terminal APT88F2E, pagadora Beatryz Barbosa. Mesmo valor, mesmo dia de movimento e mesmo nome do cliente.",
+    "criado_em": "2026-12-21T21:40:00Z",
+    "por": null,
+    "aut": "SE001000000002C9ZGZ5H0F62X9W978Z5A",
+    "data_maq": "2026-12-04",
+    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-04_4061982_outros_SE001000000002C9ZGZ5H0F62X9W978Z5A"
    }
   },
   "fechamentos": {
@@ -86344,6 +86361,54 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 02/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. Inclui +R$ 80,89 de transferência de forma registrada no painel.",
     "criado_em": "2026-12-21T21:10:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-02": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "pix",
+    "data": "2026-12-02",
+    "aberto": 656.11,
+    "caixa": 11.77,
+    "pdv": 3904.91,
+    "pdv_rel": 3904.91,
+    "transf": 0,
+    "maq": 3916.68,
+    "delta": 11.77,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 11,77 no PIX: cupom 1045777 (21:53, R$ 215,85, PIX MAQUININHA) pago em dois PIX de R$ 107,92 às 21:52 e 21:53 (comanda dividida), total R$ 215,84. Falta de R$ 106,32: cupom 4061251 (23:46, R$ 106,32, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 118,10: PIX às 21:01 (R$ 118,10) na máquina sem cupom no PDV. Diferença de −R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-21T21:40:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-04": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "pix",
+    "data": "2026-12-04",
+    "aberto": 225.95,
+    "caixa": 25.39,
+    "pdv": 4562.53,
+    "pdv_rel": 4504.58,
+    "transf": 57.95,
+    "maq": 4587.92,
+    "delta": 25.39,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 25,39 no PIX: cupons 2037097 (16:26, R$ 35,80) e 2037096 (16:26, R$ 6,60), cliente Luana, pagos no PIX das 15:32 de R$ 42,80 com pagadora de mesmo nome, mesma venda, sobra de R$ 0,40; cupom 2037167 (23:00, R$ 28,90, PIX MAQUININHA) pago no PIX das 02:04 de R$ 28,90, mesmo dia de movimento. Sobra de R$ 25,00: PIX às 23:18 (R$ 25,00) na máquina sem cupom no PDV. Diferença de −R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-21T21:40:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-09": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "pix",
+    "data": "2026-12-09",
+    "aberto": 15.09,
+    "caixa": -5.09,
+    "pdv": 2443.65,
+    "pdv_rel": 2448.1,
+    "transf": -4.45,
+    "maq": 2438.56,
+    "delta": -5.09,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 5,09 no PIX: cupom 1047223 (01:06, R$ 10,00, PIX MAQUININHA) pago no PIX das 01:05 de R$ 5,00, mesma venda, falta de R$ 5,00. Falta de R$ 0,09: cupom 4063325 (01:43, R$ 0,09, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma.",
+    "criado_em": "2026-12-21T21:40:00Z",
     "por": null
    }
   },
