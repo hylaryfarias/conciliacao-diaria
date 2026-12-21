@@ -84214,6 +84214,23 @@
     "aut": "356934",
     "data_maq": "2026-12-03",
     "id": "BIGGS-05---PORTUGAL_2026-12-03_2002787_credito_356934"
+   },
+   "BIGGS-06---HIGIENOPOLIS_2026-12-02_1002087_voucher_SE000000220272IN6AJ7V1YF6VV46S5ERK": {
+    "loja": "BIGGS 06 - HIGIENOPOLIS",
+    "de": "voucher",
+    "para": "pix",
+    "data": "2026-12-02",
+    "cupom": "1002087",
+    "caixa": "001 - BG06 - TEKNISA 001",
+    "hora": "09:12",
+    "forma": "VOUCHER",
+    "valor": 80.89,
+    "justificativa": "Baixa incorreta no PDV: cupom 1002087 lançado como VOUCHER (Ticket Refeição), sem passada de vale na máquina no dia; a venda foi paga no PIX das 23:09 de 02/12, R$ 80,89, terminal CLF12B89. Mesmo valor e mesmo dia de movimento; pela sequência de cupons, o 1002087 foi lançado depois do 1002054 (20:50).",
+    "criado_em": "2026-12-21T21:10:00Z",
+    "por": null,
+    "aut": "SE000000220272IN6AJ7V1YF6VV46S5ERK",
+    "data_maq": "2026-12-02",
+    "id": "BIGGS-06---HIGIENOPOLIS_2026-12-02_1002087_voucher_SE000000220272IN6AJ7V1YF6VV46S5ERK"
    }
   },
   "fechamentos": {
@@ -86311,6 +86328,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 17,42 no débito: cupom 1002548 (13:35, R$ 99,79, CARTAO DEBITO) pago em duas passadas de débito MDS às 13:36 (R$ 50,00) e 13:37 (R$ 62,97), total R$ 112,97, mesma venda, sobra de R$ 13,18; cupom 1002550 (14:02, R$ 76,60, CARTAO DEBITO) pago no débito Mastercard das 14:02 de R$ 80,84, mesma venda, sobra de R$ 4,24.",
     "criado_em": "2026-12-21T21:00:00Z",
+    "por": null
+   },
+   "BIGGS-06---HIGIENOPOLIS_pix_2026-12-02": {
+    "loja": "BIGGS 06 - HIGIENOPOLIS",
+    "mod": "pix",
+    "data": "2026-12-02",
+    "aberto": 80.89,
+    "caixa": 0.0,
+    "pdv": 335.1,
+    "pdv_rel": 254.21,
+    "transf": 80.89,
+    "maq": 335.1,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 02/12: PDV e maquininha batem no PIX, cupom a cupom. Dia fechado e o banco creditou o valor integral. Inclui +R$ 80,89 de transferência de forma registrada no painel.",
+    "criado_em": "2026-12-21T21:10:00Z",
     "por": null
    }
   },
