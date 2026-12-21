@@ -21153,6 +21153,23 @@
    "aut": "SE001000000002FQDNFLEA3C2QLEWKI0PO",
    "data_maq": "2026-12-12",
    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-12_2000464_online_SE001000000002FQDNFLEA3C2QLEWKI0PO"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "dinheiro",
+   "para": "pix",
+   "data": "2026-12-03",
+   "cupom": "88571",
+   "caixa": "002 - BG02 - PDV 002",
+   "hora": "18:46",
+   "forma": "DINHEIRO",
+   "valor": 42.4,
+   "justificativa": "Baixa incorreta no PDV: cupom 88571 (pedido por WhatsApp) lançado como DINHEIRO às 18:46, a venda foi paga antes por PIX na máquina às 12:25, R$ 42,40, terminal APTC5E16 (aut. SE001000000002C6I9ODG813P6QQWGOOZ8). Mesmo valor, e o extrato mostra o PIX vindo do mesmo cliente do cupom.",
+   "criado_em": "2026-12-21T19:00:00Z",
+   "por": null,
+   "aut": "SE001000000002C6I9ODG813P6QQWGOOZ8",
+   "data_maq": "2026-12-03",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-03_88571_dinheiro_SE001000000002C6I9ODG813P6QQWGOOZ8"
   }
  },
  "fechamentos": {
@@ -85647,6 +85664,22 @@
     "delta": -63.34,
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 63,34 no PIX: falta de R$ 61,65: cupom 52932 (23:32, R$ 61,65, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; cupom 52959 (00:42, R$ 141,69, PIX MAQUININHA) pago no PIX das 22:51 de R$ 140,00, mesma venda, falta de R$ 1,69.",
+    "criado_em": "2026-12-08T21:23:44Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_pix_2026-12-03": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "pix",
+    "data": "2026-12-03",
+    "aberto": 0.01,
+    "caixa": 0.01,
+    "pdv": 2957.83,
+    "pdv_rel": 2915.43,
+    "transf": 42.4,
+    "maq": 2957.84,
+    "delta": 0.01,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 0,01 no PIX: sobra de R$ 0,01: PIX às 21:37 (R$ 0,01) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-08T21:23:44Z",
     "por": null
    }
