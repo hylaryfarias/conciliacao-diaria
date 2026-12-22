@@ -18595,23 +18595,6 @@
    "data_maq": "2026-12-09",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-09_2037882.0_online_SE001000000002A6TVX195BMRKI4LKX507"
   },
-  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230.0_voucher_SE001000000002N8S1INT7IVJD3VZSZ0G8": {
-   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
-   "de": "voucher",
-   "para": "pix",
-   "data": "2026-12-01",
-   "cupom": "1000230.0",
-   "caixa": "001 - BG08 - TEKNISA 001",
-   "hora": "22:51",
-   "forma": "VOUCHER",
-   "valor": 89.7,
-   "justificativa": "Baixa incorreta no PDV: cupom 1000230.0 lançado como VOUCHER (VR REFEICAO (POS)) às 22:51; na máquina Sicredi a venda passou como PIX  às 22:44, R$ 89,70, terminal APT88F1D (aut. SE001000000002N8S1INT7IVJD3VZSZ0G8). Mesmo valor no mesmo dia, cupom fechado logo depois da passada, sem outro cupom em aberto que explique a venda (regra 4, aprovada em 14/12: forma sem máquina com correspondência exata vira a forma da máquina).",
-   "criado_em": "2026-12-14T20:16:07Z",
-   "por": null,
-   "aut": "SE001000000002N8S1INT7IVJD3VZSZ0G8",
-   "data_maq": "2026-12-01",
-   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230.0_voucher_SE001000000002N8S1INT7IVJD3VZSZ0G8"
-  },
   "BIGGS-10---MARITACAS-88_2026-12-10_25087_voucher_279360": {
    "loja": "BIGGS 10 - MARITACAS 88",
    "de": "voucher",
@@ -22445,6 +22428,23 @@
    "aut": "HPCBDm",
    "data_maq": "2026-12-01",
    "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000220_pix_HPCBDm"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230_pix_SE001000000002N8S1INT7IVJD3VZSZ0G8": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-01",
+   "cupom": "1000230",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "22:51",
+   "forma": "PIX MAQUININHA",
+   "valor": 91.7,
+   "justificativa": "Cupom 1000230 (22:51, R$ 89,70 em vale e R$ 91,70 em PIX): a mesa passou às 22:44, no mesmo terminal e no mesmo minuto, um vale Fepas de R$ 89,70 e um PIX de R$ 89,70; a parte em PIX foi paga a menor, falta de R$ 2,00 (aut. SE001000000002N8S1INT7IVJD3VZSZ0G8, terminal APT88F1D).",
+   "criado_em": "2026-12-22T19:45:00Z",
+   "por": null,
+   "aut": "SE001000000002N8S1INT7IVJD3VZSZ0G8",
+   "data_maq": "2026-12-01",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230_pix_SE001000000002N8S1INT7IVJD3VZSZ0G8"
   }
  },
  "fechamentos": {
@@ -85415,7 +85415,8 @@
    "BIGGS-12---SAUL-ELKIND_2026-12-05_35592_dinheiro_373769",
    "ISAIAS-01---MARINGA_2026-12-09_22455_dinheiro_952290",
    "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-10_1000663_debito_SE0010000000021POQCJDHI6Y6DOY7182I",
-   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001145_debito_NOOPSN"
+   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001145_debito_NOOPSN",
+   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230.0_voucher_SE001000000002N8S1INT7IVJD3VZSZ0G8"
   ],
   "fechamentos": [],
   "vistos": []
@@ -89163,16 +89164,16 @@
     "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
     "mod": "pix",
     "data": "2026-12-01",
-    "aberto": 251.99,
-    "caixa": 68.59,
-    "pdv": 840.84,
+    "aberto": 162.29,
+    "caixa": 158.29,
+    "pdv": 751.14,
     "pdv_rel": 791.04,
-    "transf": 49.8,
+    "transf": -39.9,
     "maq": 909.43,
-    "delta": 68.59,
+    "delta": 158.29,
     "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 68,59 no PIX: cupom 1000220 (21:40, R$ 120,00 em PIX) pago no PIX das 21:55 (R$ 80,10) e no débito das 22:29 (R$ 39,90), depois que o PIX de R$ 120,00 do cliente foi devolvido. Falta de R$ 91,70: cupom 1000230 (22:51, R$ 91,70, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 160,29: PIX às 22:30 (R$ 59,70), PIX às 22:32 (R$ 44,89), PIX às 22:38 (R$ 55,70) na máquina sem cupom no PDV.",
-    "criado_em": "2026-12-22T19:30:00Z",
+    "justificativa": "Dia fechado com sobra de R$ 158,29 no PIX: cupom 1000220 (21:40, R$ 120,00 em PIX) pago no PIX das 21:55 (R$ 80,10) e no débito das 22:29 (R$ 39,90), depois que o PIX de R$ 120,00 do cliente foi devolvido; cupom 1000230 (22:51, R$ 91,70 em PIX) pago no PIX das 22:44 de R$ 89,70, mesma mesa, falta de R$ 2,00. Sobra de R$ 160,29: PIX às 22:30 (R$ 59,70), PIX às 22:32 (R$ 44,89), PIX às 22:38 (R$ 55,70) na máquina sem cupom no PDV.",
+    "criado_em": "2026-12-22T19:45:00Z",
     "por": null
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_debito_2026-12-01": {
