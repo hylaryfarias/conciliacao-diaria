@@ -400,3 +400,5 @@ VR (Benefícios/Refeição) passa na maquininha pela TEF, mas a VR paga direto n
 ## PIX com vários cupons só com revisão (22/12/2026)
 
 "Não vai ter PIX com vários cupons, só o contrário. Cupom com vários pagamentos é ok." e "Sempre com revisão os PIX: aponta e eu decido." O `concilia_pix.py` continua casando um PIX com 2 a 4 cupons de soma exata (grupo N:1), mas a partir de dezembro/2026 o `gera_painel.py` só aceita o grupo listado em `ajustes/pix_grupos_aprovados.json` (chave `loja|dia de movimento|aut. do PIX`). O grupo novo fica com "· A REVISAR" na linha e vira pendência "PIX COM VÁRIOS CUPONS · A REVISAR" com a lista de cupons; aprovado, entra no arquivo; recusado, sai do casamento (PIX sobra, cupons faltam). Aprovados em 22/12: os 23 grupos de 01–17/12. O grupo 1:N (um cupom pago em vários PIX) não precisa de revisão.
+
+Caixa (22/12/2026): "Voucher IFood (Desconto)" (BIGGS 13, Cloudfy) é desconto do iFood e não passa na maquininha; o `gera_painel.py` passa a contar em Pagamento online, não em vale (era a falta de R$ 2,00 a R$ 30,00 no vale do BIGGS 13 em 02, 03, 05, 06 e 07/12).

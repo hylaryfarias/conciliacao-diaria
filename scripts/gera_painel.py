@@ -172,6 +172,7 @@ def main() -> None:
         for m, fs in FORMAS.items():
             if f in fs:
                 return m
+        if "IFOOD" in f: return "online"   # "Voucher IFood (Desconto)": desconto do iFood, não passa na maquininha (não é vale)
         if "VOUCHER" in f or "VALE" in f: return "voucher"
         if ("REFEI" in f or "ALIMENTA" in f) and "FUNC" not in f: return "voucher"   # Teknisa "REFEICAO TEF": vale refeição passado na máquina
         if "DINHEIRO" in f: return "dinheiro"
