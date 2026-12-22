@@ -16725,23 +16725,6 @@
    "data_maq": "2026-12-01",
    "id": "ISAIAS-01---MARINGA_2026-12-01_48798_debito_484715"
   },
-  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000548_credito_962132": {
-   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
-   "de": "credito",
-   "para": "debito",
-   "data": "2026-12-08",
-   "cupom": "1000548",
-   "caixa": "001 - BG08 - TEKNISA 001",
-   "hora": "22:57",
-   "forma": "CARTAO CREDITO",
-   "valor": 43.89,
-   "justificativa": "Comanda agrupada: a máquina Sicredi registrou uma só passada de R$ 105,16 em debito às 22:27 (terminal APT88F1A, aut. 962132) que paga os cupons 1000548 (R$ 43,89, CARTAO CREDITO às 22:57), 1000537 (R$ 61,27, CARTAO DEBITO às 22:29). Cupom 1000548 transferido de CARTAO CREDITO para debito (regra aprovada em 11/12: uma passada = soma de 2 ou 3 cupons em até 30 min).",
-   "criado_em": "2026-12-11T18:06:31Z",
-   "por": null,
-   "aut": "962132",
-   "data_maq": "2026-12-08",
-   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000548_credito_962132"
-  },
   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-07_1000461_credito_588848": {
    "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
    "de": "credito",
@@ -22819,6 +22802,57 @@
    "aut": "265868",
    "data_maq": "2026-12-03",
    "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-03_2000279_credito_265868"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000548_credito_060009": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-08",
+   "cupom": "1000548",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "22:57",
+   "forma": "CARTAO CREDITO",
+   "valor": 43.89,
+   "justificativa": "Crédito Mastercard das 22:24 (R$ 178,52) paga os cupons 1000548 (22:57, R$ 43,89), 1000549 (22:56, R$ 55,33) e 1000550 (22:56, R$ 79,29), mesma mesa, total R$ 178,51, diferença de R$ 0,01. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-22T21:00:00Z",
+   "por": null,
+   "aut": "060009",
+   "data_maq": "2026-12-08",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000548_credito_060009"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000549_credito_060009": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-08",
+   "cupom": "1000549",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "22:56",
+   "forma": "CARTAO CREDITO",
+   "valor": 55.33,
+   "justificativa": "Crédito Mastercard das 22:24 (R$ 178,52) paga os cupons 1000548 (22:57, R$ 43,89), 1000549 (22:56, R$ 55,33) e 1000550 (22:56, R$ 79,29), mesma mesa, total R$ 178,51, diferença de R$ 0,01. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-22T21:00:00Z",
+   "por": null,
+   "aut": "060009",
+   "data_maq": "2026-12-08",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000549_credito_060009"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000550_credito_060009": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-08",
+   "cupom": "1000550",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "22:56",
+   "forma": "CARTAO CREDITO",
+   "valor": 79.29,
+   "justificativa": "Crédito Mastercard das 22:24 (R$ 178,52) paga os cupons 1000548 (22:57, R$ 43,89), 1000549 (22:56, R$ 55,33) e 1000550 (22:56, R$ 79,29), mesma mesa, total R$ 178,51, diferença de R$ 0,01. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-22T21:00:00Z",
+   "por": null,
+   "aut": "060009",
+   "data_maq": "2026-12-08",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000550_credito_060009"
   }
  },
  "fechamentos": {
@@ -85790,7 +85824,8 @@
    "ISAIAS-01---MARINGA_2026-12-09_22455_dinheiro_952290",
    "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-10_1000663_debito_SE0010000000021POQCJDHI6Y6DOY7182I",
    "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001145_debito_NOOPSN",
-   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230.0_voucher_SE001000000002N8S1INT7IVJD3VZSZ0G8"
+   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-01_1000230.0_voucher_SE001000000002N8S1INT7IVJD3VZSZ0G8",
+   "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-08_1000548_credito_962132"
   ],
   "fechamentos": [],
   "vistos": []
@@ -88834,16 +88869,16 @@
     "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
     "mod": "debito",
     "data": "2026-12-08",
-    "aberto": 224.72,
-    "caixa": -67.47,
-    "pdv": 3653.89,
+    "aberto": 268.22,
+    "caixa": -23.58,
+    "pdv": 3610.0,
     "pdv_rel": 3610.0,
-    "transf": 43.89,
+    "transf": 0.0,
     "maq": 3586.42,
-    "delta": -67.47,
+    "delta": -23.58,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 67,47 no débito: falta de R$ 145,39: cupom 1000586 (00:25, R$ 113,40 + R$ 31,99, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 79,33: débito MDS às 21:42 (R$ 33,20), 21:43 (R$ 19,80), 21:44 (R$ 8,40) e 23:24 (R$ 17,93) na máquina sem cupom no PDV. Comanda agrupada na mesma forma: débito MDS às 22:27 (R$ 105,16) paga os cupons 1000537 (22:29, R$ 61,27) e 1000548 (22:57, R$ 43,89, transferido do crédito); débito MDS às 22:45 (R$ 100,32) paga os cupons 1000556 (22:49, R$ 55,88) e 1000555 (22:49, R$ 44,44); débito MDS às 23:26 (R$ 16,93) paga os cupons 1000568 (23:26, R$ 6,03) e 1000569 (23:27, R$ 10,89), diferença de +R$ 0,01. Diferença de −R$ 1,42 em três casamentos dentro da tolerância de R$ 1,00 (cupons 1000538, 1000566 e 1000567).",
-    "criado_em": "2026-12-21T23:30:00Z",
+    "justificativa": "Dia fechado com falta de R$ 23,58 no débito: falta de R$ 145,39: cupom 1000586 (00:25, R$ 113,40 + R$ 31,99, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 122,83: débito MDS às 21:40 (R$ 43,50), 21:42 (R$ 33,20), 21:43 (R$ 19,80), 21:44 (R$ 8,40) e 23:24 (R$ 17,93) na máquina sem cupom no PDV. Comanda agrupada na mesma forma: débito MDS às 22:27 (R$ 105,16) paga os cupons 1000537 (22:29, R$ 61,27) e 1000538 (22:29, R$ 43,89); débito MDS às 22:45 (R$ 100,32) paga os cupons 1000556 (22:49, R$ 55,88) e 1000555 (22:49, R$ 44,44); débito MDS às 23:26 (R$ 16,93) paga os cupons 1000568 (23:26, R$ 6,03) e 1000569 (23:27, R$ 10,89), diferença de +R$ 0,01. Diferença de −R$ 1,02 em dois casamentos dentro da tolerância de R$ 1,00 (cupons 1000566 e 1000567).",
+    "criado_em": "2026-12-22T21:00:00Z",
     "por": null
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_debito_2026-12-11": {
@@ -89596,6 +89631,22 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 03/12: PDV e maquininha batem no PIX. Dia fechado e o banco creditou o valor integral. PIX das 20:29 (R$ 28,21) é uma das quatro partes da mesa do cupom 2000279 (23:01, R$ 112,86), lançado todo no crédito; parte transferida para o PIX. Diferença de −R$ 0,60 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-22T20:30:00Z",
+    "por": null
+   },
+   "BIGGS-08-e-09---PARANAGUA-STREET_credito_2026-12-08": {
+    "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+    "mod": "credito",
+    "data": "2026-12-08",
+    "aberto": 0.0,
+    "caixa": -0.07,
+    "pdv": 2103.17,
+    "pdv_rel": 2103.17,
+    "transf": 0.0,
+    "maq": 2103.1,
+    "delta": -0.07,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 08/12: PDV e maquininha batem no crédito. Dia fechado. Comanda agrupada na mesma forma: crédito Mastercard às 22:24 (R$ 178,52) paga os cupons 1000548 (22:57, R$ 43,89), 1000549 (22:56, R$ 55,33) e 1000550 (22:56, R$ 79,29). Diferença de −R$ 0,07 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-22T21:00:00Z",
     "por": null
    }
   },
