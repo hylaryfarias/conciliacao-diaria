@@ -22343,6 +22343,23 @@
    "aut": "765865",
    "data_maq": "2026-12-03",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-03_4061498_online_765865"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-15_2038905_voucher_SE0010000000024UAY40D3H561OZPV3DD3": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "voucher",
+   "para": "pix",
+   "data": "2026-12-15",
+   "cupom": "2038905",
+   "caixa": "002 - BG07 - TEKNISA 002",
+   "hora": "14:47",
+   "forma": "VOUCHER",
+   "valor": 56.3,
+   "justificativa": "Baixa incorreta no PDV: cupom 2038905 (14:47, R$ 56,30, cliente Juliana Carvalho) lançado como vale (Ticket), venda paga no PIX das 12:22 de R$ 56,40, mesma pagadora no extrato (aut. SE0010000000024UAY40D3H561OZPV3DD3, terminal APT88F2C). Diferença de +R$ 0,10 dentro da tolerância de R$ 1,00.",
+   "criado_em": "2026-12-22T18:00:00Z",
+   "por": null,
+   "aut": "SE0010000000024UAY40D3H561OZPV3DD3",
+   "data_maq": "2026-12-15",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-15_2038905_voucher_SE0010000000024UAY40D3H561OZPV3DD3"
   }
  },
  "fechamentos": {
@@ -89023,6 +89040,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 361,90 no débito: falta de R$ 361,90: cupom 51243 (23:25, R$ 361,90, CARTAO DEBITO) sem pagamento correspondente na máquina. O cupom 51242 (23:23, mesmo caixa) tem o mesmo valor e casou com o débito das 23:23: ou a comanda foi fechada duas vezes, ou o segundo pagamento não entrou. Comanda agrupada na mesma forma: débito MDS às 20:43 (R$ 73,48) paga os cupons 51181 (20:49, R$ 58,30) e 51185 (20:56, R$ 15,18).",
     "criado_em": "2026-12-22T17:00:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-15": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "pix",
+    "data": "2026-12-15",
+    "aberto": 0.0,
+    "caixa": 0.73,
+    "pdv": 2762.66,
+    "pdv_rel": 2742.8,
+    "transf": 19.86,
+    "maq": 2763.39,
+    "delta": 0.73,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 15/12: PDV e maquininha batem no PIX. Dia fechado e o banco creditou o valor integral. Cupom 2038905 (14:47, R$ 56,30, cliente Juliana Carvalho) lançado como vale e pago no PIX das 12:22 de R$ 56,40, mesma pagadora; transferido de vale para PIX. Diferença de +R$ 0,73 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-22T18:00:00Z",
     "por": null
    }
   },
