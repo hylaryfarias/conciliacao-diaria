@@ -22360,6 +22360,23 @@
    "aut": "SE0010000000024UAY40D3H561OZPV3DD3",
    "data_maq": "2026-12-15",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-15_2038905_voucher_SE0010000000024UAY40D3H561OZPV3DD3"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-16_4065025_pix_SE001000000002L0RKN6KP22QIUF5F5G0D": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-16",
+   "cupom": "4065025",
+   "caixa": "004 - BG07 - TEKNISA 004",
+   "hora": "23:59",
+   "forma": "PIX MAQUININHA",
+   "valor": 25.05,
+   "justificativa": "Cupom 4065025 (23:59, R$ 25,05 em PIX e R$ 4,00 em dinheiro, cliente Gabriela) pago no PIX das 22:37 de R$ 24,00, mesma cliente no extrato, mesma venda, falta de R$ 1,05 (aut. SE001000000002L0RKN6KP22QIUF5F5G0D, terminal APT88F29).",
+   "criado_em": "2026-12-22T18:30:00Z",
+   "por": null,
+   "aut": "SE001000000002L0RKN6KP22QIUF5F5G0D",
+   "data_maq": "2026-12-16",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-16_4065025_pix_SE001000000002L0RKN6KP22QIUF5F5G0D"
   }
  },
  "fechamentos": {
@@ -89056,6 +89073,22 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 15/12: PDV e maquininha batem no PIX. Dia fechado e o banco creditou o valor integral. Cupom 2038905 (14:47, R$ 56,30, cliente Juliana Carvalho) lançado como vale e pago no PIX das 12:22 de R$ 56,40, mesma pagadora; transferido de vale para PIX. Diferença de +R$ 0,73 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-22T18:00:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_pix_2026-12-16": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "pix",
+    "data": "2026-12-16",
+    "aberto": 1.05,
+    "caixa": -1.05,
+    "pdv": 3242.47,
+    "pdv_rel": 3327.52,
+    "transf": -85.05,
+    "maq": 3241.42,
+    "delta": -1.05,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 1,05 no PIX: cupom 4065025 (23:59, R$ 25,05, cliente Gabriela) pago no PIX das 22:37 de R$ 24,00, mesma cliente, mesma venda, falta de R$ 1,05.",
+    "criado_em": "2026-12-22T18:30:00Z",
     "por": null
    }
   },
