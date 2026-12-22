@@ -687,10 +687,10 @@ function fechLojas(){ const TX = taxasRecorte();
   info.sort((a,b) => a.l.nome.localeCompare(b.l.nome));   // ordem fixa (alfabética), igual às outras abas
   ul.innerHTML = info.map(({l, c, t}) => {
     const bk = bancoLoja(l), bDiv = Math.abs(bk.div) > TOL, bancoOk = !bDiv && bk.pend <= TOL && bk.conf <= TOL;
-    const s = c.olhar ? "pendente" : t.falta < -TOL ? "erro" : t.sobra > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
-    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.falta < -TOL ? `falta ${brl(Math.abs(t.falta))}` : t.sobra > TOL ? `sobra ${brl(t.sobra)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : bk.conf > TOL ? `caiu · bater com o Histórico` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
+    const s = c.olhar ? "pendente" : t.liq < -TOL ? "erro" : t.liq > TOL ? "aviso" : c.fechados === c.total ? (bDiv ? "erro" : bancoOk ? "ok" : "aguarda") : "aguarda";
+    const txt = c.olhar ? `${c.olhar} p/ olhar` : c.fechados === c.total ? (t.liq < -TOL ? `falta ${brl(Math.abs(t.liq))}` : t.liq > TOL ? `sobra ${brl(t.liq)}` : bDiv ? `banco ${sinalS(bk.div)}` : bk.pend > TOL ? `banco: ${brl(bk.pend)} a cair` : bk.conf > TOL ? `caiu · bater com o Histórico` : "fechada · banco ok") : c.limpo ? `${c.limpo} p/ fechar` : "aguarda";
     return `<li><button class="loja" data-nome="${esc(l.nome)}" aria-pressed="${l.nome===sel}" style="--m:var(--${({ok:"ok",erro:"erro",aviso:"aviso",pendente:"pendente"})[s] || "ink-muted"})">
-    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.n && Math.abs(t.liq) > 0.004 ? ` · líquido ${brlS(t.liq)}` : ""}${TX && TX.lojas[l.nome] ? ` · taxa fora do contrato: ${TX.lojas[l.nome].vendas} vendas (+${brl(TX.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
+    <span class="bar"></span><span class="nm">${esc(l.nome)}<small>${c.fechados} de ${c.total} fechados${t.falta < -TOL || t.sobra > TOL ? ` · faltas ${brl(Math.abs(t.falta))} · sobras ${brl(t.sobra)}` : ""}${TX && TX.lojas[l.nome] ? ` · taxa fora do contrato: ${TX.lojas[l.nome].vendas} vendas (+${brl(TX.lojas[l.nome].a_mais)})` : ""}</small><span class="mini"><span style="width:${pct(c.fechados, c.total)}%"></span></span></span><span class="chip" data-s="${s}">${txt}</span></button></li>`;
   }).join("");
   ul.querySelectorAll(".loja").forEach(b => b.addEventListener("click", () => { sel = b.dataset.nome; try{localStorage.setItem("loja",sel)}catch(e){} fechLojas(); fechDetalhe(); vaiAoDetalhe(); }));
 }
