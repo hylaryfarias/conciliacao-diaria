@@ -22377,6 +22377,40 @@
    "aut": "SE001000000002L0RKN6KP22QIUF5F5G0D",
    "data_maq": "2026-12-16",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-16_4065025_pix_SE001000000002L0RKN6KP22QIUF5F5G0D"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001149_pix_SE001000000002P1EGW8SRPKB0RWMF75FJ": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-17",
+   "cupom": "1001149",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "00:18",
+   "forma": "PIX MAQUININHA",
+   "valor": 75.02,
+   "justificativa": "Cupons 1001149 (R$ 75,02) e 1001150 (R$ 54,89), 00:18, caixa 001, mesma mesa, total R$ 129,91, pagos no PIX das 23:59 de R$ 126,91, falta de R$ 3,00 (aut. SE001000000002P1EGW8SRPKB0RWMF75FJ, terminal APT88F1D). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-22T19:00:00Z",
+   "por": null,
+   "aut": "SE001000000002P1EGW8SRPKB0RWMF75FJ",
+   "data_maq": "2026-12-17",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001149_pix_SE001000000002P1EGW8SRPKB0RWMF75FJ"
+  },
+  "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001150_pix_SE001000000002P1EGW8SRPKB0RWMF75FJ": {
+   "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-17",
+   "cupom": "1001150",
+   "caixa": "001 - BG08 - TEKNISA 001",
+   "hora": "00:18",
+   "forma": "PIX MAQUININHA",
+   "valor": 54.89,
+   "justificativa": "Cupons 1001149 (R$ 75,02) e 1001150 (R$ 54,89), 00:18, caixa 001, mesma mesa, total R$ 129,91, pagos no PIX das 23:59 de R$ 126,91, falta de R$ 3,00 (aut. SE001000000002P1EGW8SRPKB0RWMF75FJ, terminal APT88F1D). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-22T19:00:00Z",
+   "por": null,
+   "aut": "SE001000000002P1EGW8SRPKB0RWMF75FJ",
+   "data_maq": "2026-12-17",
+   "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-17_1001150_pix_SE001000000002P1EGW8SRPKB0RWMF75FJ"
   }
  },
  "fechamentos": {
@@ -87719,7 +87753,7 @@
     "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
     "mod": "pix",
     "data": "2026-12-17",
-    "aberto": 256.82,
+    "aberto": 3.0,
     "caixa": -3.0,
     "pdv": 972.36,
     "pdv_rel": 972.36,
@@ -87727,8 +87761,8 @@
     "maq": 969.36,
     "delta": -3.0,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 3,00 no PIX: falta de R$ 129,91: cupom 1001149 (00:18, R$ 75,02, PIX MAQUININHA), cupom 1001150 (00:18, R$ 54,89, PIX MAQUININHA) sem pagamento correspondente na máquina; sobra de R$ 126,91: PIX às 23:59 (R$ 126,91) na máquina sem cupom no PDV.",
-    "criado_em": "2026-12-21T23:05:00Z",
+    "justificativa": "Dia fechado com falta de R$ 3,00 no PIX: cupons 1001149 (00:18, R$ 75,02) e 1001150 (00:18, R$ 54,89), mesma mesa, total R$ 129,91, pagos no PIX das 23:59 de R$ 126,91, falta de R$ 3,00.",
+    "criado_em": "2026-12-22T19:00:00Z",
     "por": null
    },
    "BIGGS-08-e-09---PARANAGUA-STREET_credito_2026-12-16": {
