@@ -89008,6 +89008,22 @@
     "justificativa": "Dia fechado com falta de R$ 67,90 no débito: falta de R$ 67,00: cupom 2038782 (18:18, R$ 31,40, CARTAO DEBITO) [há PIX na máquina em 14/12 12:44, sem correspondência forte], cupom 1048462 (00:55, R$ 35,60, CARTAO DEBITO) sem pagamento correspondente na máquina. Diferença de −R$ 0,90 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-21T23:30:00Z",
     "por": null
+   },
+   "ISAIAS-02---ALPHAVILLE_debito_2026-12-17": {
+    "loja": "ISAIAS 02 - ALPHAVILLE",
+    "mod": "debito",
+    "data": "2026-12-17",
+    "aberto": 361.9,
+    "caixa": -361.9,
+    "pdv": 2194.03,
+    "pdv_rel": 2128.03,
+    "transf": 66.0,
+    "maq": 1832.13,
+    "delta": -361.9,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 361,90 no débito: falta de R$ 361,90: cupom 51243 (23:25, R$ 361,90, CARTAO DEBITO) sem pagamento correspondente na máquina. O cupom 51242 (23:23, mesmo caixa) tem o mesmo valor e casou com o débito das 23:23: ou a comanda foi fechada duas vezes, ou o segundo pagamento não entrou. Comanda agrupada na mesma forma: débito MDS às 20:43 (R$ 73,48) paga os cupons 51181 (20:49, R$ 58,30) e 51185 (20:56, R$ 15,18).",
+    "criado_em": "2026-12-22T17:00:00Z",
+    "por": null
    }
   },
   "vistos": {}
