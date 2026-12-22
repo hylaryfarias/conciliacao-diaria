@@ -396,3 +396,7 @@ Comanda paga em duas formas com tudo perto do cupom vira transferência da parte
 ## VR pela TEF (21/12/2026)
 
 VR (Benefícios/Refeição) passa na maquininha pela TEF, mas a VR paga direto na conta: não aparece no portal Sicredi. `ler_vr_tef` (portal_sicredi.py) lê as linhas Voucher/VR aprovadas de `entrada/pix_tef_*.xlsx` e o `gera_painel.py` soma no vale da máquina do caixa (antes o VR aparecia como falta de vale). Cupom lançado como TEF - DEBITO com VR de mesmo valor na TEF até 5 min (sem passada de débito na Sicredi) é transferido débito → vale, aut "VR<hhmmss>". Medido 01–17/12: 23 cupons, R$ 1.535,15 (BIGGS 01, 04, 11, 12, 13, ISAIAS 01, MAPOLI, ROBS).
+
+## PIX com vários cupons só com revisão (22/12/2026)
+
+"Não vai ter PIX com vários cupons, só o contrário. Cupom com vários pagamentos é ok." e "Sempre com revisão os PIX: aponta e eu decido." O `concilia_pix.py` continua casando um PIX com 2 a 4 cupons de soma exata (grupo N:1), mas a partir de dezembro/2026 o `gera_painel.py` só aceita o grupo listado em `ajustes/pix_grupos_aprovados.json` (chave `loja|dia de movimento|aut. do PIX`). O grupo novo fica com "· A REVISAR" na linha e vira pendência "PIX COM VÁRIOS CUPONS · A REVISAR" com a lista de cupons; aprovado, entra no arquivo; recusado, sai do casamento (PIX sobra, cupons faltam). Aprovados em 22/12: os 23 grupos de 01–17/12. O grupo 1:N (um cupom pago em vários PIX) não precisa de revisão.

@@ -29,6 +29,11 @@ TEF_LOJAS = {"BIGGS 01 - MARINGA", "BIGGS 07 - JAMIL E ACAI", "BIGGS 11 - SANTO 
 from pdv_pix import ler_pdv  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
+# PIX que paga vários cupons já revisados e aprovados pelo Financeiro (chave loja|dia de movimento|aut. do PIX)
+try:
+    PIX_GRUPOS_OK = set(json.loads((RAIZ / "ajustes" / "pix_grupos_aprovados.json").read_text(encoding="utf-8")))
+except FileNotFoundError:
+    PIX_GRUPOS_OK = set()
 def _tef_ate():
     t = ler_tef(str(RAIZ / "entrada" / "pix_tef_*.xlsx"))
     return max(t["Data calendário"]) if len(t) else pd.Timestamp("2000-01-01").date()
@@ -518,6 +523,26 @@ def main() -> None:
                                     if "banco" in row: row["banco"] = r2(row["banco"] + r["v"])
                 if not q.get("_fora", False):
                     pend.append(item)
+        # PIX que paga vários cupons (grupo N:1): o casamento fica, mas só vale depois da revisão do Financeiro
+        # ("sempre com revisão os pix: aponta e eu decido", 22/12/2026). O aprovado vai em ajustes/pix_grupos_aprovados.json
+        # (loja|dia|aut. do PIX); o resto vira pendência "A REVISAR". Vale a partir de dezembro/2026 (novembro não se mexe).
+        grupos = {}
+        for row in dias:
+            if row["data"] < "2026-12-01":
+                continue
+            for r in row.get("lanc", []):
+                mg = re.search(r"grupo (\d+):1 · PIX de R\$ ([\d.]+)", str(r.get("s", "")))
+                if mg:
+                    grupos.setdefault((row["data"], str(r.get("a", "")), float(mg.group(2)), r.get("hm", "")), []).append(r)
+        for (dg, ag, vg, hg), rs in sorted(grupos.items()):
+            if f"{filial}|{dg}|{ag}" in PIX_GRUPOS_OK:
+                continue
+            for r in rs:
+                r["s"] = str(r["s"]) + " · A REVISAR"
+            brl = lambda x: f"R$ {x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            cups = "; ".join(f"cupom {str(r.get('c', '')).replace('.0', '')} ({r.get('h', '')}, {brl(r.get('v', 0))})" for r in sorted(rs, key=lambda x: str(x.get("h", ""))))
+            pend.append({"etapa": 1, "data": dg, "valor": r2(vg), "ref": f"PIX {hg} · aut. {ag}", "status": "PIX COM VÁRIOS CUPONS · A REVISAR",
+                         "detalhe": f"um PIX de {brl(vg)} casado com {len(rs)} cupons: {cups}"})
         pend = [q for q in pend if pd.Timestamp(q["data"]).date() <= pdv_ate_f]   # sem PDV não há o que apontar
         for row in dias:
             pend = aplica_comanda(filial, "pix", pd.Timestamp(row["data"]).date(), row, pend)
