@@ -411,7 +411,7 @@ function tabs(){
     if(!ate || ate < D0.de || ate > D0.ate) ate = D0.ate;
     if(!de || de < D0.de || de > D0.ate) de = D0.de;
     if(de > ate) de = ate;
-    DE = de; ATE = ate; try{localStorage.setItem("ate",ATE); localStorage.setItem("de",DE); localStorage.setItem("mes-recorte",MES)}catch(e){} aplicaAjustes(); render(); stamp();
+    DE = de; ATE = ate; try{localStorage.setItem("ate",ATE); localStorage.setItem("ate-rel",D0.ate); localStorage.setItem("de",DE); localStorage.setItem("mes-recorte",MES)}catch(e){} aplicaAjustes(); render(); stamp();
   };
   document.getElementById("ate").addEventListener("change", ev => muda(DE, ev.target.value));
   document.getElementById("de").addEventListener("change", ev => muda(ev.target.value, ATE));
@@ -1003,7 +1003,7 @@ function taxasRecorte(){   // vendas com taxa fora do contrato só nos dias do r
 let DE = D0 ? D0.de : "", ATE = D0 ? D0.ate : "";   // "de … até" escolhidos no topo: cartões, lista de lojas, dias e pendências só nesse recorte
 function recorteDoMes(){
   DE = D0.de; ATE = D0.ate;
-  try{ if(localStorage.getItem("mes-recorte") === MES){ const a = localStorage.getItem("ate"); if(a && a >= D0.de && a <= D0.ate) ATE = a; const d = localStorage.getItem("de"); if(d && d >= D0.de && d <= ATE) DE = d; } }catch(e){}
+  try{ if(localStorage.getItem("mes-recorte") === MES){ const a = localStorage.getItem("ate"), ar = localStorage.getItem("ate-rel"); if(a && ar && a !== ar && a >= D0.de && a <= D0.ate) ATE = a; const d = localStorage.getItem("de"); if(d && d >= D0.de && d <= ATE) DE = d; } }catch(e){}
 }
 if(D0) recorteDoMes();
 
