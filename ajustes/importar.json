@@ -24519,6 +24519,23 @@
    "aut": "VEZJ3A",
    "data_maq": "2026-12-23",
    "id": "BIGGS-12---SAUL-ELKIND_2026-12-23_29186_credito_VEZJ3A"
+  },
+  "BIGGS-13---ARTHUR-THOMAS_2026-12-25_1002664_credito_573005": {
+   "loja": "BIGGS 13 - ARTHUR THOMAS",
+   "de": "credito",
+   "para": "debito",
+   "data": "2026-12-25",
+   "cupom": "1002664",
+   "caixa": "001 - BG13 - TEKNISA 001",
+   "hora": "21:38",
+   "forma": "CARTAO CREDITO",
+   "valor": 50.0,
+   "justificativa": "Comanda 1002664 (R$ 59,80) lançada toda como CARTAO CREDITO; na máquina foi paga em crédito Mastercard às 21:38 (R$ 9,80) e débito MDS às 21:23 (R$ 50,00, terminal APTE76DE, aut. 573005). A parte de R$ 50,00 passou no débito.",
+   "criado_em": "2026-12-30T02:40:00Z",
+   "por": null,
+   "aut": "573005",
+   "data_maq": "2026-12-25",
+   "id": "BIGGS-13---ARTHUR-THOMAS_2026-12-25_1002664_credito_573005"
   }
  },
  "fechamentos": {
