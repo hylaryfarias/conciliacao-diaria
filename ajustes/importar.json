@@ -24281,6 +24281,23 @@
    "aut": "466855",
    "data_maq": "2026-12-21",
    "id": "BIGGS-11---SANTO-AMARO_2026-12-21_34327_credito_466855"
+  },
+  "BIGGS-12---SAUL-ELKIND_2026-12-04_35456_debito_SE001000000002N84QCC1S51U33QFWGQOX": {
+   "loja": "BIGGS 12 - SAUL ELKIND",
+   "de": "debito",
+   "para": "pix",
+   "data": "2026-12-04",
+   "cupom": "35456",
+   "caixa": "003 - BG12 - PDV 03",
+   "hora": "01:58",
+   "forma": "CARTAO DEBITO",
+   "valor": 153.78,
+   "justificativa": "Baixa incorreta no PDV: cupom 35456 (caixa 003 delivery, 01:58, R$ 153,78) lançado como CARTAO DEBITO; o pedido foi pago no PIX das 00:58 de R$ 153,58 no terminal APT9B7FC, sem cupom no PDV (diferença de R$ 0,20). Sem outro cupom ou pagamento com esse valor em aberto. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T01:00:00Z",
+   "por": null,
+   "aut": "SE001000000002N84QCC1S51U33QFWGQOX",
+   "data_maq": "2026-12-04",
+   "id": "BIGGS-12---SAUL-ELKIND_2026-12-04_35456_debito_SE001000000002N84QCC1S51U33QFWGQOX"
   }
  },
  "fechamentos": {
@@ -90794,16 +90811,16 @@
     "loja": "BIGGS 12 - SAUL ELKIND",
     "mod": "debito",
     "data": "2026-12-04",
-    "aberto": 153.78,
-    "caixa": -153.78,
-    "pdv": 3912.45,
+    "aberto": 0.0,
+    "caixa": 0.0,
+    "pdv": 3758.67,
     "pdv_rel": 3974.28,
-    "transf": -61.83,
+    "transf": -215.61,
     "maq": 3758.67,
-    "delta": -153.78,
-    "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 153,78 no débito: falta de R$ 153,78: cupom 35456 (01:58, R$ 153,78, CARTAO DEBITO) sem pagamento correspondente na máquina.",
-    "criado_em": "2026-12-21T23:30:00Z",
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 04/12: PDV e maquininha batem no débito, cupom a cupom. Cupom 35456 (01:58, R$ 153,78) lançado como débito e pago no PIX das 00:58 (R$ 153,58), transferido para o PIX. Dia fechado.",
+    "criado_em": "2026-12-30T01:00:00Z",
     "por": null
    },
    "BIGGS-13---ARTHUR-THOMAS_credito_2026-12-09": {
@@ -92148,6 +92165,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 74,80 no débito: falta de R$ 86,80: cupom 64990 (22:47, R$ 86,80, TEF - DEBITO) sem pagamento correspondente na máquina; sobra de R$ 12,00: débito Mastercard às 23:31 (R$ 12,00) na máquina sem cupom no PDV. 3 cupons lançados como débito e pagos em voucher na máquina (R$ 233,00), transferidos para o voucher.",
     "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "BIGGS-12---SAUL-ELKIND_pix_2026-12-04": {
+    "loja": "BIGGS 12 - SAUL ELKIND",
+    "mod": "pix",
+    "data": "2026-12-04",
+    "aberto": 0.17,
+    "caixa": -0.17,
+    "pdv": 2086.12,
+    "pdv_rel": 2094.74,
+    "transf": -8.62,
+    "maq": 2085.95,
+    "delta": -0.17,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 04/12: PDV e maquininha batem no PIX, Cupom 35456 (01:58, R$ 153,78) lançado como débito e pago no PIX das 00:58 (R$ 153,58), transferido para o PIX; diferença de −R$ 0,17 dentro da tolerância de R$ 1,00. Dia fechado.",
+    "criado_em": "2026-12-30T01:00:00Z",
     "por": null
    }
   },
