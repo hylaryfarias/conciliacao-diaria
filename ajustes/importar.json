@@ -24859,6 +24859,23 @@
    "aut": "R46258",
    "data_maq": "2026-12-27",
    "id": "ISAIAS-02---ALPHAVILLE_2026-12-27_52223_credito_R46258"
+  },
+  "ISAIAS-03---MADRE_2026-12-21_21544_debito_143156": {
+   "loja": "ISAIAS 03 - MADRE",
+   "de": "debito",
+   "para": "voucher",
+   "data": "2026-12-21",
+   "cupom": "21544",
+   "caixa": "001 - IS03 - PDV 01",
+   "hora": "13:41",
+   "forma": "TEF - DEBITO",
+   "valor": 53.9,
+   "justificativa": "Baixa incorreta no PDV: cupom 21544 lançado como TEF - DEBITO às 13:41, a venda passou na máquina como Voucher Ticket às 13:41, R$ 53,90, terminal TFI5EE8E (aut. 143156). Mesmo valor, mesmo minuto, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-30T03:40:00Z",
+   "por": null,
+   "aut": "143156",
+   "data_maq": "2026-12-21",
+   "id": "ISAIAS-03---MADRE_2026-12-21_21544_debito_143156"
   }
  },
  "fechamentos": {
