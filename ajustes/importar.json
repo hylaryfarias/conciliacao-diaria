@@ -92179,7 +92179,7 @@
     "maq": 2085.95,
     "delta": -0.17,
     "motivo": "bateu",
-    "justificativa": "Conferido no fechamento de 04/12: PDV e maquininha batem no PIX, Cupom 35456 (01:58, R$ 153,78) lançado como débito e pago no PIX das 00:58 (R$ 153,58), transferido para o PIX; diferença de −R$ 0,17 dentro da tolerância de R$ 1,00. Dia fechado.",
+    "justificativa": "Conferido no fechamento de 04/12: PDV e maquininha batem no PIX. Cupom 35456 (01:58, R$ 153,78) lançado como débito e pago no PIX das 00:58 (R$ 153,58), transferido para o PIX; diferença de −R$ 0,17 dentro da tolerância de R$ 1,00. Dia fechado.",
     "criado_em": "2026-12-30T01:00:00Z",
     "por": null
    }
