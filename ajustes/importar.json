@@ -23074,6 +23074,23 @@
    "aut": "218978",
    "data_maq": "2026-12-01",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-01_1045564_voucher_218978"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-12_4064113_prazo_BT4m1F": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "prazo",
+   "para": "debito",
+   "data": "2026-12-12",
+   "cupom": "4064113",
+   "caixa": "004 - BG07 - TEKNISA 004",
+   "hora": "01:33",
+   "forma": "Venda a prazo",
+   "valor": 94.59,
+   "justificativa": "Baixa incorreta no PDV: cupom 4064113 (Central de Delivery) lançado como venda a prazo às 01:33 (R$ 94,59, caixa 004); a venda foi paga no débito Mastercard das 20:49 de 12/12, R$ 94,59, terminal APT88F24 (aut. BT4m1F). Mesmo valor até os centavos no mesmo dia de movimento, sem outro cupom desse valor.",
+   "criado_em": "2026-12-29T13:00:00Z",
+   "por": null,
+   "aut": "BT4m1F",
+   "data_maq": "2026-12-12",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-12_4064113_prazo_BT4m1F"
   }
  },
  "fechamentos": {
@@ -89917,6 +89934,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 50,75 no débito: falta de R$ 51,15: cupom 3011742 (22:36, R$ 3,65, CARTAO DEBITO), cupom 1045658 (01:50, R$ 47,50, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma. Cupom 1045564 (22:48, R$ 117,45) lançado como voucher e pago em dois débitos, às 22:47 (R$ 30,00) e 22:49 (R$ 87,45), transferido para o débito. Diferença de +R$ 0,40 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-29T12:00:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_debito_2026-12-12": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "debito",
+    "data": "2026-12-12",
+    "aberto": 222.29,
+    "caixa": -116.66,
+    "pdv": 9891.91,
+    "pdv_rel": 9899.01,
+    "transf": -7.1,
+    "maq": 9775.25,
+    "delta": -116.66,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 116,66 no débito: falta de R$ 122,20: cupom 1047749 (21:12, R$ 122,20, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 5,50: débito MDS às 00:42 (R$ 5,50) na máquina sem cupom no PDV. Diferença de +R$ 0,04 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-29T13:00:00Z",
     "por": null
    }
   },
