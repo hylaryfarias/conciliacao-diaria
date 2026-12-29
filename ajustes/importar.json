@@ -24876,6 +24876,23 @@
    "aut": "143156",
    "data_maq": "2026-12-21",
    "id": "ISAIAS-03---MADRE_2026-12-21_21544_debito_143156"
+  },
+  "ISAIAS-03---MADRE_2026-12-19_21453_pix_SE00100000000277SKEEN013VKLXIWS880": {
+   "loja": "ISAIAS 03 - MADRE",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-19",
+   "cupom": "21453",
+   "caixa": "001 - IS03 - PDV 01",
+   "hora": "23:22",
+   "forma": "PIX MAQUININHA",
+   "valor": 180.4,
+   "justificativa": "Cupom 21453 (23:22, R$ 180,40, PIX MAQUININHA) pago no PIX das 23:20 de R$ 164,00, terminal APT8902B: mesma venda; o cupom tem exatamente 10% a mais que o PIX (serviço lançado no PDV e não cobrado), falta de R$ 16,40. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T04:30:00Z",
+   "por": null,
+   "aut": "SE00100000000277SKEEN013VKLXIWS880",
+   "data_maq": "2026-12-19",
+   "id": "ISAIAS-03---MADRE_2026-12-19_21453_pix_SE00100000000277SKEEN013VKLXIWS880"
   }
  },
  "fechamentos": {
@@ -94324,6 +94341,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 1,10 no crédito: cupom 52223 (22:15, parte de R$ 155,10) pago no crédito Mastercard das 21:26 de R$ 156,20, mesma venda, R$ 1,10 a mais na máquina. Cupom 52258 (23:43, R$ 84,25) lançado como débito e pago no crédito Visa das 22:11, transferido para o crédito.",
     "criado_em": "2026-12-30T04:10:00Z",
+    "por": null
+   },
+   "ISAIAS-03---MADRE_pix_2026-12-19": {
+    "loja": "ISAIAS 03 - MADRE",
+    "mod": "pix",
+    "data": "2026-12-19",
+    "aberto": 344.4,
+    "caixa": -16.4,
+    "pdv": 1099.95,
+    "pdv_rel": 1099.95,
+    "transf": 0,
+    "maq": 1083.55,
+    "delta": -16.4,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 16,40 no PIX: cupom 21453 (23:22, R$ 180,40) pago no PIX das 23:20 de R$ 164,00, mesma venda, falta de R$ 16,40 (o cupom tem exatamente 10% a mais que o PIX: serviço lançado no PDV e não cobrado).",
+    "criado_em": "2026-12-30T04:30:00Z",
     "por": null
    }
   },
