@@ -23397,6 +23397,40 @@
    "aut": "514634",
    "data_maq": "2026-12-10",
    "id": "BIGGS-10---MARITACAS-88_2026-12-10_25065_debito_514634"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-03_24055_credito_125921": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-03",
+   "cupom": "24055",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "17:54",
+   "forma": "CARTAO CREDITO",
+   "valor": 93.0,
+   "justificativa": "Cupom 24055 (17:54, R$ 142,50, pedido de WhatsApp) pago em dois créditos Mastercard no terminal APT9B804, às 17:41 (R$ 93,00, aut. 125921) e 18:26 (R$ 56,70, aut. 837364), total R$ 149,70, R$ 7,20 a mais que o cupom. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T20:30:00Z",
+   "por": null,
+   "aut": "125921",
+   "data_maq": "2026-12-03",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-03_24055_credito_125921"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-03_24055_credito_837364": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-03",
+   "cupom": "24055",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "17:54",
+   "forma": "CARTAO CREDITO",
+   "valor": 49.5,
+   "justificativa": "Cupom 24055 (17:54, R$ 142,50, pedido de WhatsApp) pago em dois créditos Mastercard no terminal APT9B804, às 17:41 (R$ 93,00, aut. 125921) e 18:26 (R$ 56,70, aut. 837364), total R$ 149,70, R$ 7,20 a mais que o cupom. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T20:30:00Z",
+   "por": null,
+   "aut": "837364",
+   "data_maq": "2026-12-03",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-03_24055_credito_837364"
   }
  },
  "fechamentos": {
@@ -90368,6 +90402,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 167,44 no débito: sobra de R$ 166,44: débito MDS às 20:55 (R$ 65,90), débito MDS às 22:50 (R$ 40,00), débito MDS às 22:54 (R$ 27,40), débito Mastercard às 23:04 (R$ 33,14) na máquina sem cupom no PDV. Cupom 25065 (13:20, R$ 164,56) pago em dois débitos MDS às 13:18 (R$ 82,28) e 13:19 (R$ 82,27). Diferença de +R$ 1,00 em casamentos com diferença tolerada no dia.",
     "criado_em": "2026-12-29T20:00:00Z",
+    "por": null
+   },
+   "BIGGS-10---MARITACAS-88_credito_2026-12-03": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "credito",
+    "data": "2026-12-03",
+    "aberto": 292.2,
+    "caixa": 7.2,
+    "pdv": 1462.97,
+    "pdv_rel": 1462.97,
+    "transf": 0,
+    "maq": 1470.17,
+    "delta": 7.2,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 7,20 no crédito: cupom 24055 (17:54, R$ 142,50) pago em dois créditos Mastercard às 17:41 (R$ 93,00) e 18:26 (R$ 56,70), total R$ 149,70, sobra de R$ 7,20.",
+    "criado_em": "2026-12-29T20:30:00Z",
     "por": null
    }
   },
