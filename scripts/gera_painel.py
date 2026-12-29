@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from zoneinfo import ZoneInfo
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -164,6 +164,20 @@ def main() -> None:
     b["dt_pdv"] = pd.to_datetime(b["Data"].astype(str) + " " + b["Hora"].astype(str).str[:5])
     b.loc[b["dt_pdv"].dt.hour < HORA_VIRADA, "dt_pdv"] += pd.Timedelta(days=1)   # só para ordenar; "Data" segue sendo o dia de movimento do PDV
     pdv_ate = b["Data"].max()                      # último dia de movimento coberto pelo relatório de cupons
+    # PADRÃO do Financeiro (29/12/2026): o painel só mostra dias COMPLETOS. O dia de movimento D vai até 10h de D+1,
+    # então D só está completo quando o relatório de vendas da maquininha de TODAS as lojas e a TEF já cobrem D+1.
+    # Se o --ate pedir além disso, o período é cortado no último dia completo (só passa com --incompleto).
+    fim_vendas = {}
+    for f in glob.glob(str(RAIZ / "entrada" / "portal" / "vendas_*_*-*_detalhado_*.xlsx")):
+        m_ = re.search(r"vendas_(\w+?)_\d{8}-(\d{8})_detalhado", Path(f).name)
+        if m_:
+            fim = datetime.strptime(m_.group(2), "%d%m%Y").date()
+            fim_vendas[m_.group(1)] = max(fim_vendas.get(m_.group(1), fim), fim)
+    ate_completo = min([pdv_ate] + ([min(fim_vendas.values()) - timedelta(days=1)] if fim_vendas else []) + [tef_ate - timedelta(days=1)])
+    if ate > ate_completo and "--incompleto" not in args:
+        print(f"ATENÇÃO: --ate {ate.isoformat()} pede dia incompleto; painel cortado em {ate_completo.isoformat()} "
+              f"(PDV até {pdv_ate}, vendas da maquininha de todas as lojas até {min(fim_vendas.values()) if fim_vendas else '—'}, TEF até {tef_ate}).", file=sys.stderr)
+        ate = ate_completo
     b = b[(b["Data"] >= de) & (b["Data"] <= ate)]
     b["forma"] = b["Desc. pagam."].str.upper()
     pdv_dia = {m: b[b["forma"].isin(f)].groupby(["Filial", "Data"])["cent"].agg(qtd="count", cent="sum") for m, f in FORMAS.items()}
