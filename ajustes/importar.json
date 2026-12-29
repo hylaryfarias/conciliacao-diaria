@@ -23159,6 +23159,23 @@
    "aut": "U4ZQVC",
    "data_maq": "2026-12-17",
    "id": "ISAIAS-01---MARINGA_2026-12-17_50478_credito_U4ZQVC"
+  },
+  "ISAIAS-01---MARINGA_2026-12-07_49553_pix_SE001000000002DSXBOX2Q6IL20JYYQFBZ": {
+   "loja": "ISAIAS 01 - MARINGA",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-07",
+   "cupom": "49553",
+   "caixa": "002 - IS01 - PDV 02",
+   "hora": "23:26",
+   "forma": "PIX MAQUININHA",
+   "valor": 55.0,
+   "justificativa": "Cupom 49553 (23:26, R$ 55,00, caixa 002) pago no PIX das 23:20 de R$ 56,59, terminal APT88E4F (o terminal do caixa 002), sobra de R$ 1,59 (aut. SE001000000002DSXBOX2Q6IL20JYYQFBZ). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T16:30:00Z",
+   "por": null,
+   "aut": "SE001000000002DSXBOX2Q6IL20JYYQFBZ",
+   "data_maq": "2026-12-07",
+   "id": "ISAIAS-01---MARINGA_2026-12-07_49553_pix_SE001000000002DSXBOX2Q6IL20JYYQFBZ"
   }
  },
  "fechamentos": {
@@ -89148,12 +89165,12 @@
     "caixa": 11.49,
     "pdv": 1912.95,
     "pdv_rel": 1912.95,
-    "transf": 0.0,
+    "transf": 0,
     "maq": 1924.44,
     "delta": 11.49,
     "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 11,49 no PIX: cupom 49538 (22:56, R$ 131,45) pago no PIX das 22:56 de R$ 141,35, mesma venda, sobra de R$ 9,90; falta de R$ 55,00: cupom 49553 (23:26, R$ 55,00, PIX MAQUININHA) sem pagamento correspondente na máquina; sobra de R$ 56,59: PIX às 23:20 (R$ 56,59) na máquina sem cupom no PDV.",
-    "criado_em": "2026-12-21T23:30:00Z",
+    "justificativa": "Dia fechado com sobra de R$ 11,49 no PIX: cupom 49538 (22:56, R$ 131,45) pago no PIX das 22:56 de R$ 141,35, mesma venda, sobra de R$ 9,90; cupom 49553 (23:26, R$ 55,00) pago no PIX das 23:20 de R$ 56,59, mesma venda, sobra de R$ 1,59.",
+    "criado_em": "2026-12-29T16:30:00Z",
     "por": null
    },
    "ISAIAS-02---ALPHAVILLE_credito_2026-12-09": {
