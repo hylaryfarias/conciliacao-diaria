@@ -24825,6 +24825,23 @@
    "aut": "M23672",
    "data_maq": "2026-12-26",
    "id": "ISAIAS-01---MARINGA_2026-12-26_51424_credito_M23672"
+  },
+  "ISAIAS-02---ALPHAVILLE_2026-12-27_52258_debito_611769": {
+   "loja": "ISAIAS 02 - ALPHAVILLE",
+   "de": "debito",
+   "para": "credito",
+   "data": "2026-12-27",
+   "cupom": "52258",
+   "caixa": "001 - IS02 - PDV 01",
+   "hora": "23:43",
+   "forma": "CARTAO DEBITO",
+   "valor": 84.25,
+   "justificativa": "Baixa incorreta no PDV: cupom 52258 lançado como CARTAO DEBITO às 23:43, a venda passou na máquina como crédito Visa às 22:11, R$ 84,25, terminal APTC7F80 (aut. 611769). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-30T04:00:00Z",
+   "por": null,
+   "aut": "611769",
+   "data_maq": "2026-12-27",
+   "id": "ISAIAS-02---ALPHAVILLE_2026-12-27_52258_debito_611769"
   }
  },
  "fechamentos": {
