@@ -101329,6 +101329,22 @@
     "justificativa": "Conferido no fechamento de 27/12: PDV e maquininha batem no débito, cupom a cupom. Dia fechado.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
+   },
+   "BIGGS-08-e-09---PARANAGUA-STREET_debito_2026-12-23": {
+    "loja": "BIGGS 08 e 09 - PARANAGUA / STREET",
+    "mod": "debito",
+    "data": "2026-12-23",
+    "aberto": 4.98,
+    "caixa": 4.98,
+    "pdv": 874.14,
+    "pdv_rel": 874.14,
+    "transf": 0,
+    "maq": 879.12,
+    "delta": 4.98,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 4,98 no débito: serviço de R$ 4,99 cobrado na máquina e não baixado no PDV (cupom 1001412, 22:55: PDV R$ 49,90, máquina R$ 54,89 às 22:47). Diferença de −R$ 0,01 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
    }
   },
   "vistos": {}
