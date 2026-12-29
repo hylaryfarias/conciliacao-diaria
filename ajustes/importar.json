@@ -24349,6 +24349,23 @@
    "aut": "373769",
    "data_maq": "2026-12-05",
    "id": "BIGGS-12---SAUL-ELKIND_2026-12-05_35592_dinheiro_373769"
+  },
+  "BIGGS-12---SAUL-ELKIND_2026-12-20_37157_credito_205278": {
+   "loja": "BIGGS 12 - SAUL ELKIND",
+   "de": "credito",
+   "para": "debito",
+   "data": "2026-12-20",
+   "cupom": "37157",
+   "caixa": "003 - BG12 - PDV 03",
+   "hora": "01:48",
+   "forma": "CARTAO CREDITO",
+   "valor": 78.2,
+   "justificativa": "Baixa incorreta no PDV: cupom 37157 lançado como CARTAO CREDITO às 01:48, a venda passou na máquina como débito Visa às 01:28, R$ 78,20, terminal APT9B7FB (aut. 205278). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-30T01:40:00Z",
+   "por": null,
+   "aut": "205278",
+   "data_maq": "2026-12-20",
+   "id": "BIGGS-12---SAUL-ELKIND_2026-12-20_37157_credito_205278"
   }
  },
  "fechamentos": {
