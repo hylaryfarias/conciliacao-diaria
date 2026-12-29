@@ -27579,6 +27579,23 @@
    "aut": "201015",
    "data_maq": "2026-12-26",
    "id": "BIGGS-05---PORTUGAL_2026-12-26_2010108_debito_201015"
+  },
+  "ISAIAS-01---MARINGA_2026-12-19_23162_pix_7U9UIR": {
+   "loja": "ISAIAS 01 - MARINGA",
+   "de": "pix",
+   "para": "credito",
+   "data": "2026-12-19",
+   "cupom": "23162",
+   "caixa": "001 - IS01 - PDV 01",
+   "hora": "13:59",
+   "forma": "PIX MAQUININHA",
+   "valor": 14.9,
+   "justificativa": "Baixa incorreta no PDV: cupom 23162 (001, 13:59, R$ 14,90) lançado como PIX MAQUININHA; a venda passou na máquina no crédito Visa às 12:26, R$ 14,90, terminal CLF2C662 (aut. 7U9UIR), sem cupom no PDV. Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto. Autorizado pelo Financeiro (fechamento de 18 a 27/12).",
+   "criado_em": "2026-12-30T06:00:00Z",
+   "por": null,
+   "aut": "7U9UIR",
+   "data_maq": "2026-12-19",
+   "id": "ISAIAS-01---MARINGA_2026-12-19_23162_pix_7U9UIR"
   }
  },
  "fechamentos": {
@@ -101394,6 +101411,54 @@
     "delta": -0.9,
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 26/12: diferença de R$ 0,90 no débito dentro da tolerância: falta de R$ 123,09: cupom 2010041 (21:38, R$ 121,89, CARTAO DEBITO), cupom 2010059 (21:51, R$ 1,20, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 122,69: débito MDS às 21:37 (R$ 29,99), débito MDS às 21:38 (R$ 92,70) na máquina sem cupom no PDV. Diferença de −R$ 0,50 em casamentos dentro da tolerância de R$ 1,00. 1 cupom lançado como PIX e pago no débito (R$ 343,00), transferido para o débito. Dia fechado.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "ISAIAS-01---MARINGA_pix_2026-12-19": {
+    "loja": "ISAIAS 01 - MARINGA",
+    "mod": "pix",
+    "data": "2026-12-19",
+    "aberto": 0.0,
+    "caixa": 0.0,
+    "pdv": 3028.4,
+    "pdv_rel": 3043.3,
+    "transf": -14.9,
+    "maq": 3028.4,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 19/12: PDV e maquininha batem no PIX, cupom a cupom. 1 cupom lançado como PIX e pago em crédito na máquina (R$ 14,90), transferido para o crédito. Dia fechado.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "ISAIAS-01---MARINGA_credito_2026-12-19": {
+    "loja": "ISAIAS 01 - MARINGA",
+    "mod": "credito",
+    "data": "2026-12-19",
+    "aberto": 0.0,
+    "caixa": 0.0,
+    "pdv": 9931.54,
+    "pdv_rel": 9916.64,
+    "transf": 14.9,
+    "maq": 9931.54,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 19/12: PDV e maquininha batem no crédito, cupom a cupom. 1 cupom lançado como PIX e pago no crédito (R$ 14,90), transferido para o crédito. Dia fechado.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "ISAIAS-01---MARINGA_debito_2026-12-19": {
+    "loja": "ISAIAS 01 - MARINGA",
+    "mod": "debito",
+    "data": "2026-12-19",
+    "aberto": 0.1,
+    "caixa": 0.1,
+    "pdv": 7440.9,
+    "pdv_rel": 7440.9,
+    "transf": 0,
+    "maq": 7441.0,
+    "delta": 0.1,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 19/12: PDV e maquininha batem no débito, cupom a cupom. Diferença de +R$ 0,10 em casamentos dentro da tolerância de R$ 1,00. Dia fechado.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    }
