@@ -23516,6 +23516,23 @@
    "aut": "691722",
    "data_maq": "2026-12-28",
    "id": "BIGGS-10---MARITACAS-88_2026-12-28_27268_debito_691722"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-18_26205_debito_SE001000000002PECMFY266WFPDHMN2KT4": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "debito",
+   "para": "pix",
+   "data": "2026-12-18",
+   "cupom": "26205",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "13:04",
+   "forma": "CARTAO DEBITO",
+   "valor": 34.8,
+   "justificativa": "Baixa incorreta no PDV: cupom 26205 lançado como CARTAO DEBITO às 13:04 (R$ 34,80); na máquina Sicredi a venda passou como PIX às 13:05, R$ 34,90, terminal APT9C140 (aut. SE001000000002PECMFY266WFPDHMN2KT4). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T22:00:00Z",
+   "por": null,
+   "aut": "SE001000000002PECMFY266WFPDHMN2KT4",
+   "data_maq": "2026-12-18",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-18_26205_debito_SE001000000002PECMFY266WFPDHMN2KT4"
   }
  },
  "fechamentos": {
@@ -90519,6 +90536,38 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 1,50 no débito: cupom 24484 (23:50, R$ 36,79) pago no débito MDS das 23:46 de R$ 35,29, mesma venda, falta de R$ 1,50.",
     "criado_em": "2026-12-29T21:00:00Z",
+    "por": null
+   },
+   "BIGGS-10---MARITACAS-88_pix_2026-12-18": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "pix",
+    "data": "2026-12-18",
+    "aberto": 34.9,
+    "caixa": 0.1,
+    "pdv": 1627.72,
+    "pdv_rel": 1502.17,
+    "transf": 125.55,
+    "maq": 1627.82,
+    "delta": 0.1,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 0,10 no PIX: cupom 26205 (13:04, R$ 34,80) lançado como débito e pago no PIX das 13:05 de R$ 34,90, transferido para o PIX, sobra de R$ 0,10.",
+    "criado_em": "2026-12-29T22:00:00Z",
+    "por": null
+   },
+   "BIGGS-10---MARITACAS-88_debito_2026-12-18": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "debito",
+    "data": "2026-12-18",
+    "aberto": 228.89,
+    "caixa": 92.01,
+    "pdv": 3132.22,
+    "pdv_rel": 3209.47,
+    "transf": -77.25,
+    "maq": 3224.23,
+    "delta": 92.01,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 92,01 no débito: falta de R$ 50,69: cupom 20019 (22:26, R$ 50,69, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 143,40: débito MDS às 19:18 (R$ 96,00), débito ELO Full às 22:04 (R$ 47,40) na máquina sem cupom no PDV. Comanda agrupada na mesma forma: débito MDS às 22:58 (R$ 71,89) paga os cupons 20024 (23:00, R$ 56,99) e 20025 (23:01, R$ 14,90). Diferença de −R$ 0,70 em casamentos dentro da tolerância de R$ 1,00. Cupom 26205 (13:04, R$ 34,80) transferido para o PIX.",
+    "criado_em": "2026-12-29T22:00:00Z",
     "por": null
    }
   },
