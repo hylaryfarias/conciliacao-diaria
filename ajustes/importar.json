@@ -23363,6 +23363,40 @@
    "aut": "SE0000002202328AB4IBFVQE7KTFBKZB00",
    "data_maq": "2026-12-07",
    "id": "BIGGS-05---PORTUGAL_2026-12-07_5002780_online_SE0000002202328AB4IBFVQE7KTFBKZB00"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-10_25065_debito_021571": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-10",
+   "cupom": "25065",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "13:20",
+   "forma": "CARTAO DEBITO",
+   "valor": 82.28,
+   "justificativa": "Cupom 25065 (13:20, R$ 164,56) pago em dois débitos MDS no terminal APT9B802, às 13:18 (R$ 82,28, aut. 021571) e 13:19 (R$ 82,27, aut. 514634), total R$ 164,55. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T20:00:00Z",
+   "por": null,
+   "aut": "021571",
+   "data_maq": "2026-12-10",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-10_25065_debito_021571"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-10_25065_debito_514634": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-10",
+   "cupom": "25065",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "13:20",
+   "forma": "CARTAO DEBITO",
+   "valor": 82.27,
+   "justificativa": "Cupom 25065 (13:20, R$ 164,56) pago em dois débitos MDS no terminal APT9B802, às 13:18 (R$ 82,28, aut. 021571) e 13:19 (R$ 82,27, aut. 514634), total R$ 164,55. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T20:00:00Z",
+   "por": null,
+   "aut": "514634",
+   "data_maq": "2026-12-10",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-10_25065_debito_514634"
   }
  },
  "fechamentos": {
@@ -90318,6 +90352,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 2,32 no PIX: cupom 49779 (23:23, R$ 102,30) pago no PIX das 23:02 de R$ 104,62, mesma venda, sobra de R$ 2,32.",
     "criado_em": "2026-12-29T18:00:00Z",
+    "por": null
+   },
+   "BIGGS-10---MARITACAS-88_debito_2026-12-10": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "debito",
+    "data": "2026-12-10",
+    "aberto": 495.55,
+    "caixa": 167.44,
+    "pdv": 2957.62,
+    "pdv_rel": 3016.37,
+    "transf": -58.75,
+    "maq": 3125.06,
+    "delta": 167.44,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 167,44 no débito: sobra de R$ 166,44: débito MDS às 20:55 (R$ 65,90), débito MDS às 22:50 (R$ 40,00), débito MDS às 22:54 (R$ 27,40), débito Mastercard às 23:04 (R$ 33,14) na máquina sem cupom no PDV. Cupom 25065 (13:20, R$ 164,56) pago em dois débitos MDS às 13:18 (R$ 82,28) e 13:19 (R$ 82,27). Diferença de +R$ 1,00 em casamentos com diferença tolerada no dia.",
+    "criado_em": "2026-12-29T20:00:00Z",
     "por": null
    }
   },
