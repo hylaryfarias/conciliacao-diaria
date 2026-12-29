@@ -24536,6 +24536,23 @@
    "aut": "573005",
    "data_maq": "2026-12-25",
    "id": "BIGGS-13---ARTHUR-THOMAS_2026-12-25_1002664_credito_573005"
+  },
+  "BIGGS-13---ARTHUR-THOMAS_2026-12-22_1002282_pix_330588": {
+   "loja": "BIGGS 13 - ARTHUR THOMAS",
+   "de": "pix",
+   "para": "debito",
+   "data": "2026-12-22",
+   "cupom": "1002282",
+   "caixa": "001 - BG13 - TEKNISA 001",
+   "hora": "21:26",
+   "forma": "PIX MAQUININHA",
+   "valor": 47.45,
+   "justificativa": "Baixa incorreta no PDV: cupom 1002282 lançado como PIX MAQUININHA às 21:26, a venda passou na máquina como débito ELO Full às 21:26, R$ 47,45, terminal APTE76DE (aut. 330588). Mesmo valor, mesmo minuto, sem PIX desse valor na máquina. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T03:00:00Z",
+   "por": null,
+   "aut": "330588",
+   "data_maq": "2026-12-22",
+   "id": "BIGGS-13---ARTHUR-THOMAS_2026-12-22_1002282_pix_330588"
   }
  },
  "fechamentos": {
