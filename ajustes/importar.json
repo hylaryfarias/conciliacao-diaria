@@ -25012,6 +25012,23 @@
    "aut": "SE000000220212IQY44NCY63X3T9R82L17",
    "data_maq": "2026-12-18",
    "id": "MAPOLI_2026-12-18_42421_dinheiro_SE000000220212IQY44NCY63X3T9R82L17"
+  },
+  "ROBS_2026-12-23_67287_credito_WWYVJZ": {
+   "loja": "ROBS",
+   "de": "credito",
+   "para": "debito",
+   "data": "2026-12-23",
+   "cupom": "67287",
+   "caixa": "002 - RB01 - PDV 002",
+   "hora": "00:13",
+   "forma": "CARTAO CREDITO",
+   "valor": 135.35,
+   "justificativa": "Baixa incorreta no PDV: cupom 67287 lançado como CARTAO CREDITO às 00:13, a venda passou na máquina como débito Visa às 00:11, R$ 135,35, terminal APT9B81B (aut. WWYVJZ). Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto.",
+   "criado_em": "2026-12-30T05:10:00Z",
+   "por": null,
+   "aut": "WWYVJZ",
+   "data_maq": "2026-12-23",
+   "id": "ROBS_2026-12-23_67287_credito_WWYVJZ"
   }
  },
  "fechamentos": {
