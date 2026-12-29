@@ -24995,6 +24995,23 @@
    "aut": "701154",
    "data_maq": "2026-12-23",
    "id": "MAPOLI_2026-12-23_42766_debito_701154"
+  },
+  "MAPOLI_2026-12-18_42421_dinheiro_SE000000220212IQY44NCY63X3T9R82L17": {
+   "loja": "MAPOLI",
+   "de": "dinheiro",
+   "para": "pix",
+   "data": "2026-12-18",
+   "cupom": "42421",
+   "caixa": "001 - CA01 - PDV 01",
+   "hora": "12:49",
+   "forma": "DINHEIRO",
+   "valor": 39.9,
+   "justificativa": "Baixa incorreta no PDV: cupom 42421 (12:49, R$ 39,90) lançado como DINHEIRO; o PIX de R$ 39,90 das 12:34 no terminal CLF12B5A ficou sem cupom no PDV. Mesmo valor; entre os cupons de R$ 39,90 fora da máquina no dia (42421, 42422, 42461 em dinheiro e 42503 a prazo), é o mais próximo no horário (Regra 4). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T05:00:00Z",
+   "por": null,
+   "aut": "SE000000220212IQY44NCY63X3T9R82L17",
+   "data_maq": "2026-12-18",
+   "id": "MAPOLI_2026-12-18_42421_dinheiro_SE000000220212IQY44NCY63X3T9R82L17"
   }
  },
  "fechamentos": {
@@ -95307,6 +95324,22 @@
     "motivo": "bateu",
     "justificativa": "Dia sem movimento no débito.",
     "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "MAPOLI_pix_2026-12-18": {
+    "loja": "MAPOLI",
+    "mod": "pix",
+    "data": "2026-12-18",
+    "aberto": 0.0,
+    "caixa": 0.0,
+    "pdv": 612.78,
+    "pdv_rel": 572.88,
+    "transf": 39.9,
+    "maq": 612.78,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 18/12: PDV e maquininha batem no PIX. Cupom 42421 (12:49, R$ 39,90) lançado como dinheiro e pago no PIX das 12:34, transferido para o PIX. Dia fechado.",
+    "criado_em": "2026-12-30T05:00:00Z",
     "por": null
    }
   },
