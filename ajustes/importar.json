@@ -91053,6 +91053,22 @@
     "justificativa": "Conferido no fechamento de 27/12: PDV e maquininha batem no débito; cupom 27109 (22:49, R$ 10,48) transferido do crédito. Diferença de +R$ 0,15 em casamentos dentro da tolerância de R$ 1,00. Dia fechado.",
     "criado_em": "2026-12-29T22:30:00Z",
     "por": null
+   },
+   "BIGGS-10---MARITACAS-88_debito_2026-12-28": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "debito",
+    "data": "2026-12-28",
+    "aberto": 2.0,
+    "caixa": -2.0,
+    "pdv": 1877.16,
+    "pdv_rel": 1917.91,
+    "transf": -40.75,
+    "maq": 1875.16,
+    "delta": -2.0,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 2,00 no débito: falta de R$ 26,40: cupom 27273 (00:27 de 29/12, R$ 26,40, CARTAO DEBITO) sem pagamento na máquina até o relatório de vendas de 28/12 (a madrugada de 29/12 ainda não entrou); sobra de R$ 25,00: débito MDS às 22:21 (R$ 25,00) na máquina sem cupom no PDV. Comanda agrupada: débito Mastercard às 14:18 (R$ 110,70) paga os cupons 27175 (R$ 4,90) e 27176 (R$ 105,80). Cupom 27268 (23:43, R$ 40,75) lançado como débito e pago no crédito ELO das 22:49, transferido para o crédito. Diferença de −R$ 0,60 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-29T23:00:00Z",
+    "por": null
    }
   },
   "vistos": {}
