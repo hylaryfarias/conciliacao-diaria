@@ -23431,6 +23431,23 @@
    "aut": "837364",
    "data_maq": "2026-12-03",
    "id": "BIGGS-10---MARITACAS-88_2026-12-03_24055_credito_837364"
+  },
+  "BIGGS-10---MARITACAS-88_2026-12-06_24484_debito_806550": {
+   "loja": "BIGGS 10 - MARITACAS 88",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-06",
+   "cupom": "24484",
+   "caixa": "001 - BG10 - PDV 01",
+   "hora": "23:50",
+   "forma": "CARTAO DEBITO",
+   "valor": 36.79,
+   "justificativa": "Cupom 24484 (23:50, R$ 36,79) pago no débito MDS das 23:46 de R$ 35,29, terminal APT9B802 (aut. 806550), falta de R$ 1,50. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T21:00:00Z",
+   "por": null,
+   "aut": "806550",
+   "data_maq": "2026-12-06",
+   "id": "BIGGS-10---MARITACAS-88_2026-12-06_24484_debito_806550"
   }
  },
  "fechamentos": {
@@ -90418,6 +90435,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 7,20 no crédito: cupom 24055 (17:54, R$ 142,50) pago em dois créditos Mastercard às 17:41 (R$ 93,00) e 18:26 (R$ 56,70), total R$ 149,70, sobra de R$ 7,20.",
     "criado_em": "2026-12-29T20:30:00Z",
+    "por": null
+   },
+   "BIGGS-10---MARITACAS-88_debito_2026-12-06": {
+    "loja": "BIGGS 10 - MARITACAS 88",
+    "mod": "debito",
+    "data": "2026-12-06",
+    "aberto": 72.08,
+    "caixa": -1.5,
+    "pdv": 2302.09,
+    "pdv_rel": 2302.09,
+    "transf": 0,
+    "maq": 2300.59,
+    "delta": -1.5,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 1,50 no débito: cupom 24484 (23:50, R$ 36,79) pago no débito MDS das 23:46 de R$ 35,29, mesma venda, falta de R$ 1,50.",
+    "criado_em": "2026-12-29T21:00:00Z",
     "por": null
    }
   },
