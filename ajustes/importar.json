@@ -25386,6 +25386,23 @@
    "aut": "390080",
    "data_maq": "2026-12-27",
    "id": "BIGGS-02---SANTOS-DUMONT_2026-12-27_3002123_debito_390080"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-26_1000717_credito_387884": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "credito",
+   "para": "debito",
+   "data": "2026-12-26",
+   "cupom": "1000717",
+   "caixa": "001 - BG02 - TEKNISA 001",
+   "hora": "21:28",
+   "forma": "CARTAO CREDITO",
+   "valor": 63.55,
+   "justificativa": "Comanda 1000717 (R$ 103,35) lançada toda como CARTAO CREDITO; na máquina foi paga em crédito às 20:58 (R$ 39,80) e débito ELO Full às 21:19 (R$ 63,55, terminal APTC5E18, aut. 387884). A parte de R$ 63,55 passou no débito.",
+   "criado_em": "2026-12-30T05:50:00Z",
+   "por": null,
+   "aut": "387884",
+   "data_maq": "2026-12-26",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-26_1000717_credito_387884"
   }
  },
  "fechamentos": {
