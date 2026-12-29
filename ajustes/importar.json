@@ -23142,6 +23142,23 @@
    "aut": "595248",
    "data_maq": "2026-12-11",
    "id": "BIGGS-04---WINSTON_2026-12-11_3000412_debito_595248"
+  },
+  "ISAIAS-01---MARINGA_2026-12-17_50478_credito_U4ZQVC": {
+   "loja": "ISAIAS 01 - MARINGA",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-17",
+   "cupom": "50478",
+   "caixa": "002 - IS01 - PDV 02",
+   "hora": "13:55",
+   "forma": "CARTAO CREDITO",
+   "valor": 58.3,
+   "justificativa": "Cupom 50478 (13:55, R$ 58,30 no crédito e R$ 63,00 no débito) pago no terminal APT88F7E em crédito Mastercard às 13:34 (R$ 67,30) e débito às 13:35 (R$ 63,00), mesma comanda; o crédito passou R$ 9,00 a mais que o lançado no PDV (aut. U4ZQVC). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T16:00:00Z",
+   "por": null,
+   "aut": "U4ZQVC",
+   "data_maq": "2026-12-17",
+   "id": "ISAIAS-01---MARINGA_2026-12-17_50478_credito_U4ZQVC"
   }
  },
  "fechamentos": {
@@ -90033,6 +90050,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 139,69 no débito: falta de R$ 349,29: cupom 3000449 (20:06, R$ 33,39, CARTAO DEBITO), cupom 3000512 (23:02, R$ 66,20, CARTAO DEBITO), cupom 2000346 (23:04, R$ 142,80, CARTAO DEBITO), cupom 3000511 (23:05, R$ 106,90, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 198,20: débito Visa às 19:36 (R$ 26,80), débito MDS às 23:01 (R$ 71,40), débito Mastercard às 23:19 (R$ 100,00) na máquina sem cupom no PDV; +R$ 11,40 de mesa dividida (comanda 1000413 fechou com o mesmo total nos dois lados, com outra divisão de formas), compensado nas outras formas. Cupom 3000412 (19:25, R$ 31,40) pago no débito das 19:59.",
     "criado_em": "2026-12-29T15:00:00Z",
+    "por": null
+   },
+   "ISAIAS-01---MARINGA_credito_2026-12-17": {
+    "loja": "ISAIAS 01 - MARINGA",
+    "mod": "credito",
+    "data": "2026-12-17",
+    "aberto": 125.6,
+    "caixa": 9,
+    "pdv": 10057.65,
+    "pdv_rel": 10057.65,
+    "transf": 0,
+    "maq": 10066.65,
+    "delta": 9,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 9,00 no crédito: cupom 50478 (13:55, R$ 58,30) pago no crédito Mastercard das 13:34 de R$ 67,30, mesma comanda (o débito de R$ 63,00 do mesmo cupom passou às 13:35 no mesmo terminal), sobra de R$ 9,00.",
+    "criado_em": "2026-12-29T16:00:00Z",
     "por": null
    }
   },
