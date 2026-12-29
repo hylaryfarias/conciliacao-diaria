@@ -23040,6 +23040,40 @@
    "aut": "SE0010000000023WFADO4QP6LX3E1DM0R6",
    "data_maq": "2026-12-16",
    "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-16_1001088_pix_SE0010000000023WFADO4QP6LX3E1DM0R6"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-01_1045564_voucher_028531": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "voucher",
+   "para": "debito",
+   "data": "2026-12-01",
+   "cupom": "1045564",
+   "caixa": "001 - BG07 - TEKNISA 001",
+   "hora": "22:48",
+   "forma": "VOUCHER",
+   "valor": 30.0,
+   "justificativa": "Baixa incorreta no PDV: cupom 1045564 lançado como VOUCHER às 22:48 (R$ 117,45, caixa 001); a venda passou na máquina em dois débitos no terminal APT88F23, ELO às 22:47 (R$ 30,00) e Visa às 22:49 (R$ 87,45), total R$ 117,45. Não há passada de voucher desse valor no dia.",
+   "criado_em": "2026-12-29T12:00:00Z",
+   "por": null,
+   "aut": "028531",
+   "data_maq": "2026-12-01",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-01_1045564_voucher_028531"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-01_1045564_voucher_218978": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "voucher",
+   "para": "debito",
+   "data": "2026-12-01",
+   "cupom": "1045564",
+   "caixa": "001 - BG07 - TEKNISA 001",
+   "hora": "22:48",
+   "forma": "VOUCHER",
+   "valor": 87.45,
+   "justificativa": "Baixa incorreta no PDV: cupom 1045564 lançado como VOUCHER às 22:48 (R$ 117,45, caixa 001); a venda passou na máquina em dois débitos no terminal APT88F23, ELO às 22:47 (R$ 30,00) e Visa às 22:49 (R$ 87,45), total R$ 117,45. Não há passada de voucher desse valor no dia.",
+   "criado_em": "2026-12-29T12:00:00Z",
+   "por": null,
+   "aut": "218978",
+   "data_maq": "2026-12-01",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-01_1045564_voucher_218978"
   }
  },
  "fechamentos": {
@@ -89867,6 +89901,22 @@
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 14/12: PDV e maquininha batem no débito. Dia fechado. Comanda agrupada na mesma forma: débito MDS às 22:22 (R$ 87,78) paga os cupons 1000914 e 1000915 (22:24, R$ 43,89 cada); débitos MDS às 22:30 (R$ 58,73) e 22:32 (R$ 111,16) pagam os cupons 1000943 (22:58, R$ 163,88) e 1000944 (22:58, R$ 6,00). Diferença de +R$ 0,01 dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-22T21:30:00Z",
+    "por": null
+   },
+   "BIGGS-07---JAMIL-E-ACAI_debito_2026-12-01": {
+    "loja": "BIGGS 07 - JAMIL E ACAI",
+    "mod": "debito",
+    "data": "2026-12-01",
+    "aberto": 168.6,
+    "caixa": -50.75,
+    "pdv": 6646.1,
+    "pdv_rel": 6540.4,
+    "transf": 105.7,
+    "maq": 6595.35,
+    "delta": -50.75,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 50,75 no débito: falta de R$ 51,15: cupom 3011742 (22:36, R$ 3,65, CARTAO DEBITO), cupom 1045658 (01:50, R$ 47,50, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma. Cupom 1045564 (22:48, R$ 117,45) lançado como voucher e pago em dois débitos, às 22:47 (R$ 30,00) e 22:49 (R$ 87,45), transferido para o débito. Diferença de +R$ 0,40 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-29T12:00:00Z",
     "por": null
    }
   },
