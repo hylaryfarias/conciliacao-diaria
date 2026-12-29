@@ -23244,6 +23244,23 @@
    "aut": "839943",
    "data_maq": "2026-12-16",
    "id": "ISAIAS-02---ALPHAVILLE_2026-12-16_51064_credito_839943"
+  },
+  "ISAIAS-02---ALPHAVILLE_2026-12-05_49779_pix_SE0010000000029GMHMWBGCWZHAUFEKU3G": {
+   "loja": "ISAIAS 02 - ALPHAVILLE",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-05",
+   "cupom": "49779",
+   "caixa": "001 - IS02 - PDV 01",
+   "hora": "23:23",
+   "forma": "PIX MAQUININHA",
+   "valor": 102.3,
+   "justificativa": "Cupom 49779 (23:23, R$ 102,30) pago no PIX das 23:02 de R$ 104,62, terminal APT88F3A, sobra de R$ 2,32 (aut. SE0010000000029GMHMWBGCWZHAUFEKU3G). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T18:00:00Z",
+   "por": null,
+   "aut": "SE0010000000029GMHMWBGCWZHAUFEKU3G",
+   "data_maq": "2026-12-05",
+   "id": "ISAIAS-02---ALPHAVILLE_2026-12-05_49779_pix_SE0010000000029GMHMWBGCWZHAUFEKU3G"
   }
  },
  "fechamentos": {
@@ -90183,6 +90200,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 2,20 no crédito: cupom 51064 (22:27, R$ 495,00) pago em dois créditos Mastercard de R$ 248,60 às 22:24, total R$ 497,20, sobra de R$ 2,20. Comanda agrupada na mesma forma: crédito Mastercard às 22:26 (R$ 385,00) paga os cupons 51065 (22:28, R$ 141,90) e 51066 (22:28, R$ 243,10).",
     "criado_em": "2026-12-29T17:30:00Z",
+    "por": null
+   },
+   "ISAIAS-02---ALPHAVILLE_pix_2026-12-05": {
+    "loja": "ISAIAS 02 - ALPHAVILLE",
+    "mod": "pix",
+    "data": "2026-12-05",
+    "aberto": 206.92,
+    "caixa": 2.32,
+    "pdv": 848.5,
+    "pdv_rel": 848.5,
+    "transf": 0,
+    "maq": 850.82,
+    "delta": 2.32,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 2,32 no PIX: cupom 49779 (23:23, R$ 102,30) pago no PIX das 23:02 de R$ 104,62, mesma venda, sobra de R$ 2,32.",
+    "criado_em": "2026-12-29T18:00:00Z",
     "por": null
    }
   },
