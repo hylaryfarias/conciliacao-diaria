@@ -23346,6 +23346,23 @@
    "aut": "M92025",
    "data_maq": "2026-12-05",
    "id": "BIGGS-05---PORTUGAL_2026-12-05_2003412_online_M92025"
+  },
+  "BIGGS-05---PORTUGAL_2026-12-07_5002780_online_SE0000002202328AB4IBFVQE7KTFBKZB00": {
+   "loja": "BIGGS 05 - PORTUGAL",
+   "de": "online",
+   "para": "pix",
+   "data": "2026-12-07",
+   "cupom": "5002780",
+   "caixa": "005 - BG05 - TEKNISA 005",
+   "hora": "23:29",
+   "forma": "Pagamento online",
+   "valor": 62.9,
+   "justificativa": "Baixa incorreta no PDV: cupom 5002780 lançado como Pagamento online (DELIVERY DIRETO) às 23:29; na máquina Sicredi a venda passou como PIX às 20:08, R$ 62,90, terminal CLF12B64 (aut. SE0000002202328AB4IBFVQE7KTFBKZB00). Mesmo valor no mesmo dia, sem outro cupom desse valor. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T19:30:00Z",
+   "por": null,
+   "aut": "SE0000002202328AB4IBFVQE7KTFBKZB00",
+   "data_maq": "2026-12-07",
+   "id": "BIGGS-05---PORTUGAL_2026-12-07_5002780_online_SE0000002202328AB4IBFVQE7KTFBKZB00"
   }
  },
  "fechamentos": {
@@ -88212,15 +88229,15 @@
     "mod": "pix",
     "data": "2026-12-07",
     "aberto": 319.64,
-    "caixa": 60.54,
-    "pdv": 3117.05,
+    "caixa": -2.36,
+    "pdv": 3179.95,
     "pdv_rel": 3117.05,
-    "transf": 0,
+    "transf": 62.9,
     "maq": 3177.59,
-    "delta": 60.54,
-    "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 60,54 no PIX: cupom 2004018 (19:46, R$ 109,19, PIX MAQUININHA) pago no PIX das 19:45 de R$ 127,19, mesma venda, sobra de R$ 18,00. Falta de R$ 20,36: cupom 2004022 (19:51, R$ 15,37, PIX MAQUININHA), cupom 2004034 (20:37, R$ 4,99, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma. Sobra de R$ 62,90: PIX às 20:08 (R$ 62,90) na máquina sem cupom no PDV.",
-    "criado_em": "2026-12-21T20:00:00Z",
+    "delta": -2.36,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 2,36 no PIX: cupom 2004018 (19:46, R$ 109,19, PIX MAQUININHA) pago no PIX das 19:45 de R$ 127,19, mesma venda, sobra de R$ 18,00. Falta de R$ 20,36: cupom 2004022 (19:51, R$ 15,37, PIX MAQUININHA), cupom 2004034 (20:37, R$ 4,99, PIX MAQUININHA) sem pagamento correspondente na máquina em nenhuma forma. Cupom 5002780 (23:29, R$ 62,90) lançado como Pagamento online (Delivery Direto) e pago no PIX das 20:08, transferido para o PIX.",
+    "criado_em": "2026-12-29T19:30:00Z",
     "por": null
    },
    "BIGGS-05---PORTUGAL_debito_2026-12-03": {
