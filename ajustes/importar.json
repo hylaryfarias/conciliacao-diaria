@@ -23210,6 +23210,40 @@
    "aut": "8BQF22",
    "data_maq": "2026-12-12",
    "id": "ISAIAS-02---ALPHAVILLE_2026-12-12_50623_credito_8BQF22"
+  },
+  "ISAIAS-02---ALPHAVILLE_2026-12-16_51064_credito_567621": {
+   "loja": "ISAIAS 02 - ALPHAVILLE",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-16",
+   "cupom": "51064",
+   "caixa": "001 - IS02 - PDV 01",
+   "hora": "22:27",
+   "forma": "CARTAO CREDITO",
+   "valor": 248.6,
+   "justificativa": "Cupom 51064 (22:27, R$ 495,00) pago em dois créditos Mastercard de R$ 248,60 às 22:24 no terminal APT88F3D (aut. 567621 e 839943), total R$ 497,20, R$ 2,20 a mais que o lançado no PDV. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T17:30:00Z",
+   "por": null,
+   "aut": "567621",
+   "data_maq": "2026-12-16",
+   "id": "ISAIAS-02---ALPHAVILLE_2026-12-16_51064_credito_567621"
+  },
+  "ISAIAS-02---ALPHAVILLE_2026-12-16_51064_credito_839943": {
+   "loja": "ISAIAS 02 - ALPHAVILLE",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-16",
+   "cupom": "51064",
+   "caixa": "001 - IS02 - PDV 01",
+   "hora": "22:27",
+   "forma": "CARTAO CREDITO",
+   "valor": 248.6,
+   "justificativa": "Cupom 51064 (22:27, R$ 495,00) pago em dois créditos Mastercard de R$ 248,60 às 22:24 no terminal APT88F3D (aut. 567621 e 839943), total R$ 497,20, R$ 2,20 a mais que o lançado no PDV. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-29T17:30:00Z",
+   "por": null,
+   "aut": "839943",
+   "data_maq": "2026-12-16",
+   "id": "ISAIAS-02---ALPHAVILLE_2026-12-16_51064_credito_839943"
   }
  },
  "fechamentos": {
@@ -90133,6 +90167,22 @@
     "motivo": "sobra",
     "justificativa": "Dia fechado com sobra de R$ 1,90 no crédito: falta de R$ 17,60: cupom 50653 (23:14, R$ 17,60, CARTAO CREDITO) sem pagamento correspondente na máquina em nenhuma forma. Comanda agrupada na mesma forma: crédito Mastercard às 22:07 (R$ 265,20) paga os cupons 50622 (22:08, R$ 128,70) e 50623 (22:09, R$ 136,40), +R$ 0,10; diferença de +R$ 19,40 em casamentos com diferença tolerada no dia.",
     "criado_em": "2026-12-29T17:00:00Z",
+    "por": null
+   },
+   "ISAIAS-02---ALPHAVILLE_credito_2026-12-16": {
+    "loja": "ISAIAS 02 - ALPHAVILLE",
+    "mod": "credito",
+    "data": "2026-12-16",
+    "aberto": 992.2,
+    "caixa": 2.2,
+    "pdv": 3231.1,
+    "pdv_rel": 3231.1,
+    "transf": 0,
+    "maq": 3233.3,
+    "delta": 2.2,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 2,20 no crédito: cupom 51064 (22:27, R$ 495,00) pago em dois créditos Mastercard de R$ 248,60 às 22:24, total R$ 497,20, sobra de R$ 2,20. Comanda agrupada na mesma forma: crédito Mastercard às 22:26 (R$ 385,00) paga os cupons 51065 (22:28, R$ 141,90) e 51066 (22:28, R$ 243,10).",
+    "criado_em": "2026-12-29T17:30:00Z",
     "por": null
    }
   },
