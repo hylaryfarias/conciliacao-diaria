@@ -29160,6 +29160,40 @@
    "aut": "784293",
    "data_maq": "2026-12-21",
    "id": "BIGGS-06---HIGIENOPOLIS_2026-12-21_3001235_credito_784293"
+  },
+  "BIGGS-04---WINSTON_2026-12-18_3001864_credito_716656": {
+   "loja": "BIGGS 04 - WINSTON",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-18",
+   "cupom": "3001864",
+   "caixa": "003 - BG04 - TEKNISA 003",
+   "hora": "20:52",
+   "forma": "CARTAO CREDITO",
+   "valor": 48.3,
+   "justificativa": "Cupom 3001864 (20:52, R$ 48,30) é o crédito Mastercard das 21:50 de R$ 48,30 (terminal CLF12B3B, aut. 716656), único crédito sem cupom com esse valor no dia. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T13:30:00Z",
+   "por": null,
+   "aut": "716656",
+   "data_maq": "2026-12-18",
+   "id": "BIGGS-04---WINSTON_2026-12-18_3001864_credito_716656"
+  },
+  "BIGGS-04---WINSTON_2026-12-22_3002692_debito_040449": {
+   "loja": "BIGGS 04 - WINSTON",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-22",
+   "cupom": "3002692",
+   "caixa": "003 - BG04 - TEKNISA 003",
+   "hora": "18:43",
+   "forma": "CARTAO DEBITO",
+   "valor": 128.65,
+   "justificativa": "Cupom 3002692 (18:43, R$ 128,65) é o débito Visa das 19:40 de R$ 128,65 (terminal CLF12B45, aut. 040449), único débito sem cupom com esse valor no dia. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T13:30:00Z",
+   "por": null,
+   "aut": "040449",
+   "data_maq": "2026-12-22",
+   "id": "BIGGS-04---WINSTON_2026-12-22_3002692_debito_040449"
   }
  },
  "fechamentos": {
@@ -101326,7 +101360,7 @@
     "maq": 7409.97,
     "delta": 101.3,
     "motivo": "sobra",
-    "justificativa": "Dia fechado com sobra de R$ 101,30 no débito: falta de R$ 128,65: cupom 3002692 (18:43, R$ 128,65, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 229,95: débito Visa às 19:40 (R$ 128,65), débito ELO Full às 22:43 (R$ 101,30) na máquina sem cupom no PDV.",
+    "justificativa": "Dia fechado com sobra de R$ 101,30 no débito: sobra de R$ 101,30: débito ELO Full às 22:43 (R$ 101,30) na máquina sem cupom no PDV.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    },
@@ -103904,6 +103938,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 1,62 no crédito: cupom 3000422 (12:44) lançado com R$ 78,91 em crédito, pago em duas passadas Mastercard às 12:40 e 12:41 (R$ 39,60 e R$ 37,69, total R$ 77,29); a parte em débito do mesmo cupom (R$ 112,49) bate exata com três passadas.",
     "criado_em": "2026-12-30T13:20:00Z",
+    "por": null
+   },
+   "BIGGS-04---WINSTON_credito_2026-12-18": {
+    "loja": "BIGGS 04 - WINSTON",
+    "mod": "credito",
+    "data": "2026-12-18",
+    "aberto": 540.29,
+    "caixa": -540.29,
+    "pdv": 5555.96,
+    "pdv_rel": 5555.96,
+    "transf": 0,
+    "maq": 5015.67,
+    "delta": -540.29,
+    "motivo": "falta",
+    "justificativa": "Dia fechado com falta de R$ 540,29 no crédito: falta de R$ 540,89: cupom 3001968 (00:45, R$ 540,89, CARTAO CREDITO) sem pagamento correspondente na máquina. Diferença de +R$ 0,60 em casamentos dentro da tolerância de R$ 1,00.",
+    "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    }
   },
