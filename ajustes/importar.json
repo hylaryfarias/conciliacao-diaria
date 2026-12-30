@@ -29211,6 +29211,23 @@
    "aut": "SE001000000002K7175WRACFMUL31MUG74",
    "data_maq": "2026-12-22",
    "id": "BIGGS-04---WINSTON_2026-12-18_3001968_credito_SE001000000002K7175WRACFMUL31MUG74"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-28_3002261_credito_SE001000000002KKNL2JVL38XK33NRDQF5": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "credito",
+   "para": "pix",
+   "data": "2026-12-28",
+   "cupom": "3002261",
+   "caixa": "003 - BG02 - TEKNISA 003",
+   "hora": "01:06",
+   "forma": "CARTAO CREDITO",
+   "valor": 90.1,
+   "justificativa": "Baixa incorreta no PDV: cupom 3002261 (003, 01:06, R$ 90,10) lançado como CARTAO CREDITO; a venda passou na máquina no PIX às 01:06, R$ 90,10, terminal APTC5E14 (aut. SE001000000002KKNL2JVL38XK33NRDQF5), sem cupom no PDV. Mesmo valor, sem outro cupom ou pagamento com esse valor em aberto. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T14:10:00Z",
+   "por": null,
+   "aut": "SE001000000002KKNL2JVL38XK33NRDQF5",
+   "data_maq": "2026-12-28",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-28_3002261_credito_SE001000000002KKNL2JVL38XK33NRDQF5"
   }
  },
  "fechamentos": {
@@ -103970,6 +103987,38 @@
     "delta": 0.6,
     "motivo": "bateu",
     "justificativa": "Conferido no fechamento de 18/12: PDV e maquininha batem no crédito, cupom a cupom. Diferença de +R$ 0,60 em casamentos dentro da tolerância de R$ 1,00. 1 cupom lançado como crédito e pago em PIX na máquina (R$ 540,89), transferido para o PIX. Dia fechado. Exceção autorizada: o cupom 3001968 (R$ 540,89) foi pago no PIX de 22/12 às 20:19.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_pix_2026-12-28": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "pix",
+    "data": "2026-12-28",
+    "aberto": 0.0,
+    "caixa": 0.0,
+    "pdv": 2417.17,
+    "pdv_rel": 2327.07,
+    "transf": 90.1,
+    "maq": 2417.17,
+    "delta": 0.0,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 28/12: PDV e maquininha batem no PIX, cupom a cupom. 1 cupom lançado como crédito e pago no PIX (R$ 90,10), transferido para o PIX. Dia fechado.",
+    "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "BIGGS-02---SANTOS-DUMONT_credito_2026-12-28": {
+    "loja": "BIGGS 02 - SANTOS DUMONT",
+    "mod": "credito",
+    "data": "2026-12-28",
+    "aberto": 0.2,
+    "caixa": 0.2,
+    "pdv": 3908.1,
+    "pdv_rel": 3955.4,
+    "transf": -47.3,
+    "maq": 3908.3,
+    "delta": 0.2,
+    "motivo": "bateu",
+    "justificativa": "Conferido no fechamento de 28/12: PDV e maquininha batem no crédito, cupom a cupom. Diferença de +R$ 0,20 em casamentos dentro da tolerância de R$ 1,00. 1 cupom lançado como crédito e pago em PIX na máquina (R$ 90,10), transferido para o PIX. 1 cupom lançado como débito e pago no crédito (R$ 42,80), transferido para o crédito. Dia fechado.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    }
