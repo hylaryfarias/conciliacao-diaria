@@ -28820,6 +28820,40 @@
    "aut": "925586",
    "data_maq": "2026-12-28",
    "id": "BIGGS-05---PORTUGAL_2026-12-28_2010376_credito_925586"
+  },
+  "BIGGS-05---PORTUGAL_2026-12-18_2007914_pix_SE000000220232CCDQLTPB68OO032YFK85": {
+   "loja": "BIGGS 05 - PORTUGAL",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-18",
+   "cupom": "2007914",
+   "caixa": "002 - BG05 - TEKNISA 002",
+   "hora": "23:15",
+   "forma": "PIX MAQUININHA",
+   "valor": 52.2,
+   "justificativa": "Cupom 2007914 (23:15, R$ 52,20) é o PIX das 00:22 de R$ 52,20, único PIX sem cupom com esse valor no dia. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T12:50:00Z",
+   "por": null,
+   "aut": "SE000000220232CCDQLTPB68OO032YFK85",
+   "data_maq": "2026-12-18",
+   "id": "BIGGS-05---PORTUGAL_2026-12-18_2007914_pix_SE000000220232CCDQLTPB68OO032YFK85"
+  },
+  "BIGGS-05---PORTUGAL_2026-12-18_2007884_pix_SE001000000002OGEP0SMXUPEK0S23L5LK": {
+   "loja": "BIGGS 05 - PORTUGAL",
+   "de": "pix",
+   "para": "pix",
+   "data": "2026-12-18",
+   "cupom": "2007884",
+   "caixa": "002 - BG05 - TEKNISA 002",
+   "hora": "22:40",
+   "forma": "PIX MAQUININHA",
+   "valor": 75.49,
+   "justificativa": "Cupom 2007884 (22:40, R$ 75,49) é o PIX das 22:39 de R$ 85,49, um minuto antes; a máquina recebeu R$ 10,00 a mais que o cupom (provável gorjeta). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T12:50:00Z",
+   "por": null,
+   "aut": "SE001000000002OGEP0SMXUPEK0S23L5LK",
+   "data_maq": "2026-12-18",
+   "id": "BIGGS-05---PORTUGAL_2026-12-18_2007884_pix_SE001000000002OGEP0SMXUPEK0S23L5LK"
   }
  },
  "fechamentos": {
@@ -103516,6 +103550,22 @@
     "motivo": "falta",
     "justificativa": "Dia fechado com falta de R$ 120,52 no débito: falta de R$ 184,56: cupom 2007741 (16:10, R$ 63,50, CARTAO DEBITO), cupom 2007755 (16:13, R$ 0,43, CARTAO DEBITO), cupom 5004694 (21:22, R$ 79,23, CARTAO DEBITO), cupom 5004709 (21:38, R$ 41,40, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 63,93: débito MDS às 14:49 (R$ 15,91), débito Mastercard às 14:49 (R$ 48,02) na máquina sem cupom no PDV. Diferença de +R$ 0,11 em casamentos dentro da tolerância de R$ 1,00. 1 cupom lançado como crédito e pago no débito (R$ 221,48), transferido para o débito.",
     "criado_em": "2026-12-30T00:40:00Z",
+    "por": null
+   },
+   "BIGGS-05---PORTUGAL_pix_2026-12-18": {
+    "loja": "BIGGS 05 - PORTUGAL",
+    "mod": "pix",
+    "data": "2026-12-18",
+    "aberto": 265.38,
+    "caixa": 10,
+    "pdv": 4845.97,
+    "pdv_rel": 4845.97,
+    "transf": 0,
+    "maq": 4855.97,
+    "delta": 10,
+    "motivo": "sobra",
+    "justificativa": "Dia fechado com sobra de R$ 10,00 no PIX: cupom 2007884 (22:40, R$ 75,49) pago no PIX das 22:39 de R$ 85,49, R$ 10,00 a mais na máquina (provável gorjeta). Cupom 2007914 (23:15, R$ 52,20) casado com o PIX das 00:22 de R$ 52,20.",
+    "criado_em": "2026-12-30T12:50:00Z",
     "por": null
    }
   },
