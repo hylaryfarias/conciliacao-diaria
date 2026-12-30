@@ -183,8 +183,15 @@ def main() -> None:
             fim = datetime.strptime(m_.group(2), "%Y-%m-%d").date()
             fim_tk[m_.group(1)] = max(fim_tk.get(m_.group(1), fim), fim)
     fim_tk = {k: v for k, v in fim_tk.items() if v >= de}
+    # PADRÃO (30/12/2026): o dia só entra se TODAS as fontes (PDV, vendas da maquininha, TEF, recebimentos, banco) cobrem o
+    # dia inteiro em TODAS as lojas, medido no conteúdo dos arquivos (scripts/completude.py), não por o arquivo ter chegado
+    from completude import completude
+    comp = completude(de.isoformat()[:7])
+    print(comp.to_string(index=False), file=sys.stderr)
+    fim_comp = [d for d in comp["completo_ate"]]
     ate_completo = min([pdv_ate] + ([min(fim_vendas.values()) - timedelta(days=1)] if fim_vendas else []) + [tef_ate - timedelta(days=1)]
-                       + ([min(fim_tk.values()) - timedelta(days=1)] if fim_tk else []))
+                       + ([min(fim_tk.values()) - timedelta(days=1)] if fim_tk else [])
+                       + ([de - timedelta(days=1)] if any(d is None or pd.isna(d) for d in fim_comp) else [min(fim_comp)]))
     if ate > ate_completo and "--incompleto" not in args:
         print(f"ATENÇÃO: --ate {ate.isoformat()} pede dia incompleto; painel cortado em {ate_completo.isoformat()} "
               f"(PDV até {pdv_ate}, vendas da maquininha de todas as lojas até {min(fim_vendas.values()) if fim_vendas else '—'}, TEF até {tef_ate}, Teknisa até {min(fim_tk.values()) if fim_tk else '—'}).", file=sys.stderr)

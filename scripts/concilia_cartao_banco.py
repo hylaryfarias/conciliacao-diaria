@@ -164,7 +164,10 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
         t["filial"] = t["Número do estabelecimento"].astype(str).str.strip().map(lojas)
         # período que o relatório cobre ("Período selecionado: 01/10/2026 até 07/10/2026"): fora dele o aluguel
         # continua sendo repartido pela regra, porque o abate não está no relatório
-        per = re.findall(r"(\d\d/\d\d/\d{4})", " ".join(str(c) for r in rows[:h] for c in r if c))
+        cab = " ".join(str(c) for r in rows[:h] for c in r if c)
+        per = re.findall(r"(\d\d/\d\d/\d{4})", cab.split("Emitido")[0])
+        m_em = re.search(r"Emitido em:\s*(\d\d/\d\d/\d{4})", cab)
+        emit = pd.to_datetime(m_em.group(1), dayfirst=True).date() if m_em else None
         t["_d"] = pd.to_datetime(t["Data de pagamento"], dayfirst=True).dt.date
         if len(per) >= 2:
             de_r, ate_r = pd.to_datetime(per[0], dayfirst=True).date(), pd.to_datetime(per[1], dayfirst=True).date()
@@ -174,10 +177,17 @@ def ler_recebimentos(caminhos, lojas: dict) -> dict:
                 # débito nenhum). O período coberto termina no último dia de pagamento com débito, que cai todo dia útil
                 ult = t[(t["filial"] == filial) & (t["Produto"].map(PROD) == "debito")]["_d"].max()
                 ate_f = min(ate_r, ult) if isinstance(ult, date) else ate_r
+                # e nunca além da véspera da emissão ("Emitido em: 28/12/2026 às 09:36"): o relatório de 28/12 da MAPOLI
+                # veio só com 9 vouchers, sem débito, e valeu como completo de 27 a 30/12, descartando os seguintes
+                if emit:
+                    ate_f = min(ate_f, emit - timedelta(days=1))
                 # exports sobrepostos (ex.: 01–18 e 16–25): cada dia de pagamento entra uma vez, pelo primeiro export
                 ja = [r for r in cobre_out.get(filial, []) if r[0] <= ate_f and r[1] >= de_r]
                 if ja:
                     t = t[~((t["filial"] == filial) & t["_d"].map(lambda d: any(a <= d <= b for a, b in ja)))]
+                if ate_f < de_r:   # nada completo neste export: tudo é parcial
+                    fut.append(t[t["filial"] == filial]); t = t[t["filial"] != filial]
+                    continue
                 if ate_f < ate_r:
                     # o resto é parcial: não vale como líquido exato do lote, mas a data de pagamento de cada venda
                     # é a programada pela Sicredi e vale para dizer quando a venda cai (medido: BIGGS 02, AMEX de
