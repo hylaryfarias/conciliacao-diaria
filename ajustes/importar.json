@@ -97462,7 +97462,7 @@
     "maq": 4488.27,
     "delta": -50.0,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 50,00 no crédito: cupom 1002028 (00:46, R$ 48,60) pago no crédito das 00:35 de R$ 88,60, mesma venda, sobra de R$ 40,00; cupom 1002023 (00:29, R$ 47,89) pago no crédito das 00:29 de R$ 7,89, mesma venda, falta de R$ 40,00; cupom 1001934 (21:57, R$ 204,79) pago no crédito das 21:56 de R$ 154,79, mesma venda, falta de R$ 50,00.",
+    "justificativa": "Dia fechado com falta de R$ 50,00 no crédito: cupom 1001934 (21:57, R$ 204,79) pago no crédito Mastercard das 21:56 de R$ 154,79, mesma venda, a máquina recebeu exatamente R$ 50,00 a menos. Comanda 1002023 + 1002028 (R$ 96,49) paga em duas passadas de crédito (00:29 R$ 7,89 e 00:35 R$ 88,60, total R$ 96,49).",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    },
