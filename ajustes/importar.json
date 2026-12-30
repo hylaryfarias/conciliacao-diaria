@@ -28531,6 +28531,23 @@
    "aut": "343942",
    "data_maq": "2026-12-15",
    "id": "BIGGS-08-e-09---PARANAGUA-STREET_2026-12-15_1001000_debito_343942"
+  },
+  "BIGGS-02---SANTOS-DUMONT_2026-12-20_3001141_credito_632760": {
+   "loja": "BIGGS 02 - SANTOS DUMONT",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-20",
+   "cupom": "3001141",
+   "caixa": "003 - BG02 - TEKNISA 003",
+   "hora": "00:13",
+   "forma": "CARTAO CREDITO",
+   "valor": 107.6,
+   "justificativa": "Cupom 3001141 (003, 00:13, R$ 107,60) é a venda de crédito à vista Mastercard de 20/12 às 23:37, R$ 107,60, terminal APTC7ACE (aut. 632760), do mesmo estabelecimento: a venda não veio no relatório de vendas da Sicredi, mas está nos recebimentos, paga em 23/12 por antecipação automática (líquido R$ 105,30). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T12:20:00Z",
+   "por": null,
+   "aut": "632760",
+   "data_maq": "2026-12-20",
+   "id": "BIGGS-02---SANTOS-DUMONT_2026-12-20_3001141_credito_632760"
   }
  },
  "fechamentos": {
@@ -99769,8 +99786,8 @@
     "maq": 4084.82,
     "delta": -170.4,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 170,40 no crédito: falta de R$ 242,70: cupom 2002372 (21:29, R$ 67,60, CARTAO CREDITO), cupom 2002420 (22:35, R$ 4,50, CARTAO CREDITO), cupom 3001141 (00:13, R$ 107,60, CARTAO CREDITO), cupom 3001224 (02:14, R$ 63,00, TEF - CREDITO) sem pagamento correspondente na máquina; sobra de R$ 71,30: crédito Mastercard às 21:28 (R$ 37,90), crédito Mastercard às 22:35 (R$ 33,40) na máquina sem cupom no PDV. Diferença de +R$ 1,00 em casamentos dentro da tolerância de R$ 1,00.",
-    "criado_em": "2026-12-30T00:40:00Z",
+    "justificativa": "Dia fechado com falta de R$ 62,80 no crédito: falta de R$ 135,10: cupom 2002372 (21:29, R$ 67,60, CARTAO CREDITO), cupom 2002420 (22:35, R$ 4,50, CARTAO CREDITO), cupom 3001224 (02:14, R$ 63,00, TEF - CREDITO) sem pagamento correspondente na máquina; sobra de R$ 71,30: crédito Mastercard às 21:28 (R$ 37,90), crédito Mastercard às 22:35 (R$ 33,40) na máquina sem cupom no PDV. Diferença de +R$ 1,00 em casamentos dentro da tolerância de R$ 1,00. O cupom 3001141 (00:13, R$ 107,60) foi pago no crédito Mastercard das 23:37, terminal APTC7ACE (aut. 632760): a venda não aparece no relatório de vendas da Sicredi (por isso o painel mostra falta de R$ 170,40), mas está nos recebimentos, paga em 23/12.",
+    "criado_em": "2026-12-30T12:20:00Z",
     "por": null
    },
    "BIGGS-02---SANTOS-DUMONT_credito_2026-12-21": {
