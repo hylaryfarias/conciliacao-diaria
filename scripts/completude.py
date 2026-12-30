@@ -11,8 +11,9 @@ Regra por fonte (a fonte só prova que cobriu D se já tem registro DEPOIS de D)
   TEF (PIX)                    idem, só para as lojas com PIX pela TEF no mês (BIGGS 03 e 07 deixaram a TEF em novembro)
   Recebimentos Sicredi         último dia de pagamento da loja no relatório, menos 2 (o dia pode estar pela metade, e o
                                débito/crédito antecipado de D é pago em D+1; o prazo de cada loja varia, ex.: MAPOLI)
-  Banco (extrato)              último dia de calendário com o extrato INTEIRO, menos 1 (o PIX da madrugada de D e o
-                               cartão de D caem em D+1). O último dia do arquivo só conta como inteiro se o PIX da
+  Banco (extrato)              último dia de calendário com o extrato INTEIRO, menos 1 (o PIX da madrugada de D cai em
+                               D+1), e só até a véspera do primeiro dia com lote de cartão "AGUARDA EXTRATO" (regra A:
+                               todos os pagamentos de cartão do dia já no extrato). O último dia do arquivo só conta como inteiro se o PIX da
                                maquininha (portal + TEF) aprovado naquele dia de calendário já está no extrato
                                (Vendas no Pix ≥ 90% dele): um export feito no meio do dia fica abaixo disso (medido:
                                export de 29/12 feito às 11h40 tinha 271 lançamentos do dia; o completo, 942)
@@ -83,11 +84,32 @@ def completude(mes: str | None = None) -> pd.DataFrame:
     ex = ex[ex["Data"].notna()]
     ex["_v"] = (pd.to_numeric(ex["Valor"], errors="coerce").fillna(0) * 100).round()
     for fil, g in ex.groupby("Loja"):
-        ult = g["Data"].max()
-        pix_ex = g[(g["Data"] == ult) & (g["Categoria"].astype(str) == "Vendas no Pix")]["_v"].sum()
-        maq = pix_cal.get((chave_loja(str(fil)), ult))
-        inteiro = maq is not None and maq > 0 and pix_ex >= 0.9 * maq   # sem PIX da máquina no dia não dá para provar
-        marca(fil, "banco", ult - timedelta(days=1 if inteiro else 2))
+        # o último dia inteiro: do fim para trás, o primeiro dia em que o PIX da maquininha já está no extrato
+        # (um export feito durante o dia traz o dia pela metade; os anteriores ficam inteiros)
+        datas = sorted(set(g["Data"]), reverse=True)
+        e_ = datas[1] if len(datas) > 1 else datas[0] - timedelta(days=1)
+        for dia in datas[:3]:
+            pix_ex = g[(g["Data"] == dia) & (g["Categoria"].astype(str) == "Vendas no Pix")]["_v"].sum()
+            maq = pix_cal.get((chave_loja(str(fil)), dia))
+            if maq is not None and maq > 0 and pix_ex >= 0.9 * maq:   # sem PIX da máquina no dia não dá para provar
+                e_ = dia
+                break
+        marca(fil, "banco", e_ - timedelta(days=1))
+
+    # Cartão (regra A do Financeiro, 30/12/2026): o dia só está completo no banco quando TODOS os lotes de pagamento das
+    # vendas de cartão dele, nas datas programadas pela Sicredi, já foram achados no extrato. Medido lote a lote pela
+    # etapa cartão × banco (saida/concilia_cartao_banco_*.xlsx, aba "Por dia de venda"): "AGUARDA EXTRATO" segura o dia.
+    # Em 30/12, vendas de 28/12 depois da meia-noite (e algumas Amex/Elo) só caíam em 30/12 ou 31/12.
+    cb = sorted(glob.glob(str(RAIZ / "saida" / "concilia_cartao_banco_*.xlsx")), key=lambda f: Path(f).stat().st_mtime)
+    if cb:
+        from python_calamine import CalamineWorkbook
+        r_ = CalamineWorkbook.from_path(cb[-1]).get_sheet_by_name("Por dia de venda").to_python()
+        pv = pd.DataFrame(r_[1:], columns=r_[0])
+        ag = pv[pv["Status"].astype(str).isin({"AGUARDA EXTRATO", "AGUARDA PORTAL"})]   # portal = relatório de recebimentos ainda sem a data de pagamento
+        for fil, g in ag.groupby("Filial"):
+            k = chave_loja(str(fil))
+            if k in out and "banco" in out[k]:
+                out[k]["banco"] = min(out[k]["banco"], min(pd.to_datetime(g["Venda"]).dt.date) - timedelta(days=1))
 
     # só as lojas que têm PDV (as do fechamento); TEF é exigida só de quem tem TEF
     t = pd.DataFrame([v for v in out.values() if "pdv" in v])
