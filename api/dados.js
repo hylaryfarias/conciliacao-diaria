@@ -193,6 +193,21 @@ function travado(c, id, doc, hashImport){
   return { mes, dia, rotulo, ...resto };
 }
 
+// Mesmo resultado que a importação produz no banco, lido direto dos arquivos (seed + importar.json).
+function dadosDoRepositorio(){
+  const out = { ajustes: {}, fechamentos: {}, vistos: {} };
+  let seed = null, imp = null;
+  try{ seed = require("../ajustes/seed_painel.json"); }catch(e){}
+  try{ imp = require("../ajustes/importar.json"); }catch(e){}
+  for(const c of COLS){
+    Object.assign(out[c], (seed && seed[c]) || {});
+    for(const [id, doc] of Object.entries((imp && imp[c]) || {})) if(!(id in out[c])) out[c][id] = doc;
+    Object.assign(out[c], (imp && imp.atualizar && imp.atualizar[c]) || {});
+    for(const id of (imp && imp.remover && imp.remover[c]) || []) delete out[c][id];
+  }
+  return out;
+}
+
 function corpo(req){
   if(req.body === undefined || req.body === null) return null;
   if(typeof req.body === "string"){ try{ return JSON.parse(req.body); }catch(e){ return null; } }
@@ -221,7 +236,15 @@ module.exports = async (req, res) => {
   const q = req.query || {};
   try{
     if(req.method === "GET"){
-      await preparar(cfg);
+      try{ await preparar(cfg); }
+      catch(e){
+        // Banco fora (ex.: limite mensal da Upstash, 30/12): monta o painel com o que está no repositório, só leitura.
+        if(q.ver === "repo") return res.end(JSON.stringify({ same: true, ver: "repo" }));
+        const dados = dadosDoRepositorio();
+        dados.pode_escrever = false; dados.ver = "repo";
+        dados.aviso = `Banco indisponível (${String(e && e.message || e).slice(0, 120)}): painel em modo consulta, com as transferências e os fechamentos gravados no repositório. Nada pode ser gravado até o banco voltar.`;
+        return res.end(JSON.stringify(dados));
+      }
       // ?ver=N: o painel pergunta se mudou algo desde a versão N; se não, resposta curta
       const ver = Number(await redis(cfg, ["GET", "painel:ver"])) || 0;
       if(q.ver !== undefined && Number(q.ver) === ver) return res.end(JSON.stringify({ same: true, ver }));

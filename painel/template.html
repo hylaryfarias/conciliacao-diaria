@@ -1145,6 +1145,7 @@ async function ligaApi(){
     }),
   };
   podeEscrever = dados.pode_escrever !== false; meuId = "vercel";
+  if(dados.aviso) avisoTopo(dados.aviso);
   for(const c of ["ajustes", "fechamentos", "vistos"]) dados[c] ||= {};
   // tempo real: a cada 5 s pergunta ao banco se a versão mudou (resposta curta se não mudou);
   // quando mudou, baixa tudo e redesenha. Pausa com a aba escondida e confere ao voltar.
