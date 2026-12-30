@@ -28990,6 +28990,40 @@
    "aut": "SE001000000002B2MMMXUNSV3O5DHIVBXE",
    "data_maq": "2026-12-28",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-28_1051216_pix_SE001000000002B2MMMXUNSV3O5DHIVBXE"
+  },
+  "BIGGS-13---ARTHUR-THOMAS_2026-12-20_1001934_credito_CVHKJC": {
+   "loja": "BIGGS 13 - ARTHUR THOMAS",
+   "de": "credito",
+   "para": "credito",
+   "data": "2026-12-20",
+   "cupom": "1001934",
+   "caixa": "001 - BG13 - TEKNISA 001",
+   "hora": "21:57",
+   "forma": "CARTAO CREDITO",
+   "valor": 204.79,
+   "justificativa": "Cupom 1001934 (21:57, R$ 204,79, Master crédito) é o crédito Mastercard das 21:56 de R$ 154,79 (aut. CVHKJC), um minuto antes, mesma bandeira; a máquina recebeu exatamente R$ 50,00 a menos que o cupom (falta de R$ 50,00: parte não passada no cartão). Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T13:10:00Z",
+   "por": null,
+   "aut": "CVHKJC",
+   "data_maq": "2026-12-20",
+   "id": "BIGGS-13---ARTHUR-THOMAS_2026-12-20_1001934_credito_CVHKJC"
+  },
+  "BIGGS-13---ARTHUR-THOMAS_2026-12-20_1002008_debito_235007": {
+   "loja": "BIGGS 13 - ARTHUR THOMAS",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-20",
+   "cupom": "1002008",
+   "caixa": "001 - BG13 - TEKNISA 001",
+   "hora": "23:44",
+   "forma": "CARTAO DEBITO",
+   "valor": 12.9,
+   "justificativa": "Cupom 1002008 (23:44, R$ 12,90, ELO débito) é o débito ELO Full das 23:43 de R$ 3,00 (aut. 235007), um minuto antes, mesma bandeira; a máquina recebeu R$ 9,90 a menos que o cupom. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T13:10:00Z",
+   "por": null,
+   "aut": "235007",
+   "data_maq": "2026-12-20",
+   "id": "BIGGS-13---ARTHUR-THOMAS_2026-12-20_1002008_debito_235007"
   }
  },
  "fechamentos": {
@@ -97428,7 +97462,7 @@
     "maq": 4488.27,
     "delta": -50.0,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 50,00 no crédito: falta de R$ 204,79: cupom 1001934 (21:57, R$ 204,79, CARTAO CREDITO) sem pagamento correspondente na máquina; sobra de R$ 154,79: crédito Mastercard às 21:56 (R$ 154,79) na máquina sem cupom no PDV.",
+    "justificativa": "Dia fechado com falta de R$ 50,00 no crédito: cupom 1002028 (00:46, R$ 48,60) pago no crédito das 00:35 de R$ 88,60, mesma venda, sobra de R$ 40,00; cupom 1002023 (00:29, R$ 47,89) pago no crédito das 00:29 de R$ 7,89, mesma venda, falta de R$ 40,00; cupom 1001934 (21:57, R$ 204,79) pago no crédito das 21:56 de R$ 154,79, mesma venda, falta de R$ 50,00.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    },
@@ -97556,7 +97590,7 @@
     "maq": 5162.93,
     "delta": -9.8,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 9,80 no débito: falta de R$ 12,90: cupom 1002008 (23:44, R$ 12,90, CARTAO DEBITO) sem pagamento correspondente na máquina; sobra de R$ 3,00: débito ELO Full às 23:43 (R$ 3,00) na máquina sem cupom no PDV. Diferença de +R$ 0,10 em casamentos dentro da tolerância de R$ 1,00.",
+    "justificativa": "Dia fechado com falta de R$ 9,80 no débito: cupom 1002008 (23:44, R$ 12,90) pago no débito das 23:43 de R$ 3,00, mesma venda, falta de R$ 9,90. Diferença de +R$ 0,10 em casamentos dentro da tolerância de R$ 1,00.",
     "criado_em": "2026-12-30T00:40:00Z",
     "por": null
    },
