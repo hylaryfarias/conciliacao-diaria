@@ -28412,6 +28412,23 @@
    "aut": "902556",
    "data_maq": "2026-12-28",
    "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-28_1051123_dinheiro_902556"
+  },
+  "BIGGS-07---JAMIL-E-ACAI_2026-12-12_4064088_debito_830916": {
+   "loja": "BIGGS 07 - JAMIL E ACAI",
+   "de": "debito",
+   "para": "debito",
+   "data": "2026-12-12",
+   "cupom": "4064088",
+   "caixa": "004 - BG07 - TEKNISA 004",
+   "hora": "00:43",
+   "forma": "CARTAO DEBITO",
+   "valor": 5.49,
+   "justificativa": "Casamento corrigido: cupom 4064088 (004, 00:43, R$ 5,49) é a passada de débito MDS às 00:42, R$ 5,50, terminal APT88F29 (aut. 830916), um minuto antes, e não o débito Visa das 14:25 de R$ 6,00 (aut. 251971), que fica como passada sem cupom. Aprovado pelo Financeiro.",
+   "criado_em": "2026-12-30T12:00:00Z",
+   "por": null,
+   "aut": "830916",
+   "data_maq": "2026-12-12",
+   "id": "BIGGS-07---JAMIL-E-ACAI_2026-12-12_4064088_debito_830916"
   }
  },
  "fechamentos": {
@@ -95266,8 +95283,8 @@
     "maq": 9775.25,
     "delta": -116.66,
     "motivo": "falta",
-    "justificativa": "Dia fechado com falta de R$ 116,66 no débito: falta de R$ 122,20: cupom 1047749 (21:12, R$ 122,20, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 5,50: débito MDS às 00:42 (R$ 5,50) na máquina sem cupom no PDV. Diferença de +R$ 0,04 em casamentos dentro da tolerância de R$ 1,00.",
-    "criado_em": "2026-12-29T13:00:00Z",
+    "justificativa": "Dia fechado com falta de R$ 116,66 no débito: falta de R$ 122,20: cupom 1047749 (21:12, R$ 122,20, CARTAO DEBITO) sem pagamento correspondente na máquina em nenhuma forma; sobra de R$ 6,00: débito Visa às 14:25 (R$ 6,00) na máquina sem cupom no PDV. Diferença de −R$ 0,46 em casamentos dentro da tolerância de R$ 1,00 (cupom 4064088, 00:43, R$ 5,49, casado com o débito MDS das 00:42 de R$ 5,50).",
+    "criado_em": "2026-12-30T12:00:00Z",
     "por": null
    },
    "BIGGS-07---JAMIL-E-ACAI_debito_2026-12-16": {
