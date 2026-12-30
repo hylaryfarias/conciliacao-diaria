@@ -1160,7 +1160,7 @@ async function ligaApi(){
     }catch(e){}
     ocupado = false;
   };
-  setInterval(sincroniza, 5000);
+  setInterval(() => { if(!document.hidden) sincroniza(); }, 30000);   // 30 s e só com a aba visível: cada consulta é um comando no banco (limite mensal da Upstash)
   document.addEventListener("visibilitychange", () => { if(!document.hidden) sincroniza(); });
   window.addEventListener("focus", sincroniza);
   // versão nova do painel publicada (push no repositório): recarrega sozinho, como dentro do Claude.

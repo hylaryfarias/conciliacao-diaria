@@ -123,11 +123,22 @@ async function importarRepositorio(cfg){
   const hash = require("crypto").createHash("sha1").update(texto).digest("hex").slice(0, 16);
   const chave = `painel:import:${hash}`;
   if(await redis(cfg, ["GET", chave])) return false;
+  // Só grava o que falta ou mudou: lê o banco (3 comandos) e compara. Antes, cada versão do arquivo regravava
+  // todos os registros (milhares de comandos por publicação) e estourou o limite mensal do plano grátis da Upstash.
+  const atual = {};
+  for(const c of COLS){
+    const flat = await redis(cfg, ["HGETALL", KEY(c)]);
+    const m = {}; if(Array.isArray(flat)) for(let i = 0; i + 1 < flat.length; i += 2) m[flat[i]] = flat[i + 1];
+    atual[c] = m;
+  }
   const cmds = [];
   for(const c of COLS){
-    for(const [id, doc] of Object.entries(imp[c] || {})) if(!travado(c, id, doc, hash)) cmds.push(["HSETNX", KEY(c), id, JSON.stringify(doc)]);
-    for(const [id, doc] of Object.entries((imp.atualizar && imp.atualizar[c]) || {})) if(!travado(c, id, doc, hash)) cmds.push(["HSET", KEY(c), id, JSON.stringify(doc)]);   // "atualizar": substitui mesmo se já existir
-    for(const id of (imp.remover && imp.remover[c]) || []) if(!travado(c, id, null, hash)) cmds.push(["HDEL", KEY(c), id]);
+    for(const [id, doc] of Object.entries(imp[c] || {})) if(!(id in atual[c]) && !travado(c, id, doc, hash)) cmds.push(["HSETNX", KEY(c), id, JSON.stringify(doc)]);
+    for(const [id, doc] of Object.entries((imp.atualizar && imp.atualizar[c]) || {})){   // "atualizar": substitui mesmo se já existir
+      const s = JSON.stringify(doc);
+      if(atual[c][id] !== s && !travado(c, id, doc, hash)) cmds.push(["HSET", KEY(c), id, s]);
+    }
+    for(const id of (imp.remover && imp.remover[c]) || []) if((id in atual[c] || (imp[c] && id in imp[c])) && !travado(c, id, null, hash)) cmds.push(["HDEL", KEY(c), id]);
   }
   cmds.push(["SET", chave, new Date().toISOString()], ["INCR", "painel:ver"]);
   await redisPipeline(cfg, cmds);

@@ -173,10 +173,21 @@ def main() -> None:
         if m_:
             fim = datetime.strptime(m_.group(2), "%d%m%Y").date()
             fim_vendas[m_.group(1)] = max(fim_vendas.get(m_.group(1), fim), fim)
-    ate_completo = min([pdv_ate] + ([min(fim_vendas.values()) - timedelta(days=1)] if fim_vendas else []) + [tef_ate - timedelta(days=1)])
+    # Teknisa (BIGGS 02, 04, 05, 06, 07, 08, 13): cada loja tem o próprio relatório; o arquivo "..._a_<fim>.xlsx" só garante
+    # o dia de movimento até <fim> − 1 (o dia <fim> vai até 10h do dia seguinte). Erro de 30/12: o relatório da BIGGS 02 e 04
+    # parava no meio do dia 28 e o painel mostrou o 28 como completo, porque o corte olhava o PDV de todas as lojas juntas.
+    fim_tk = {}
+    for f in glob.glob(str(RAIZ / "entrada" / "pdv_cupons_teknisa_*_caixa_*_a_*.xlsx")):
+        m_ = re.search(r"pdv_cupons_teknisa_(\w+?)_caixa_\d{4}-\d{2}-\d{2}_a_(\d{4}-\d{2}-\d{2})\.xlsx", Path(f).name)
+        if m_:
+            fim = datetime.strptime(m_.group(2), "%Y-%m-%d").date()
+            fim_tk[m_.group(1)] = max(fim_tk.get(m_.group(1), fim), fim)
+    fim_tk = {k: v for k, v in fim_tk.items() if v >= de}
+    ate_completo = min([pdv_ate] + ([min(fim_vendas.values()) - timedelta(days=1)] if fim_vendas else []) + [tef_ate - timedelta(days=1)]
+                       + ([min(fim_tk.values()) - timedelta(days=1)] if fim_tk else []))
     if ate > ate_completo and "--incompleto" not in args:
         print(f"ATENÇÃO: --ate {ate.isoformat()} pede dia incompleto; painel cortado em {ate_completo.isoformat()} "
-              f"(PDV até {pdv_ate}, vendas da maquininha de todas as lojas até {min(fim_vendas.values()) if fim_vendas else '—'}, TEF até {tef_ate}).", file=sys.stderr)
+              f"(PDV até {pdv_ate}, vendas da maquininha de todas as lojas até {min(fim_vendas.values()) if fim_vendas else '—'}, TEF até {tef_ate}, Teknisa até {min(fim_tk.values()) if fim_tk else '—'}).", file=sys.stderr)
         ate = ate_completo
     b = b[(b["Data"] >= de) & (b["Data"] <= ate)]
     b["forma"] = b["Desc. pagam."].str.upper()
